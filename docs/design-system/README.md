@@ -1,6 +1,6 @@
 # Goeke & Schwarz design system
 
-Version 0.1, derived from the website mockup in [`docs/mockup/index.html`](../mockup/index.html).
+Version 0.2, derived from the website mockup in [`docs/mockup/index.html`](../mockup/index.html).
 
 **Start here:** open [`index.html`](index.html) in a browser for the visual style guide.
 
@@ -39,6 +39,8 @@ Version 0.1, derived from the website mockup in [`docs/mockup/index.html`](../mo
 
 Load the fonts, and paste [`assets/signet-symbol.svg`](assets/signet-symbol.svg) at the start of `<body>`. A full page skeleton is in [patterns](guides/patterns.md#page-skeleton).
 
+The website in [`src/Website`](../../src/Website) takes `tokens/`, `css/`, `js/`, the favicon and the signet symbol from this folder on every build, so change them here and rebuild.
+
 ## Relationship to the mockup
 
 The mockup is self-contained and does not load these files. The system reproduces its appearance with these differences:
@@ -71,4 +73,5 @@ Clear space, minimum logo sizes and photo direction are **proposals**: the mocku
 
 | Version | Date | Change |
 |---|---|---|
+| 0.2 | 2026-11-29 | Added `GoekeSchwarz.init()` for markup rendered after the script ran |
 | 0.1 | 2026-11-29 | First version, derived from the mockup |

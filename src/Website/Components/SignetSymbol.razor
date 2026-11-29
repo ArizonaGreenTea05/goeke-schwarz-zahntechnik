@@ -1,0 +1,13 @@
+@* The #signet symbol must be inline in the page; it is read from the design system file. *@
+@Symbol
+
+@code {
+    private static readonly MarkupString Symbol = Load();
+
+    private static MarkupString Load()
+    {
+        using var stream = typeof(SignetSymbol).Assembly.GetManifestResourceStream("signet-symbol.svg")!;
+        using var reader = new StreamReader(stream);
+        return new MarkupString(reader.ReadToEnd());
+    }
+}

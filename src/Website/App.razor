@@ -1,0 +1,38 @@
+@* One page with anchored sections, so there is no router: any static host can serve it from any folder. *@
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+
+<SignetSymbol />
+<a class="knopf voll sprunglink" href="#inhalt">Zum Inhalt springen</a>
+
+<SiteHeader />
+
+<main id="inhalt">
+    <HeroSection />
+    <HistorySection />
+    <ServicesSection />
+    <TeamSection />
+    <ContactSection />
+</main>
+
+<SiteFooter />
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+        {
+            return;
+        }
+
+        // The design system script ran before this markup existed.
+        await JS.InvokeVoidAsync("GoekeSchwarz.init");
+
+        // So did the browser's jump to an address such as /#team: repeat it.
+        var fragment = new Uri(Navigation.Uri).Fragment;
+        if (fragment.Length > 1)
+        {
+            await JS.InvokeVoidAsync("location.replace", fragment);
+        }
+    }
+}

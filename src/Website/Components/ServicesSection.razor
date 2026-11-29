@@ -1,0 +1,73 @@
+<section class="abschnitt abschnitt--graphit leistungen" id="leistungen">
+    <div class="breite">
+        <h2>Leistungen</h2>
+        <ol class="raster">
+            @for (var i = 0; i < Services.Length; i++)
+            {
+                var service = Services[i];
+                <li>
+                    <span class="nr">@((i + 1).ToString("00"))</span>
+                    <h3>@service.Title</h3>
+                    <ul>
+                        @foreach (var item in service.Items)
+                        {
+                            <li>@item</li>
+                        }
+                    </ul>
+                </li>
+            }
+        </ol>
+    </div>
+</section>
+
+@code {
+    private static readonly (string Title, string[] Items)[] Services =
+    [
+        ("Festsitzender Zahnersatz",
+        [
+            "Kronen und Brücken aus Zirkonoxid",
+            "Vollkeramische Restaurationen",
+            "Lithiumdisilikat-Versorgungen (z. B. IPS e.max)",
+            "Veneers, Inlays, Onlays und Teilkronen",
+            "Metallkeramische Versorgungen",
+            "Individuelle ästhetische Frontzahnrestaurationen",
+        ]),
+        ("Implantatprothetik",
+        [
+            "Individuelle Implantatabutments",
+            "Verschraubte und zementierte Implantatkronen",
+            "Implantatgetragene Brücken",
+            "Implantatgetragene herausnehmbare Versorgungen",
+            "Steg- und Teleskopkonstruktionen auf Implantaten",
+        ]),
+        ("Herausnehmbarer & kombinierter Zahnersatz",
+        [
+            "Teleskoparbeiten",
+            "Geschiebeversorgungen",
+            "Modellgussprothesen",
+            "Total- und Teilprothesen",
+            "Individuelle Kombinationsarbeiten",
+            "Prothesenreparaturen und Erweiterungen",
+        ]),
+        ("Flexible Prothesen & Spezialkunststoffe",
+        [
+            "Valplast-Prothesen",
+            "Astron-Prothesen",
+            "Ästhetische Interims- und Sonderversorgungen",
+        ]),
+        ("Schienen & Funktion",
+        [
+            "Individuelle Knirscherschienen",
+            "Aufbiss- und Entspannungsschienen",
+            "Schnarcherschienen",
+            "Individuelle funktionelle Schienenversorgungen",
+        ]),
+        ("Digitale Zahntechnik & CAD/CAM",
+        [
+            "Digitale Konstruktion mit CAD-Software",
+            "Eigene CAD/CAM-Frästechnik",
+            "Digitale Verarbeitung von Intraoralscans",
+            "Digitale Planung und individuelle Konstruktionen",
+        ]),
+    ];
+}
