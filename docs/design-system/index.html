@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Goeke &amp; Schwarz Design System</title>
+<link rel="icon" href="assets/favicon.svg">
+<!-- Internal reference only. On the live website, self-host the fonts (DSGVO). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/design-system.css">
+<style>
+/* Style guide page only (prefix sg-). Not part of the design system. */
+.sg-nav { position: sticky; top: 0; z-index: 20; background: var(--nacht); border-bottom: 1px solid var(--linie); }
+.sg-nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; padding-block: .75rem; font-size: .8rem; }
+.sg-nav a { color: var(--leise); text-decoration: none; }
+.sg-nav a:hover { color: var(--weiss); }
+.sg-intro { padding-block: 4rem 3rem; }
+.sg-intro h1 { font-size: var(--schrift-anzeige); margin-bottom: 1rem; }
+.sg-section { border-top: 1px solid var(--linie); padding-block: 3.5rem; }
+.sg-section > .breite > h2 { margin-bottom: .75rem; }
+.sg-section > .breite > h3 { margin: 3rem 0 .5rem; }
+.sg-note { color: var(--leise); font-size: .875rem; max-width: 44rem; }
+.sg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.sg-swatch { border: 1px solid var(--linie); border-radius: var(--radius); overflow: hidden; font-size: .75rem; }
+.sg-swatch i { display: block; height: 5rem; border-bottom: 1px solid var(--linie); }
+.sg-swatch div { padding: .6rem .75rem; overflow-wrap: anywhere; }
+.sg-swatch b { display: block; font-weight: 500; }
+.sg-swatch span { color: var(--leise); }
+.sg-pair { border: 1px solid var(--linie); border-radius: var(--radius); padding: 1rem; font-size: .8rem; }
+.sg-pair b { display: block; font: 500 1.5rem var(--serif); }
+.sg-type { display: grid; grid-template-columns: 15rem 1fr; gap: .5rem 1.5rem; align-items: baseline; border-top: 1px solid var(--linie); padding-block: .9rem; }
+.sg-type code { color: var(--leise); }
+.sg-type p { margin: 0; line-height: 1.3; }
+.sg-space { display: grid; grid-template-columns: 9rem 1fr; align-items: center; gap: 1rem; padding-block: .2rem; }
+.sg-space i { display: block; height: .75rem; background: var(--weiss); }
+.sg-shape { display: grid; place-items: center; height: 7rem; background: var(--graphit); border: 1px solid var(--linie); font-size: .75rem; text-align: center; }
+.sg-logo { display: grid; place-items: center; min-height: 11rem; padding: 2rem; border-radius: var(--radius); border: 1px solid var(--linie); }
+.sg-logo img { max-width: 100%; max-height: 9rem; }
+.sg-logo.hell { background: var(--papier); }
+.sg-logo.dunkel { background: var(--marke); }
+.sg-logos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+.sg-demo { margin-top: 1.25rem; border: 1px solid var(--linie); border-radius: var(--radius); background: var(--nacht); }
+.sg-pad { padding: 2rem; }
+.sg-demo .abschnitt { padding-block: 3rem; }
+.sg-demo > .abschnitt:only-child { border-radius: var(--radius); }
+.sg-demo .werdegang { margin-top: 0; }
+.sg-code { margin-top: .5rem; font-size: .8rem; }
+.sg-code summary { cursor: pointer; color: var(--leise); }
+.sg-code pre { max-height: 24rem; overflow: auto; background: var(--graphit); border: 1px solid var(--linie); border-radius: var(--radius-klein); padding: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .8rem; }
+@media (max-width: 40rem) { .sg-type { grid-template-columns: 1fr; } .sg-logos { grid-template-columns: 1fr; } .sg-pad { padding: 1.25rem; } }
+</style>
+</head>
+<body>
+
+<!-- Tooth mark symbol (copy of assets/signet-symbol.svg) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="signet" viewBox="0 0 484 604">
+    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M113.8 4L236.1 53.1M113.8 4L129 119.2M236.1 53.1L129 119.2M113.8 4L40.6 30.8M40.6 30.8L129 119.2M363.8 4L438.8 37M363.8 4L354.9 119.2M438.8 37L354.9 119.2M236.1 53.1L363.8 4M236.1 53.1L354.9 119.2M67.4 312L19.2 217.4M67.4 312L83.5 226.3M19.2 217.4L83.5 226.3M454.9 217.4L419.2 312M454.9 217.4L399.5 226.3M419.2 312L399.5 226.3M240.6 324.5L179.9 376.3M240.6 324.5L147.8 253.1M179.9 376.3L147.8 253.1M179.9 376.3L67.4 312M67.4 312L147.8 253.1M83.5 226.3L147.8 253.1M129 119.2L238.8 187M129 119.2L147.8 253.1M238.8 187L147.8 253.1M129 119.2L83.5 226.3M419.2 312L301.3 374.5M419.2 312L328.1 260.3M301.3 374.5L328.1 260.3M399.5 226.3L328.1 260.3M301.3 374.5L240.6 324.5M240.6 324.5L328.1 260.3M354.9 119.2L238.8 187M238.8 187L328.1 260.3M354.9 119.2L328.1 260.3M354.9 119.2L399.5 226.3M67.4 312L106.7 446M179.9 376.3L106.7 446M58.5 485.3L67.4 312M58.5 485.3L106.7 446M419.2 312L426.3 481.7M419.2 312L371 435.3M426.3 481.7L371 435.3M301.3 374.5L371 435.3M129 119.2L240.6 99.5M236.1 53.1L240.6 99.5M238.8 187L240.6 99.5M354.9 119.2L240.6 99.5M106.7 446L106.7 510.3M179.9 376.3L106.7 510.3M117.4 599.5L58.5 485.3M117.4 599.5L106.7 510.3M58.5 485.3L106.7 510.3M426.3 481.7L350.4 599.5M426.3 481.7L370.1 510.3M350.4 599.5L370.1 510.3M371 435.3L370.1 510.3M301.3 374.5L370.1 510.3M4 115.6L40.6 30.8M4 115.6L62 153.1M40.6 30.8L62 153.1M129 119.2L62 153.1M19.2 217.4L4 115.6M19.2 217.4L62 153.1M83.5 226.3L62 153.1M438.8 37L479.9 115.6M438.8 37L419.2 153.1M479.9 115.6L419.2 153.1M354.9 119.2L419.2 153.1M479.9 115.6L454.9 217.4M454.9 217.4L419.2 153.1M399.5 226.3L419.2 153.1M147.8 253.1L240.6 269.2M238.8 187L240.6 269.2M240.6 324.5L240.6 269.2M328.1 260.3L240.6 269.2M350.4 599.5L301.3 374.5M179.9 376.3L117.4 599.5"/>
+  </symbol>
+</svg>
+
+<a class="knopf voll sprunglink" href="#inhalt">Skip to content</a>
+
+<nav class="sg-nav" aria-label="Style guide">
+  <ul class="breite">
+    <li><a href="#colour">Colour</a></li>
+    <li><a href="#type">Type</a></li>
+    <li><a href="#space">Spacing</a></li>
+    <li><a href="#shape">Shape and motion</a></li>
+    <li><a href="#logo">Logo</a></li>
+    <li><a href="#icons">Icons</a></li>
+    <li><a href="#components">Components</a></li>
+    <li><a href="#guides">Guides</a></li>
+  </ul>
+</nav>
+
+<main id="inhalt">
+  <div class="breite sg-intro">
+    <h1>Goeke &amp; Schwarz design system</h1>
+    <p>Version 0.1, derived from the website mockup. Quiet and monochrome, a serif headline voice beside a mesh-drawn tooth, few precise texts, lines before shadows.</p>
+    <p class="sg-note">Examples use the German website content. Resize the window to see the layouts at 68, 54 and 40 rem. Links inside examples do not navigate.</p>
+  </div>
+
+  <section class="sg-section" id="colour">
+    <div class="breite">
+      <h2>Colour</h2>
+      <p class="sg-note">Monochrome, without accent or status colours. Values are read live from the tokens.</p>
+      <ul class="sg-grid" id="sg-swatches" data-tokens="nacht graphit papier weiss marke text text-liste leise leise-hell text-vita text-initialen linie linie-hell rand-knopf rand-menue rand-platzhalter kopf-flaeche abdunkelung"></ul>
+      <h3>Gradients</h3>
+      <ul class="sg-grid" data-tokens="verlauf-start verlauf-scheibe verlauf-foto verlauf-portrait" id="sg-gradients"></ul>
+      <h3>Text pairs and contrast</h3>
+      <ul class="sg-grid" id="sg-pairs" data-pairs="weiss:nacht text:nacht leise:nacht text:graphit text-liste:graphit leise:graphit nacht:weiss marke:papier leise-hell:papier text-vita:papier"></ul>
+    </div>
+  </section>
+
+  <section class="sg-section" id="type">
+    <div class="breite">
+      <h2>Type</h2>
+      <p class="sg-note">Playfair Display for headlines, years, claim and phone number. Montserrat for everything else.</p>
+      <div class="sg-type"><code>--schrift-anzeige<br>serif 500</code><p lang="de" style="font:500 var(--schrift-anzeige)/var(--zeile-anzeige) var(--serif)">Tradition bewahren.</p></div>
+      <div class="sg-type"><code>--schrift-h2<br>serif 500</code><p lang="de" style="font:500 var(--schrift-h2)/var(--zeile-titel) var(--serif)">Das Team</p></div>
+      <div class="sg-type"><code>--schrift-h2-tafel<br>serif 500</code><p lang="de" style="font:500 var(--schrift-h2-tafel)/var(--zeile-titel) var(--serif)">Ein neuer Name. Die gleichen Werte.</p></div>
+      <div class="sg-type"><code>--schrift-telefon<br>serif 500</code><p style="font:500 var(--schrift-telefon)/1.2 var(--serif)">02181 659320</p></div>
+      <div class="sg-type"><code>--schrift-jahr<br>serif 500</code><p style="font:500 var(--schrift-jahr) var(--serif)">1993</p></div>
+      <div class="sg-type"><code>--schrift-titel-gross<br>serif 500</code><p lang="de" style="font:500 var(--schrift-titel-gross) var(--serif)">Werdegang</p></div>
+      <div class="sg-type"><code>--schrift-titel<br>serif 500</code><p lang="de" style="font:500 var(--schrift-titel) var(--serif)">Festsitzender Zahnersatz</p></div>
+      <div class="sg-type"><code>--schrift-gross<br>sans 300</code><p lang="de" style="font:300 var(--schrift-gross) var(--sans)">Über 30 Jahre Erfahrung. Zwei Generationen.</p></div>
+      <div class="sg-type"><code>--schrift-titel-klein<br>serif 500</code><p lang="de" style="font:500 var(--schrift-titel-klein) var(--serif)">Drei eigene Fräsanlagen</p></div>
+      <div class="sg-type"><code>--schrift-betont<br>sans 400</code><p style="font-size:var(--schrift-betont)">info@goeke-schwarz.de</p></div>
+      <div class="sg-type"><code>--schrift-text<br>sans 400</code><p lang="de">Was uns seit über 30 Jahren auszeichnet, bleibt bestehen.</p></div>
+      <div class="sg-type"><code>--schrift-text-klein<br>sans 400</code><p lang="de" style="font-size:var(--schrift-text-klein)">Höchste Qualitätsansprüche und persönliche Zusammenarbeit.</p></div>
+      <div class="sg-type"><code>--schrift-liste<br>sans 400</code><p lang="de" style="font-size:var(--schrift-liste)">Kronen und Brücken aus Zirkonoxid</p></div>
+      <div class="sg-type"><code>--schrift-bedien<br>sans 500</code><p lang="de" style="font:500 var(--schrift-bedien) var(--sans)">Kontakt aufnehmen</p></div>
+      <div class="sg-type"><code>--schrift-hinweis<br>sans 400</code><p lang="de" style="font-size:var(--schrift-hinweis)">Abrechnung &amp; Kostenvoranschläge</p></div>
+      <div class="sg-type"><code>--schrift-zeitleiste<br>sans 400</code><p lang="de" style="font-size:var(--schrift-zeitleiste)">Kathrin Goeke tritt in die Geschäftsführung ein.</p></div>
+      <div class="sg-type"><code>--schrift-beschriftung<br>sans 400</code><p lang="de" style="font-size:var(--schrift-beschriftung)">Platzhalter für ein Foto</p></div>
+      <div class="sg-type"><code>--schrift-mini<br>sans 400</code><p lang="de" style="font-size:var(--schrift-mini)">Administration</p></div>
+      <div class="sg-type"><code>--schrift-markierung<br>sans 400</code><p lang="de" style="font-size:var(--schrift-markierung)">bitte prüfen</p></div>
+    </div>
+  </section>
+
+  <section class="sg-section" id="space">
+    <div class="breite">
+      <h2>Spacing</h2>
+      <p class="sg-note">Quarter-rem steps for layout, plus two fluid values: <code>--rand</code> for the side gutter and <code>--abschnitt</code> for section padding.</p>
+      <div id="sg-spacing" data-tokens="abstand-1 abstand-2 abstand-3 abstand-4 abstand-5 abstand-6 abstand-7 abstand-8 abstand-9 abstand-10 abstand-12 abstand-14 abstand-16 rand abschnitt"></div>
+    </div>
+  </section>
+
+  <section class="sg-section" id="shape">
+    <div class="breite">
+      <h2>Shape and motion</h2>
+      <div class="sg-grid">
+        <div class="sg-shape" style="border-radius:var(--radius-klein)"><code>--radius-klein</code></div>
+        <div class="sg-shape" style="border-radius:var(--radius)"><code>--radius</code></div>
+        <div class="sg-shape" style="border-radius:var(--radius-pille); height:3rem; align-self:center"><code>--radius-pille</code></div>
+        <div class="sg-shape" style="border-radius:var(--radius-kreis); width:7rem; justify-self:center"><code>--radius-kreis</code></div>
+        <div class="sg-shape" style="border-radius:var(--radius-kreis); width:7rem; justify-self:center; border:0; background:var(--verlauf-scheibe); box-shadow:var(--schatten-scheibe)"><code>--schatten-<br>scheibe</code></div>
+      </div>
+      <h3>Scan</h3>
+      <p class="sg-note">The one animation that starts by itself. Hover transitions take <code>--dauer-kurz</code>. Reduced motion shows the finished mark.</p>
+      <div class="sg-demo sg-pad" data-snippet>
+        <div class="scheibe" style="justify-self:auto; margin:auto; width:min(100%, 20rem)">
+          <svg data-signet-scan viewBox="0 0 484 604" aria-hidden="true"><use href="#signet"/></svg>
+        </div>
+      </div>
+      <p><button type="button" class="knopf" data-replay>Replay scan</button></p>
+    </div>
+  </section>
+
+  <section class="sg-section" id="logo">
+    <div class="breite">
+      <h2>Logo</h2>
+      <p class="sg-note">Files from <code>/logos</code>. Dark versions on light, white versions on dark. Sizes and clear space: <a href="guides/logo.md">logo guide</a>.</p>
+      <div class="sg-logos">
+        <div class="sg-logo hell"><img src="../../logos/gs-logo-horizontal.svg" alt="Horizontal logo, dark"></div>
+        <div class="sg-logo dunkel"><img src="../../logos/gs-logo-horizontal-white.svg" alt="Horizontal logo, white"></div>
+        <div class="sg-logo hell"><img src="../../logos/gs-logo-vertical.svg" alt="Vertical logo, dark"></div>
+        <div class="sg-logo dunkel"><img src="../../logos/gs-logo-vertical-white.svg" alt="Vertical logo, white"></div>
+        <div class="sg-logo hell"><img src="../../logos/gs-mark.svg" alt="Tooth mark, dark"></div>
+        <div class="sg-logo dunkel"><img src="../../logos/gs-mark-white.svg" alt="Tooth mark, white"></div>
+        <div class="sg-logo hell"><img src="../../logos/gs-mark-small.svg" alt="Small tooth mark, dark"></div>
+        <div class="sg-logo dunkel"><img src="../../logos/gs-mark-small-white.svg" alt="Small tooth mark, white"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sg-section" id="icons">
+    <div class="breite">
+      <h2>Icons</h2>
+      <p class="sg-note">24-unit line icons, stroke 1.4, shown in a ring beside a title.</p>
+      <div class="sg-demo sg-pad" data-snippet>
+        <ul class="fakten" lang="de" style="display:flex; flex-wrap:wrap; gap:2rem">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7zM3.5 7L12 12l8.5-5M12 12v10"/></svg><div><h3>Fräsanlage</h3><p>icon-fraeseinheit.svg</p></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-6.5 7-6.5s7 2.500 7 6.500M16 3.500a4 4 0 010 7.500M18 15c2.500.8 4 3 4 6"/></svg><div><h3>Team</h3><p>icon-team.svg</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sg-section" id="components">
+    <div class="breite">
+      <h2>Components</h2>
+      <p class="sg-note">Use, states and accessibility notes: <a href="guides/components.md">component guide</a>.</p>
+
+      <h3>Button</h3>
+      <p class="sg-note">One filled button for the primary action, outline for the rest. Hover and Tab to see the states.</p>
+      <div class="sg-demo sg-pad" data-snippet>
+        <div class="knoepfe" lang="de">
+          <a class="knopf voll" href="#kontakt">Kontakt aufnehmen</a>
+          <a class="knopf" href="#leistungen">Leistungen ansehen</a>
+        </div>
+      </div>
+
+      <h3>Header and main menu</h3>
+      <p class="sg-note">Below 54 rem the links move behind the Menü button.</p>
+      <div class="sg-demo" data-snippet>
+        <header class="kopf" lang="de">
+          <div class="breite">
+            <a class="logo" href="#start">
+              <svg aria-hidden="true"><use href="#signet"/></svg>
+              <span><b>Goeke &amp; Schwarz</b><small>Zahntechnik GmbH</small></span>
+            </a>
+            <nav class="menueleiste" aria-label="Hauptmenü">
+              <button class="menue" type="button" aria-expanded="false" aria-controls="menueliste">Menü</button>
+              <ul id="menueliste">
+                <li><a href="#start">Start</a></li>
+                <li><a href="#geschichte">Geschichte</a></li>
+                <li><a href="#leistungen">Leistungen</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a class="knopf" href="#kontakt">Kontakt</a></li>
+              </ul>
+            </nav>
+          </div>
+        </header>
+      </div>
+
+      <h3>Hero with signet disc</h3>
+      <div class="sg-demo" data-snippet>
+        <div class="start" lang="de">
+          <div class="breite">
+            <div>
+              <h1><span>Tradition bewahren.</span> <span>Zukunft gestalten.</span></h1>
+              <p class="unter">Über 30 Jahre Erfahrung. Zwei Generationen. Eine Leidenschaft für Zahntechnik.</p>
+              <div class="knoepfe">
+                <a class="knopf voll" href="#kontakt">Kontakt aufnehmen</a>
+                <a class="knopf" href="#leistungen">Leistungen ansehen</a>
+              </div>
+              <p class="leitsatz">Aus Tradition verbunden, für die Zukunft gemacht.</p>
+            </div>
+            <div class="scheibe">
+              <svg data-signet-scan viewBox="0 0 484 604" aria-hidden="true"><use href="#signet"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Panel, photo placeholder, fact list and draft tag</h3>
+      <div class="sg-demo sg-pad" data-snippet>
+        <div class="tafel" lang="de">
+          <div>
+            <h2>Ein neuer Name. Die gleichen Werte.</h2>
+            <p>Was uns seit über 30 Jahren auszeichnet, bleibt bestehen: höchste Qualitätsansprüche, persönliche Zusammenarbeit und das Vertrauen unserer langjährigen Partner.</p>
+            <a class="knopf" href="#team">Team kennenlernen</a>
+          </div>
+          <div class="foto">Platzhalter für ein Foto<br>einer zahntechnischen Arbeit</div>
+          <ul class="fakten">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7zM3.5 7L12 12l8.5-5M12 12v10"/></svg>
+              <div><h3>Drei eigene Fräsanlagen</h3><p>Für ein hohes Maß an Präzision, Flexibilität und Unabhängigkeit in der Fertigung.</p></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-6.5 7-6.5s7 2.500 7 6.500M16 3.500a4 4 0 010 7.500M18 15c2.500.8 4 3 4 6"/></svg>
+              <div><h3>14 Mitarbeiter <span class="pruefen">bitte prüfen</span></h3><p>Vom Ein-Mann-Betrieb zum modernen, zukunftsorientierten Unternehmen.</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Timeline</h3>
+      <div class="sg-demo sg-pad" data-snippet>
+        <div class="werdegang" lang="de">
+          <h3>Werdegang</h3>
+          <ol class="zeit">
+            <li><time datetime="1993">1993</time><p>Paul Rütten legt den Grundstein für das Dentallabor, als Ein-Mann-Betrieb im hauseigenen Keller.</p></li>
+            <li><time datetime="2009">2009</time><p>Seine Tochter Kathrin Goeke, geb. Rütten, wird Teil des Familienbetriebs.</p></li>
+            <li><time datetime="2014">2014</time><p>Nach ihrer Ausbildung, die sie als Jahrgangsbeste abschloss, folgt die Meisterprüfung.</p></li>
+            <li><time datetime="2015">2015</time><p>Kathrin Goeke schließt als Betriebswirtin ab.</p></li>
+            <li><time datetime="2017">2017</time><p>Kathrin Goeke tritt in die Geschäftsführung ein.</p></li>
+            <li><strong>Heute</strong><p>Kathrin Goeke und Leon Schwarz führen das Unternehmen als Goeke &amp; Schwarz Zahntechnik GmbH.</p></li>
+          </ol>
+        </div>
+      </div>
+
+      <h3>Service grid</h3>
+      <div class="sg-demo" data-snippet>
+        <div class="abschnitt abschnitt--graphit leistungen" lang="de">
+          <div class="breite">
+            <h2>Leistungen</h2>
+            <ol class="raster">
+              <li><span class="nr">01</span><h3>Festsitzender Zahnersatz</h3><ul><li>Kronen und Brücken aus Zirkonoxid</li><li>Vollkeramische Restaurationen</li><li>Individuelle ästhetische Frontzahnrestaurationen</li></ul></li>
+              <li><span class="nr">02</span><h3>Implantatprothetik</h3><ul><li>Individuelle Implantatabutments</li><li>Implantatgetragene Brücken</li><li>Steg- und Teleskopkonstruktionen auf Implantaten</li></ul></li>
+              <li><span class="nr">03</span><h3>Herausnehmbarer &amp; kombinierter Zahnersatz</h3><ul><li>Teleskoparbeiten</li><li>Modellgussprothesen</li><li>Prothesenreparaturen und Erweiterungen</li></ul></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <h3>Team</h3>
+      <div class="sg-demo" data-snippet>
+        <div class="abschnitt abschnitt--papier team" lang="de">
+          <div class="breite">
+            <h2>Das Team</h2>
+            <p>Die Porträtfotos folgen.</p>
+            <ul class="leitung">
+              <li class="person"><div class="bild" aria-hidden="true">KG</div><h3>Kathrin Goeke</h3><p class="rolle">Geschäftsführerin<br>Zahntechnikermeisterin, Betriebswirtin</p><p class="vita">Seit 2009 im Familienbetrieb und seit 2017 in der Geschäftsführung.</p></li>
+              <li class="person"><div class="bild" aria-hidden="true">LS</div><h3>Leon Schwarz</h3><p class="rolle">Geschäftsführer<br>Zahntechnikermeister</p><p class="vita">Schon seine Ausbildung hat er bei Zahntechnik Rütten absolviert und sich seitdem fachlich weiterentwickelt.</p></li>
+              <li class="person"><div class="bild" aria-hidden="true">PR</div><h3>Paul Rütten</h3><p class="rolle">Firmengründer<br>Zahntechnikermeister</p><p class="vita">Bringt seine Erfahrung auch künftig in den Laboralltag ein.</p></li>
+            </ul>
+            <ul class="alle">
+              <li class="person"><div class="bild" aria-hidden="true">BR</div><h3>Birgit Rütten</h3><p>Administration</p></li>
+              <li class="person"><div class="bild" aria-hidden="true">JS</div><h3>Jörg Schälte</h3></li>
+              <li class="person"><div class="bild" aria-hidden="true">MK</div><h3>Markus Kirberg</h3></li>
+              <li class="person"><div class="bild" aria-hidden="true">BH</div><h3>Birgit Hanke</h3></li>
+              <li class="person"><div class="bild" aria-hidden="true">AG</div><h3>Alexander Goebel</h3></li>
+              <li class="person"><div class="bild" aria-hidden="true">PP</div><h3>Pelagia Petzka</h3></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3>Contact block and email directory</h3>
+      <div class="sg-demo" data-snippet>
+        <div class="abschnitt kontakt" lang="de">
+          <div class="breite">
+            <div>
+              <h2>Kontakt</h2>
+              <address class="anschrift">
+                Goeke &amp; Schwarz Zahntechnik GmbH<br>
+                Neuenhausener Str. 208<br>
+                41515 Grevenbroich<br>
+                <a href="https://www.openstreetmap.org/search?query=Neuenhausener%20Stra%C3%9Fe%20208%2C%2041515%20Grevenbroich" target="_blank" rel="noopener">Anfahrt auf der Karte ansehen</a>
+              </address>
+              <a class="telefon" href="tel:+492181659320">02181 659320</a>
+              <p class="fax">Fax 02181 659555 <span class="pruefen">bitte prüfen</span></p>
+              <h3>Sprechzeiten</h3>
+              <dl class="zeiten">
+                <div><dt>Montag, Dienstag &amp; Donnerstag</dt><dd>8:00 – 18:30 Uhr</dd></div>
+                <div><dt>Mittwoch &amp; Freitag</dt><dd>7:00 – 15:00 Uhr</dd></div>
+              </dl>
+            </div>
+            <div class="post">
+              <h3>Schreiben Sie uns</h3>
+              <dl>
+                <div><dt>Allgemeine Fragen</dt><dd><a href="mailto:info@goeke-schwarz.de">info@goeke-schwarz.de</a></dd></div>
+                <div><dt>Abrechnung &amp; Kostenvoranschläge</dt><dd><a href="mailto:abrechnung@goeke-schwarz.de">abrechnung@goeke-schwarz.de</a></dd></div>
+                <div><dt>Lieferanten &amp; Steuerbüro</dt><dd><a href="mailto:buchhaltung@goeke-schwarz.de">buchhaltung@goeke-schwarz.de</a></dd></div>
+                <div><dt>Geschäftsführung persönlich</dt><dd><a href="mailto:k.goeke@goeke-schwarz.de">k.goeke@goeke-schwarz.de</a><a href="mailto:l.schwarz@goeke-schwarz.de">l.schwarz@goeke-schwarz.de</a></dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Footer and dialog</h3>
+      <div class="sg-demo" data-snippet>
+        <footer class="fuss" lang="de">
+          <div class="breite">
+            <a class="logo" href="#start">
+              <svg aria-hidden="true"><use href="#signet"/></svg>
+              <span><b>Goeke &amp; Schwarz</b><small>Zahntechnik GmbH</small></span>
+            </a>
+            <ul>
+              <li><button type="button" data-dialog="impressum">Impressum</button></li>
+              <li><button type="button" data-dialog="datenschutz">Datenschutz</button></li>
+            </ul>
+          </div>
+        </footer>
+        <dialog class="dialog" id="impressum" aria-labelledby="impressum-titel" lang="de">
+          <h2 id="impressum-titel">Impressum</h2>
+          <p>Platzhalter. Registerdaten, Umsatzsteuer-ID und Vertretungsberechtigte der Goeke &amp; Schwarz Zahntechnik GmbH werden vor dem Livegang ergänzt.</p>
+          <form method="dialog"><button class="knopf voll">Schließen</button></form>
+        </dialog>
+        <dialog class="dialog" id="datenschutz" aria-labelledby="datenschutz-titel" lang="de">
+          <h2 id="datenschutz-titel">Datenschutz</h2>
+          <p>Platzhalter. Die Datenschutzerklärung wird vor dem Livegang ergänzt.</p>
+          <form method="dialog"><button class="knopf voll">Schließen</button></form>
+        </dialog>
+      </div>
+    </div>
+  </section>
+
+  <section class="sg-section" id="guides">
+    <div class="breite">
+      <h2>Guides</h2>
+      <p class="sg-note">Written guidance, in Markdown.</p>
+      <p><a href="README.md">Overview</a><br><a href="guides/foundations.md">Foundations</a><br><a href="guides/logo.md">Logo</a><br><a href="guides/components.md">Components</a><br><a href="guides/patterns.md">Patterns</a><br><a href="guides/content.md">Content</a><br><a href="guides/accessibility.md">Accessibility</a></p>
+    </div>
+  </section>
+</main>
+
+<script>
+// Style guide page only. Runs before design-system.js so snippets show the authored markup.
+for (const demo of document.querySelectorAll('[data-snippet]')) {
+  const lines = demo.innerHTML.replace(/^\s*\n|\s+$/g, '').split('\n');
+  const indent = Math.min(...lines.filter(l => l.trim()).map(l => l.match(/^ */)[0].length));
+  const details = document.createElement('details');
+  details.className = 'sg-code';
+  details.innerHTML = '<summary>Markup</summary><pre><code></code></pre>';
+  details.querySelector('code').textContent = lines.map(l => l.slice(indent)).join('\n');
+  demo.after(details);
+  demo.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); });
+}
+
+const styles = getComputedStyle(document.documentElement);
+const value = name => styles.getPropertyValue('--' + name).trim();
+const el = (tag, className, html) => Object.assign(document.createElement(tag), { className, innerHTML: html });
+
+for (const list of [document.getElementById('sg-swatches'), document.getElementById('sg-gradients')]) {
+  for (const name of list.dataset.tokens.split(' ')) {
+    const item = el('li', 'sg-swatch', '<i></i><div><b></b><span></span></div>');
+    item.querySelector('i').style.background = `var(--${name})`;
+    item.querySelector('b').textContent = '--' + name;
+    item.querySelector('span').textContent = value(name);
+    list.append(item);
+  }
+}
+
+const luminance = hex => {
+  const full = hex.length === 4 ? '#' + [...hex.slice(1)].map(c => c + c).join('') : hex;
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(full.slice(i, i + 2), 16) / 255)
+    .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+  return .2126 * r + .7152 * g + .0722 * b;
+};
+const pairs = document.getElementById('sg-pairs');
+for (const pair of pairs.dataset.pairs.split(' ')) {
+  const [fg, bg] = pair.split(':');
+  const [light, dark] = [luminance(value(fg)), luminance(value(bg))].sort((a, b) => b - a);
+  const item = el('li', 'sg-pair', `<b>Aa</b>${fg} on ${bg}<br>${((light + .05) / (dark + .05)).toFixed(1)} : 1`);
+  Object.assign(item.style, { color: `var(--${fg})`, background: `var(--${bg})` });
+  item.querySelector('b').style.color = 'inherit';
+  pairs.append(item);
+}
+
+const spacing = document.getElementById('sg-spacing');
+for (const name of spacing.dataset.tokens.split(' ')) {
+  const row = el('div', 'sg-space', `<code>--${name}</code><i></i>`);
+  row.title = value(name);
+  row.querySelector('i').style.width = `var(--${name})`;
+  spacing.append(row);
+}
+
+document.querySelector('[data-replay]').addEventListener('click', () =>
+  GoekeSchwarz.signetScan(document.querySelector('#shape [data-signet-scan]')));
+</script>
+<script src="js/design-system.js"></script>
+</body>
+</html>
