@@ -4,6 +4,22 @@
 
 A prototype in Blazor WebAssembly, in [`src/Website`](src/Website). It follows the [design system](docs/design-system/README.md) and the [mockup](docs/mockup/index.html), and needs no server or API. Requires the .NET 10 SDK.
 
+The website is in German and English. Visitors switch with **DE / EN** in the menu; until then, German browsers see German and all others English.
+
+### Texts
+
+The texts are resource files in [`src/Website/Localization`](src/Website/Localization):
+
+| File | Content |
+| --- | --- |
+| `Texts.resx` | German, the original |
+| `Texts.en.resx` | English |
+| `Texts.Designer.cs` | Generated from `Texts.resx`: one property per text. Do not edit |
+
+- Add or remove a text in both `.resx` files; the build fails if their names differ.
+- Visual Studio and Rider generate `Texts.Designer.cs` again when `Texts.resx` is saved. `dotnet build` does not, so after adding, renaming or removing a text elsewhere, run the generator in the IDE and commit the result.
+- The loading, error and no-JavaScript messages appear without the app, so both languages of them are in [`index.html`](src/Website/wwwroot/index.html).
+
 Run locally:
 
 ```

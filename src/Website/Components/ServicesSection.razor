@@ -1,15 +1,17 @@
+@inherits LocalizedComponent
+
 <section class="abschnitt abschnitt--graphit leistungen" id="leistungen">
     <div class="breite">
-        <h2>Leistungen</h2>
+        <h2>@Texts.Services</h2>
         <ol class="raster">
-            @for (var i = 0; i < Services.Length; i++)
+            @{ var number = 0; }
+            @foreach (var (title, items) in Services)
             {
-                var service = Services[i];
                 <li>
-                    <span class="nr">@((i + 1).ToString("00"))</span>
-                    <h3>@service.Title</h3>
+                    <span class="nr">@((++number).ToString("00"))</span>
+                    <h3>@title</h3>
                     <ul>
-                        @foreach (var item in service.Items)
+                        @foreach (var item in items)
                         {
                             <li>@item</li>
                         }
@@ -21,53 +23,54 @@
 </section>
 
 @code {
-    private static readonly (string Title, string[] Items)[] Services =
+    // A property, not a field: the texts are read again after a language switch.
+    private static (string Title, string[] Items)[] Services =>
     [
-        ("Festsitzender Zahnersatz",
+        (Texts.ServiceFixed,
         [
-            "Kronen und Brücken aus Zirkonoxid",
-            "Vollkeramische Restaurationen",
-            "Lithiumdisilikat-Versorgungen (z. B. IPS e.max)",
-            "Veneers, Inlays, Onlays und Teilkronen",
-            "Metallkeramische Versorgungen",
-            "Individuelle ästhetische Frontzahnrestaurationen",
+            Texts.ServiceFixedCrowns,
+            Texts.ServiceFixedCeramic,
+            Texts.ServiceFixedDisilicate,
+            Texts.ServiceFixedVeneers,
+            Texts.ServiceFixedMetalCeramic,
+            Texts.ServiceFixedAnterior,
         ]),
-        ("Implantatprothetik",
+        (Texts.ServiceImplant,
         [
-            "Individuelle Implantatabutments",
-            "Verschraubte und zementierte Implantatkronen",
-            "Implantatgetragene Brücken",
-            "Implantatgetragene herausnehmbare Versorgungen",
-            "Steg- und Teleskopkonstruktionen auf Implantaten",
+            Texts.ServiceImplantAbutments,
+            Texts.ServiceImplantCrowns,
+            Texts.ServiceImplantBridges,
+            Texts.ServiceImplantRemovable,
+            Texts.ServiceImplantBars,
         ]),
-        ("Herausnehmbarer & kombinierter Zahnersatz",
+        (Texts.ServiceRemovable,
         [
-            "Teleskoparbeiten",
-            "Geschiebeversorgungen",
-            "Modellgussprothesen",
-            "Total- und Teilprothesen",
-            "Individuelle Kombinationsarbeiten",
-            "Prothesenreparaturen und Erweiterungen",
+            Texts.ServiceRemovableTelescopic,
+            Texts.ServiceRemovableAttachments,
+            Texts.ServiceRemovableCastPartial,
+            Texts.ServiceRemovableDentures,
+            Texts.ServiceRemovableCombined,
+            Texts.ServiceRemovableRepairs,
         ]),
-        ("Flexible Prothesen & Spezialkunststoffe",
+        (Texts.ServiceFlexible,
         [
-            "Valplast-Prothesen",
-            "Astron-Prothesen",
-            "Ästhetische Interims- und Sonderversorgungen",
+            Texts.ServiceFlexibleValplast,
+            Texts.ServiceFlexibleAstron,
+            Texts.ServiceFlexibleInterim,
         ]),
-        ("Schienen & Funktion",
+        (Texts.ServiceSplints,
         [
-            "Individuelle Knirscherschienen",
-            "Aufbiss- und Entspannungsschienen",
-            "Schnarcherschienen",
-            "Individuelle funktionelle Schienenversorgungen",
+            Texts.ServiceSplintsGrinding,
+            Texts.ServiceSplintsBite,
+            Texts.ServiceSplintsSnoring,
+            Texts.ServiceSplintsFunctional,
         ]),
-        ("Digitale Zahntechnik & CAD/CAM",
+        (Texts.ServiceDigital,
         [
-            "Digitale Konstruktion mit CAD-Software",
-            "Eigene CAD/CAM-Frästechnik",
-            "Digitale Verarbeitung von Intraoralscans",
-            "Digitale Planung und individuelle Konstruktionen",
+            Texts.ServiceDigitalDesign,
+            Texts.ServiceDigitalMilling,
+            Texts.ServiceDigitalScans,
+            Texts.ServiceDigitalPlanning,
         ]),
     ];
 }

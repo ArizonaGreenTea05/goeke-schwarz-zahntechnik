@@ -46,7 +46,7 @@ Use real `a` and `button` elements. Tab order follows reading order.
 
 ## Structure
 
-- `lang="de"` on the page (needed for pronunciation and hyphenation).
+- `lang` on the page matches the language shown, `de` or `en` (needed for pronunciation and hyphenation).
 - One `h1`; each section starts with an `h2`.
 - Landmarks: `header`, `nav` with `aria-label`, `main`, `footer`.
 - Lists for navigation, services, team and timeline; description lists for hours and email.
@@ -54,7 +54,7 @@ Use real `a` and `button` elements. Tab order follows reading order.
 
 ## Images and graphics
 
-Signet, icons and initials are decorative and hidden. Real photographs need German `alt` text, except portraits directly followed by the person's name.
+Signet, icons and initials are decorative and hidden. Real photographs need `alt` text in the language of the page, except portraits directly followed by the person's name.
 
 ## Motion
 
@@ -76,6 +76,6 @@ Only the signet scan starts by itself; it runs once and finishes within about 2.
 - [ ] 320 px width: no horizontal scrolling
 - [ ] Zoom to 200 %: nothing overlaps or disappears
 - [ ] Reduced motion: the mark appears complete
-- [ ] All photos have suitable `alt` text
-- [ ] Screen reader pass in German
+- [ ] All photos have suitable `alt` text in both languages
+- [ ] Screen reader pass in German and English
 - [ ] No draft tags or placeholders remain

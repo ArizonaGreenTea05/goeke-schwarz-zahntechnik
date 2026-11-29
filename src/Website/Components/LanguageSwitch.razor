@@ -1,0 +1,14 @@
+@inherits LocalizedComponent
+
+<div class="sprachwahl" role="group" aria-label="@Texts.LanguageChoice">
+    @foreach (var language in Language.All)
+    {
+        <button type="button" lang="@language.Code" aria-label="@language.Name"
+                aria-pressed="@(language == Current ? "true" : "false")"
+                @onclick="() => OnChoose.InvokeAsync(language)">@language.Code.ToUpperInvariant()</button>
+    }
+</div>
+
+@code {
+    [Parameter] public EventCallback<Language> OnChoose { get; set; }
+}

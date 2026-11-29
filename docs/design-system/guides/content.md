@@ -1,6 +1,8 @@
 # Content
 
-The website is in German. The owners asked for a simple site with few, precise texts.
+The website is in German and English. German is the original: write it first, then translate. The owners asked for a simple site with few, precise texts.
+
+The website texts are in [`Texts.resx`](../../../src/Website/Localization/Texts.resx) (German) and [`Texts.en.resx`](../../../src/Website/Localization/Texts.en.resx) (English); see the [project README](../../../README.md#texts). A text missing in one language fails the build.
 
 ## Voice
 
@@ -12,14 +14,14 @@ The website is in German. The owners asked for a simple site with few, precise t
 
 ## Fixed lines
 
-| Purpose | Text |
-|---|---|
-| Hero headline | Tradition bewahren. Zukunft gestalten. |
-| Hero lead | Über 30 Jahre Erfahrung. Zwei Generationen. Eine Leidenschaft für Zahntechnik. |
-| Claim | Aus Tradition verbunden, für die Zukunft gemacht. |
-| Change of name | Ein neuer Name. Die gleichen Werte. |
+| Purpose | German | English |
+|---|---|---|
+| Hero headline | Tradition bewahren. Zukunft gestalten. | Preserving tradition. Shaping the future. |
+| Hero lead | Über 30 Jahre Erfahrung. Zwei Generationen. Eine Leidenschaft für Zahntechnik. | Over 30 years of experience. Two generations. One passion for dental technology. |
+| Claim | Aus Tradition verbunden, für die Zukunft gemacht. | Rooted in tradition, made for the future. |
+| Change of name | Ein neuer Name. Die gleichen Werte. | A new name. The same values. |
 
-The laboratory was founded in 1993; keep "Über 30 Jahre" accurate.
+The laboratory was founded in 1993; keep "Über 30 Jahre" and "Over 30 years" accurate.
 
 ## Names
 
@@ -31,35 +33,42 @@ The laboratory was founded in 1993; keep "Über 30 Jahre" accurate.
 
 Always "&" with a space on both sides, never "und".
 
+## English
+
+- British spelling: "enquiries", "advisers".
+- The same voice: address visitors as **you**; the company speaks as **we**.
+- Translate the meaning, not word for word. Do not claim more than the German text, especially for qualifications.
+- Names, addresses and product names stay as they are.
+
 ## Headlines and labels
 
-- Sentence case, following German capitalisation. No capitals for emphasis.
+- Sentence case; German follows German capitalisation. No capitals for emphasis.
 - A full stop is allowed in two-part claims; plain section headlines have none ("Leistungen").
-- Menu: Start, Geschichte, Leistungen, Team, Kontakt.
+- Menu: Start, Geschichte, Leistungen, Team, Kontakt. In English: Home, History, Services, Team, Contact.
 
 ## Buttons and links
 
 Say what happens, usually object and verb, three words at most.
 
-| Use | Avoid |
-|---|---|
-| Kontakt aufnehmen | Hier klicken |
-| Leistungen ansehen | Mehr |
-| Team kennenlernen | Weiter |
-| Anfahrt auf der Karte ansehen | Karte |
-| Schließen | OK |
+| Use | English | Avoid |
+|---|---|---|
+| Kontakt aufnehmen | Contact us | Hier klicken |
+| Leistungen ansehen | View our services | Mehr |
+| Team kennenlernen | Meet the team | Weiter |
+| Anfahrt auf der Karte ansehen | View directions on a map | Karte |
+| Schließen | Close | OK |
 
 ## Formats
 
 | Item | Format |
 |---|---|
-| Time range | `8:00 – 18:30 Uhr` (en dash with spaces) |
-| Days | `Montag, Dienstag & Donnerstag` |
+| Time range | `8:00 – 18:30 Uhr`, in English `8:00 – 18:30` (en dash with spaces) |
+| Days | `Montag, Dienstag & Donnerstag`, in English `Monday, Tuesday & Thursday` |
 | Phone, shown | `02181 659320` |
 | Phone, link | `tel:+492181659320` |
 | Email | Lower case, shown in full, with its purpose as the label |
 | Address | `Neuenhausener Str. 208`, `41515 Grevenbroich` |
-| Abbreviation | `z.&nbsp;B.` with a non-breaking space |
+| Abbreviation | `z.&nbsp;B.` with a non-breaking space; in English `e.g.` |
 | Products | As the maker writes them: IPS e.max, Valplast, Astron |
 | Technology | CAD/CAM |
 
@@ -67,9 +76,16 @@ Say what happens, usually object and verb, three words at most.
 
 Use the form that fits the person: Zahntechnikermeisterin or Zahntechnikermeister, Geschäftsführerin or Geschäftsführer, Firmengründer. Ask people how they want to be named.
 
+| German | English |
+|---|---|
+| Zahntechnikermeisterin, Zahntechnikermeister | Master dental technician |
+| Betriebswirtin | Business administrator |
+| Geschäftsführerin, Geschäftsführer | Managing director |
+| Firmengründer | Company founder |
+
 ## Images and accessibility text
 
-- Describe what matters in the picture, in German, without "Bild von".
+- Describe what matters in the picture, in both languages, without "Bild von" or "image of".
 - Decorative graphics get no description (`alt=""` or `aria-hidden`).
 
 ## Open items from the mockup
@@ -79,4 +95,5 @@ Use the form that fits the person: Zahntechnikermeisterin or Zahntechnikermeiste
 | Fax | The company document says 02181 659555 and marks it "??"; the old website says 02181 659666 |
 | Staff | The history text says 14 employees; the team list has 15 names |
 | Services | The old website also describes CMD treatment and shows what appears to be sports mouthguards; neither is in the new list |
-| Legal pages | Register, tax and representative details are still needed |
+| Legal pages | Register, tax and representative details are still needed; decide whether the English pages need a note that the German version is binding |
+| English | The owners have not yet reviewed the translation, including the job titles |
