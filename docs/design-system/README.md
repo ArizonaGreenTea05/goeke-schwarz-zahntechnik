@@ -1,6 +1,6 @@
 # Goeke & Schwarz design system
 
-Version 0.1, derived from the website mockup in [`mockup/index.html`](../../mockup/index.html).
+Version 0.1, derived from the website mockup in [`docs/mockup/index.html`](../mockup/index.html).
 
 **Start here:** open [`index.html`](index.html) in a browser for the visual style guide.
 
