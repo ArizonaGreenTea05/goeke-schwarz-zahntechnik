@@ -1,0 +1,128 @@
+# Publishes the website to GitHub Pages through the gh-pages branch:
+#   /             the latest release
+#   /pr/<number>/ the preview of an open pull request, removed when it is closed
+name: Pages
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+  release:
+    types: [released]
+  workflow_dispatch: # publishes the latest release again
+
+permissions:
+  contents: read
+
+# A newer run for the same pull request (or for the release) replaces an older one.
+concurrency:
+  group: pages-${{ github.event.pull_request.number || 'release' }}
+  cancel-in-progress: true
+
+jobs:
+  # Runs the code of the pull request, so it gets no write access.
+  build:
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    steps:
+      # Always the latest release, even if an older one was published or edited last.
+      - name: Find the latest release
+        id: release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+          echo "ref=refs/tags/$tag" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v7
+        with:
+          # Empty for pull requests: checkout then takes the merge commit of the pull request.
+          ref: ${{ steps.release.outputs.ref }}
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - run: dotnet publish src/Website -c Release -o publish
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: website
+          path: publish/wwwroot
+
+  deploy:
+    needs: build
+    # Also runs without a build, to remove the preview of a closed pull request.
+    # Pull requests from forks get a read-only token, so they are only built.
+    if: >-
+      !cancelled() &&
+      (needs.build.result == 'success' || github.event.action == 'closed') &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the gh-pages branch
+      pages: write # start the Pages build
+      pull-requests: write # comment the preview address
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }} # empty for a release
+      CLOSED: ${{ github.event.action == 'closed' }}
+    steps:
+      - uses: actions/download-artifact@v8
+        if: github.event.action != 'closed'
+        with:
+          name: website
+          path: site
+
+      - name: Update the gh-pages branch
+        run: |
+          remote="https://x-access-token:$GH_TOKEN@github.com/$GH_REPO"
+          # Another run may push in between: start over until the push goes through.
+          for attempt in 1 2 3 4 5; do
+            rm -rf pages
+            # The first run ever creates the branch.
+            git clone --depth 1 --branch gh-pages "$remote" pages || git init --initial-branch gh-pages pages
+
+            if [ -n "$PR" ]; then
+              rm -rf "pages/pr/$PR"
+              if [ "$CLOSED" != true ]; then
+                mkdir -p "pages/pr/$PR"
+                cp -a site/. "pages/pr/$PR"
+              fi
+            else
+              # Replace the release, keep the previews.
+              find pages -mindepth 1 -maxdepth 1 ! -name .git ! -name pr -exec rm -rf {} +
+              cp -a site/. pages
+            fi
+            # Without this file Pages drops folders starting with "_", such as _framework.
+            touch pages/.nojekyll
+
+            git -C pages add --all
+            if git -C pages diff --cached --quiet; then
+              exit 0
+            fi
+            git -C pages \
+              -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit --quiet --message "Publish ${PR:+pull request $PR, }run $GITHUB_RUN_ID"
+            if git -C pages push "$remote" gh-pages; then
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          exit 1
+
+      - name: Start the Pages build
+        run: |
+          if ! url=$(gh api "repos/$GH_REPO/pages" --jq .html_url); then
+            echo "::error::GitHub Pages is not enabled. Enable it under Settings > Pages: deploy from a branch, gh-pages, / (root). Then run this job again."
+            exit 1
+          fi
+          # A push made with GITHUB_TOKEN does not start a build by itself.
+          gh api --method POST "repos/$GH_REPO/pages/builds" --silent
+
+          if [ -n "$PR" ] && [ "$CLOSED" != true ]; then
+            gh pr comment "$PR" --edit-last --create-if-none \
+              --body "Preview: ${url%/}/pr/$PR/ (updates take about a minute to appear)"
+          fi
