@@ -1,0 +1,102 @@
+# Patterns
+
+How the components combine into the website.
+
+## Page anatomy
+
+A single page. The menu links to sections on it.
+
+| Order | Section | `id` | Surface | Components |
+|---|---|---|---|---|
+| 1 | Header | | `nacht`, translucent | Logo lockup, main menu |
+| 2 | Start | `start` | Hero gradient | Hero, signet disc |
+| 3 | Geschichte | `geschichte` | `nacht` | Panel, photo placeholder, fact list, timeline |
+| 4 | Leistungen | `leistungen` | `graphit` | Service grid |
+| 5 | Team | `team` | `papier` | Team |
+| 6 | Kontakt | `kontakt` | `nacht` | Contact block, email directory |
+| 7 | Footer | | `nacht`, hairline | Footer, dialogs |
+
+## Page skeleton
+
+```html
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Goeke &amp; Schwarz Zahntechnik</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <!-- fonts: self-host for the live site -->
+  <link rel="stylesheet" href="css/design-system.css">
+  <script src="js/design-system.js" defer></script>
+</head>
+<body>
+  <!-- contents of assets/signet-symbol.svg -->
+  <a class="knopf voll sprunglink" href="#inhalt">Zum Inhalt springen</a>
+  <header class="kopf"><div class="breite">…</div></header>
+  <main id="inhalt">
+    <section class="start" id="start"><div class="breite">…</div></section>
+    <section class="abschnitt" id="geschichte"><div class="breite">…</div></section>
+    <section class="abschnitt abschnitt--graphit leistungen" id="leistungen"><div class="breite">…</div></section>
+    <section class="abschnitt abschnitt--papier team" id="team"><div class="breite">…</div></section>
+    <section class="abschnitt kontakt" id="kontakt"><div class="breite">…</div></section>
+  </main>
+  <footer class="fuss"><div class="breite">…</div></footer>
+</body>
+</html>
+```
+
+The symbol must be inline: browsers do not load `<use href="file.svg#id">` from a page opened as a local file.
+
+## Responsive behaviour
+
+| Part | Wide | ≤ 68 rem | ≤ 54 rem | ≤ 40 rem |
+|---|---|---|---|---|
+| Menu | Inline | Tighter spacing | Button and panel | |
+| Logo | Full | | | Compact |
+| Hero | Text beside disc | | Stacked, disc below | |
+| Panel | 3 columns | 2, facts below | | 1 |
+| Timeline | Horizontal | Vertical | | |
+| Services | 3 columns | 2 | | 1 |
+| Leadership | 3 | | | 1 |
+| Team | 6 | 4 | | 2 |
+| Contact | 2 columns | | 1 | |
+
+## Navigation
+
+- Menu labels match section headlines or are shorter versions of them.
+- Anchored sections stop below the sticky header (`scroll-padding-top`).
+- The hero offers contact first, services second.
+
+## Content not yet available
+
+| Gap | Show | Before launch |
+|---|---|---|
+| Photo of work | Photo placeholder with description | Real image |
+| Portrait | Initials | Real image, or keep initials for everyone |
+| Unconfirmed fact | Draft tag | Confirm, then remove the tag |
+| Legal text | Dialog marked "Platzhalter" | Complete Impressum and Datenschutzerklärung |
+
+## Privacy by default
+
+The design uses no cookies, tracking, embedded maps, videos or contact form. Adding any of these changes the legal requirements and may require a consent step. The one third-party request today is Google Fonts, which should be replaced by self-hosted files.
+
+## Adding a section
+
+1. Choose a surface that differs from both neighbours.
+2. Start with `.abschnitt`, then `.breite`, then one `h2`.
+3. Reuse existing components; separate items with hairlines before inventing cards.
+4. Check the four widths in the table above, keyboard use and reduced motion.
+
+## Moving from the old website
+
+If the new site replaces `ruetten-dentaltechnik.de`, redirect the old addresses:
+
+| Old page | New target |
+|---|---|
+| `index.html` | `/` |
+| `zahnarztinfos.html`, `patienteninfos.html` | `/#leistungen` |
+| `dentallabor.html` | `/#geschichte` |
+| `team.html` | `/#team` |
+| `kontakt.php` | `/#kontakt` |
+| `impressum.html`, `datenschutz.html` | The new legal pages |
