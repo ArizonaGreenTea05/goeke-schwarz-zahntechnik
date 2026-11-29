@@ -1,15 +1,22 @@
+@inherits LocalizedComponent
+
 <header class="kopf">
     <div class="breite">
         <Logo />
-        <nav class="menueleiste" aria-label="Hauptmenü">
-            <button class="menue" type="button" aria-expanded="false" aria-controls="menueliste">Menü</button>
+        <nav class="menueleiste" aria-label="@Texts.MainMenu">
+            <button class="menue" type="button" aria-expanded="false" aria-controls="menueliste">@Texts.Menu</button>
             <ul id="menueliste">
-                <li><a href="#start">Start</a></li>
-                <li><a href="#geschichte">Geschichte</a></li>
-                <li><a href="#leistungen">Leistungen</a></li>
-                <li><a href="#team">Team</a></li>
-                <li><a class="knopf" href="#kontakt">Kontakt</a></li>
+                <li><a href="#start">@Texts.Home</a></li>
+                <li><a href="#geschichte">@Texts.History</a></li>
+                <li><a href="#leistungen">@Texts.Services</a></li>
+                <li><a href="#team">@Texts.Team</a></li>
+                <li><a class="knopf" href="#kontakt">@Texts.Contact</a></li>
+                <li><LanguageSwitch OnChoose="OnChooseLanguage" /></li>
             </ul>
         </nav>
     </div>
 </header>
+
+@code {
+    [Parameter] public EventCallback<Language> OnChooseLanguage { get; set; }
+}

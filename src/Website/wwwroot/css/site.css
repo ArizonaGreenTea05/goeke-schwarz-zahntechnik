@@ -1,5 +1,9 @@
 /* Only what the app shell needs; page styles belong in the design system. */
 
+/* The shell is written in both languages: show the one on <html lang> (js/language.js). */
+html[lang="de"] :is(.laden, #blazor-error-ui) [lang="en"],
+html[lang="en"] :is(.laden, #blazor-error-ui) [lang="de"] { display: none; }
+
 .laden { display: grid; place-content: center; justify-items: center; gap: var(--abstand-4); min-height: 100svh; color: var(--leise); font-size: var(--schrift-bedien); }
 .ohne-skript { margin: 0; padding: var(--abschnitt) var(--rand); text-align: center; }
 

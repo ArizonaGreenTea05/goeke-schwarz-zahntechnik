@@ -1,16 +1,18 @@
+@inherits LocalizedComponent
+
 <section class="abschnitt abschnitt--papier team" id="team">
     <div class="breite">
-        <h2>Das Team</h2>
-        <p>Die Porträtfotos folgen.</p>
+        <h2>@Texts.TeamHeadline</h2>
+        <p>@Texts.PortraitsToFollow</p>
 
         <ul class="leitung">
-            @foreach (var leader in Leadership)
+            @foreach (var (name, role, qualification, biography) in Leadership)
             {
                 <li class="person">
-                    <div class="bild" aria-hidden="true">@Initials(leader.Name)</div>
-                    <h3>@leader.Name</h3>
-                    <p class="rolle">@leader.Role<br />@leader.Qualification</p>
-                    <p class="vita">@leader.Biography</p>
+                    <div class="bild" aria-hidden="true">@Initials(name)</div>
+                    <h3>@name</h3>
+                    <p class="rolle">@role<br />@qualification</p>
+                    <p class="vita">@biography</p>
                 </li>
             }
         </ul>
@@ -32,20 +34,18 @@
 </section>
 
 @code {
-    private static readonly (string Name, string Role, string Qualification, string Biography)[] Leadership =
+    // Properties, not fields: the texts are read again after a language switch.
+    private static (string Name, string Role, string Qualification, string Biography)[] Leadership =>
     [
-        ("Kathrin Goeke", "Geschäftsführerin", "Zahntechnikermeisterin, Betriebswirtin",
-            "Seit 2009 im Familienbetrieb und seit 2017 in der Geschäftsführung."),
-        ("Leon Schwarz", "Geschäftsführer", "Zahntechnikermeister",
-            "Schon seine Ausbildung hat er bei Zahntechnik Rütten absolviert und sich seitdem fachlich weiterentwickelt."),
-        ("Paul Rütten", "Firmengründer", "Zahntechnikermeister",
-            "Bringt seine Erfahrung auch künftig in den Laboralltag ein."),
+        ("Kathrin Goeke", Texts.KathrinGoekeRole, Texts.KathrinGoekeQualification, Texts.KathrinGoekeBiography),
+        ("Leon Schwarz", Texts.LeonSchwarzRole, Texts.LeonSchwarzQualification, Texts.LeonSchwarzBiography),
+        ("Paul Rütten", Texts.PaulRuettenRole, Texts.PaulRuettenQualification, Texts.PaulRuettenBiography),
     ];
 
     // Do not invent roles: leave null until confirmed.
-    private static readonly (string Name, string? Role)[] Staff =
+    private static (string Name, string? Role)[] Staff =>
     [
-        ("Birgit Rütten", "Administration"),
+        ("Birgit Rütten", Texts.Administration),
         ("Jörg Schälte", null),
         ("Markus Kirberg", null),
         ("Birgit Hanke", null),

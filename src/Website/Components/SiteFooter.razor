@@ -1,20 +1,22 @@
+@inherits LocalizedComponent
+
 <footer class="fuss">
     <div class="breite">
         <Logo />
         <ul>
-            <li><button type="button" data-dialog="impressum">Impressum</button></li>
-            <li><button type="button" data-dialog="datenschutz">Datenschutz</button></li>
+            <li><button type="button" data-dialog="impressum">@Texts.LegalNotice</button></li>
+            <li><button type="button" data-dialog="datenschutz">@Texts.Privacy</button></li>
         </ul>
     </div>
 </footer>
 
 <dialog class="dialog" id="impressum" aria-labelledby="impressum-titel">
-    <h2 id="impressum-titel">Impressum</h2>
-    <p>Platzhalter. Registerdaten, Umsatzsteuer-ID und Vertretungsberechtigte der Goeke &amp; Schwarz Zahntechnik GmbH werden vor dem Livegang ergänzt.</p>
-    <form method="dialog"><button class="knopf voll">Schließen</button></form>
+    <h2 id="impressum-titel">@Texts.LegalNotice</h2>
+    <p>@Texts.LegalNoticeText</p>
+    <form method="dialog"><button class="knopf voll">@Texts.Close</button></form>
 </dialog>
 <dialog class="dialog" id="datenschutz" aria-labelledby="datenschutz-titel">
-    <h2 id="datenschutz-titel">Datenschutz</h2>
-    <p>Platzhalter. Die Datenschutzerklärung wird vor dem Livegang ergänzt.</p>
-    <form method="dialog"><button class="knopf voll">Schließen</button></form>
+    <h2 id="datenschutz-titel">@Texts.Privacy</h2>
+    <p>@Texts.PrivacyText</p>
+    <form method="dialog"><button class="knopf voll">@Texts.Close</button></form>
 </dialog>

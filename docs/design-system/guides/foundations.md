@@ -87,7 +87,7 @@ The scale records the mockup exactly, so several steps are very close (.84, .85,
 - Capitals are reserved for the logo. Labels and buttons are not set in capitals.
 - Keep body text under about 75 characters per line. Components limit this with `max-width` (hero lead 33 rem, biography 19 rem).
 - Opening hours use tabular figures.
-- German compounds are long: lists use `hyphens: auto`, which needs `lang="de"` on the page.
+- German compounds are long: lists use `hyphens: auto`, which needs the matching `lang` on the page.
 
 ### Font loading
 

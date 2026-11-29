@@ -1,6 +1,6 @@
 # Goeke & Schwarz design system
 
-Version 0.2, derived from the website mockup in [`docs/mockup/index.html`](../mockup/index.html).
+Version 0.3, derived from the website mockup in [`docs/mockup/index.html`](../mockup/index.html).
 
 **Start here:** open [`index.html`](index.html) in a browser for the visual style guide.
 
@@ -21,7 +21,7 @@ Version 0.2, derived from the website mockup in [`docs/mockup/index.html`](../mo
 | [`guides/logo.md`](guides/logo.md) | Logo files, sizes, clear space, line widths |
 | [`guides/components.md`](guides/components.md) | Each component: use, states, behaviour, accessibility |
 | [`guides/patterns.md`](guides/patterns.md) | Page structure, responsive behaviour, redirects |
-| [`guides/content.md`](guides/content.md) | German voice, names, labels, formats |
+| [`guides/content.md`](guides/content.md) | German and English voice, names, labels, formats |
 | [`guides/accessibility.md`](guides/accessibility.md) | Contrast, focus, keyboard, known limits |
 | [`tokens/tokens.css`](tokens/tokens.css) | Design tokens (source of truth) |
 | [`tokens/tokens.json`](tokens/tokens.json) | The same values as nested `value` / `comment` JSON |
@@ -52,6 +52,7 @@ The mockup is self-contained and does not load these files. The system reproduce
 | Repeated values became tokens | One place to change them |
 | Dialog buttons use Montserrat and a pointer cursor | The mockup shows the browser's default font there |
 | Added a skip link | Keyboard access |
+| Added a language switch | The website is also in English |
 | Escape returns focus to the menu button | Keyboard access |
 
 Clear space, minimum logo sizes and photo direction are **proposals**: the mockup does not define them.
@@ -73,5 +74,6 @@ Clear space, minimum logo sizes and photo direction are **proposals**: the mocku
 
 | Version | Date | Change |
 |---|---|---|
+| 0.3 | 2026-11-29 | Added the language switch (`.sprachwahl`) and the English content rules; tighter menu spacing up to 68 rem to make room |
 | 0.2 | 2026-11-29 | Added `GoekeSchwarz.init()` for markup rendered after the script ran |
 | 0.1 | 2026-11-29 | First version, derived from the mockup |

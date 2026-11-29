@@ -6,9 +6,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>GoekeSchwarz.Website</RootNamespace>
     <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
-    <!-- Static German content: no culture or time zone data to download. -->
+    <!-- Nothing is formatted by culture: no culture or time zone data to download. -->
     <InvariantGlobalization>true</InvariantGlobalization>
     <BlazorEnableTimeZoneSupport>false</BlazorEnableTimeZoneSupport>
+    <!-- Cultures can still be named: "en" selects Localization/Texts.en.resx. -->
+    <PredefinedCulturesOnly>false</PredefinedCulturesOnly>
+    <!-- The language of Localization/Texts.resx. -->
+    <NeutralLanguage>de</NeutralLanguage>
   </PropertyGroup>
 
   <ItemGroup>
@@ -25,6 +29,35 @@
     <Content Include="@(DesignSystem->'wwwroot\design-system\%(RecursiveDir)%(Filename)%(Extension)')" CopyToPublishDirectory="PreserveNewest" />
     <EmbeddedResource Include="..\..\docs\design-system\assets\signet-symbol.svg" LogicalName="signet-symbol.svg" />
   </ItemGroup>
+
+  <!-- Visual Studio and Rider generate Texts.Designer.cs again when Texts.resx is saved; dotnet build does not. -->
+  <ItemGroup>
+    <EmbeddedResource Update="Localization\Texts.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Texts.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <Compile Update="Localization\Texts.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Texts.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <!-- A text missing in English would silently show in German: fail the build instead. -->
+  <Target Name="CheckTranslations" BeforeTargets="BeforeBuild">
+    <XmlPeek XmlInputPath="Localization/Texts.resx" Query="/root/data/@name">
+      <Output TaskParameter="Result" ItemName="GermanText" />
+    </XmlPeek>
+    <XmlPeek XmlInputPath="Localization/Texts.en.resx" Query="/root/data/@name">
+      <Output TaskParameter="Result" ItemName="EnglishText" />
+    </XmlPeek>
+    <ItemGroup>
+      <NotInEnglish Include="@(GermanText)" Exclude="@(EnglishText)" />
+      <NotInGerman Include="@(EnglishText)" Exclude="@(GermanText)" />
+    </ItemGroup>
+    <Error Condition="'@(NotInEnglish)' != ''" Text="Missing in Localization\Texts.en.resx: @(NotInEnglish, ', ')" />
+    <Error Condition="'@(NotInGerman)' != ''" Text="Missing in Localization\Texts.resx: @(NotInGerman, ', ')" />
+  </Target>
 
   <Target Name="CopyDesignSystem" BeforeTargets="BeforeBuild">
     <Copy SourceFiles="@(DesignSystem)" DestinationFiles="@(DesignSystem->'wwwroot\design-system\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />

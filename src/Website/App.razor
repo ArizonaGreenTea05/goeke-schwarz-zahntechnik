@@ -2,22 +2,43 @@
 @inject IJSRuntime JS
 @inject NavigationManager Navigation
 
-<SignetSymbol />
-<a class="knopf voll sprunglink" href="#inhalt">Zum Inhalt springen</a>
+<CascadingValue Value="language">
+    <SignetSymbol />
+    <a class="knopf voll sprunglink" href="#inhalt">@Texts.SkipToContent</a>
 
-<SiteHeader />
+    <SiteHeader OnChooseLanguage="ChooseLanguageAsync" />
 
-<main id="inhalt">
-    <HeroSection />
-    <HistorySection />
-    <ServicesSection />
-    <TeamSection />
-    <ContactSection />
-</main>
+    <main id="inhalt">
+        <HeroSection />
+        <HistorySection />
+        <ServicesSection />
+        <TeamSection />
+        <ContactSection />
+    </main>
 
-<SiteFooter />
+    <SiteFooter />
+</CascadingValue>
 
 @code {
+    private Language language = Language.German;
+
+    // js/language.js chose the language before the app started and put it on <html lang>.
+    // Read synchronously, so the first render already uses it.
+    protected override void OnInitialized() =>
+        Show(Language.For(((IJSInProcessRuntime)JS).Invoke<string>("document.documentElement.getAttribute", "lang")));
+
+    private async Task ChooseLanguageAsync(Language chosen)
+    {
+        Show(chosen);
+        await JS.InvokeVoidAsync("chooseLanguage", chosen.Code);
+    }
+
+    private void Show(Language chosen)
+    {
+        language = chosen;
+        Texts.Culture = chosen.Culture;
+    }
+
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (!firstRender)

@@ -11,6 +11,7 @@ The script sets up the markup present when it runs. If a framework renders the p
 | [Skip link](#skip-link) | `.sprunglink` | |
 | [Section](#section) | `.abschnitt` | |
 | [Header and main menu](#header-and-main-menu) | `.kopf`, `.menueleiste` | menu |
+| [Language switch](#language-switch) | `.sprachwahl` | |
 | [Logo lockup](#logo-lockup) | `.logo` | |
 | [Button](#button) | `.knopf` | |
 | [Hero](#hero) | `.start` | |
@@ -68,8 +69,33 @@ Sticky bar with logo left and menu right. The last item, **Kontakt**, is an outl
 
 **Accessibility:** give the `nav` an `aria-label`, and point the button's `aria-controls` at the list. Without JavaScript the narrow-screen menu cannot be opened; keep a contact link elsewhere on the page.
 
-- Do keep five items or fewer.
+- Do keep five links or fewer; the [language switch](#language-switch) follows them.
 - Do not add dropdowns; the page is a single level.
+
+## Language switch
+
+*Added by the design system; the mockup does not have it.* Changes the language of the page. It is the last item of the main menu, so on narrow screens it sits in the panel.
+
+```html
+<li>
+  <div class="sprachwahl" role="group" aria-label="Sprache">
+    <button type="button" lang="de" aria-label="Deutsch" aria-pressed="true">DE</button>
+    <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
+  </div>
+</li>
+```
+
+| State | Appearance |
+|---|---|
+| Default | `--leise` |
+| Hover | White |
+| Current (`aria-pressed="true"`) | White, underlined |
+
+**Behaviour:** the design system only styles it; the page changes its texts and `lang`. Choosing a language keeps the narrow menu open.
+
+**Accessibility:** name each button in its own language, with matching `lang`. Translate the group's `aria-label`. The underline marks the current language, so colour is not the only sign.
+
+- Do label with language codes, not flags.
 
 ## Logo lockup
 

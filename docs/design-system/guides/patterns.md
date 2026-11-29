@@ -8,7 +8,7 @@ A single page. The menu links to sections on it.
 
 | Order | Section | `id` | Surface | Components |
 |---|---|---|---|---|
-| 1 | Header | | `nacht`, translucent | Logo lockup, main menu |
+| 1 | Header | | `nacht`, translucent | Logo lockup, main menu, language switch |
 | 2 | Start | `start` | Hero gradient | Hero, signet disc |
 | 3 | Geschichte | `geschichte` | `nacht` | Panel, photo placeholder, fact list, timeline |
 | 4 | Leistungen | `leistungen` | `graphit` | Service grid |
@@ -52,7 +52,7 @@ The symbol must be inline: browsers do not load `<use href="file.svg#id">` from 
 
 | Part | Wide | ≤ 68 rem | ≤ 54 rem | ≤ 40 rem |
 |---|---|---|---|---|
-| Menu | Inline | Tighter spacing | Button and panel | |
+| Menu and language switch | Inline | Tighter spacing | Button and panel | |
 | Logo | Full | | | Compact |
 | Hero | Text beside disc | | Stacked, disc below | |
 | Panel | 3 columns | 2, facts below | | 1 |
@@ -61,6 +61,18 @@ The symbol must be inline: browsers do not load `<use href="file.svg#id">` from 
 | Leadership | 3 | | | 1 |
 | Team | 6 | 4 | | 2 |
 | Contact | 2 columns | | 1 | |
+
+## Languages
+
+One page in German and English. The language switch changes the texts in place, so the address and the section ids stay the same.
+
+| Visit | Language |
+|---|---|
+| After the visitor has chosen one | That one |
+| Otherwise, browser set to German | German |
+| Otherwise | English |
+
+The page's `lang` always matches the language shown. The loading and error messages follow it; the no-JavaScript notice shows both languages.
 
 ## Navigation
 
@@ -79,14 +91,15 @@ The symbol must be inline: browsers do not load `<use href="file.svg#id">` from 
 
 ## Privacy by default
 
-The design uses no cookies, tracking, embedded maps, videos or contact form. Adding any of these changes the legal requirements and may require a consent step. The one third-party request today is Google Fonts, which should be replaced by self-hosted files.
+The design uses no cookies, tracking, embedded maps, videos or contact form. The only thing stored in the browser is the language (`localStorage`), once the visitor has chosen it; mention it in the Datenschutzerklärung. Adding any of these changes the legal requirements and may require a consent step. The one third-party request today is Google Fonts, which should be replaced by self-hosted files.
 
 ## Adding a section
 
 1. Choose a surface that differs from both neighbours.
 2. Start with `.abschnitt`, then `.breite`, then one `h2`.
 3. Reuse existing components; separate items with hairlines before inventing cards.
-4. Check the four widths in the table above, keyboard use and reduced motion.
+4. Write every text in German and English.
+5. Check the four widths in the table above, keyboard use and reduced motion.
 
 ## Moving from the old website
 

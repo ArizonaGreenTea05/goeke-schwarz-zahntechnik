@@ -79,7 +79,7 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: .8rem; }
 <main id="inhalt">
   <div class="breite sg-intro">
     <h1>Goeke &amp; Schwarz design system</h1>
-    <p>Version 0.2, derived from the website mockup. Quiet and monochrome, a serif headline voice beside a mesh-drawn tooth, few precise texts, lines before shadows.</p>
+    <p>Version 0.3, derived from the website mockup. Quiet and monochrome, a serif headline voice beside a mesh-drawn tooth, few precise texts, lines before shadows.</p>
     <p class="sg-note">Examples use the German website content. Resize the window to see the layouts at 68, 54 and 40 rem. Links inside examples do not navigate.</p>
   </div>
 
@@ -195,7 +195,7 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: .8rem; }
       </div>
 
       <h3>Header and main menu</h3>
-      <p class="sg-note">Below 54 rem the links move behind the Menü button.</p>
+      <p class="sg-note">Below 54 rem the links and the language switch move behind the Menü button.</p>
       <div class="sg-demo" data-snippet>
         <header class="kopf" lang="de">
           <div class="breite">
@@ -211,6 +211,12 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: .8rem; }
                 <li><a href="#leistungen">Leistungen</a></li>
                 <li><a href="#team">Team</a></li>
                 <li><a class="knopf" href="#kontakt">Kontakt</a></li>
+                <li>
+                  <div class="sprachwahl" role="group" aria-label="Sprache">
+                    <button type="button" lang="de" aria-label="Deutsch" aria-pressed="true">DE</button>
+                    <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
+                  </div>
+                </li>
               </ul>
             </nav>
           </div>

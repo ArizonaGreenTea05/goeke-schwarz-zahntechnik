@@ -35,12 +35,23 @@ button.knopf { font-family: inherit; cursor: pointer; }
 .menueleiste .knopf:hover { background: var(--weiss); color: var(--nacht); }
 .menue { display: none; }
 @media (max-width: 68rem) {
-  .menueleiste ul { gap: var(--abstand-5); }
+  .menueleiste ul { gap: var(--abstand-4); }
 }
 @media (max-width: 54rem) {
   .menue { display: block; font: var(--gewicht-mittel) var(--schrift-bedien) var(--sans); background: none; color: var(--weiss); border: var(--strich) solid var(--rand-menue); border-radius: var(--radius-pille); padding: .45rem var(--abstand-4); cursor: pointer; }
   .menueleiste ul { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; align-items: flex-start; gap: var(--abstand-5); padding: var(--abstand-6) var(--rand) var(--abstand-8); background: var(--nacht); border-bottom: var(--strich) solid var(--linie); font-size: var(--schrift-betont); }
   .menueleiste.offen ul { display: flex; }
+}
+
+/* ---------- Language switch (added by the design system) ---------- */
+.sprachwahl { display: flex; gap: var(--abstand-1); }
+.sprachwahl button { font: var(--gewicht-mittel) var(--schrift-hinweis) var(--sans); background: none; color: var(--leise); border: 0; border-bottom: var(--strich) solid transparent; padding: var(--abstand-1) var(--abstand-2); cursor: pointer; transition: color var(--dauer-kurz); }
+.sprachwahl button:hover { color: var(--weiss); }
+.sprachwahl button[aria-pressed="true"] { color: var(--weiss); border-bottom-color: currentColor; }
+/* Just above the narrow menu, the inline menu needs the room. */
+@media (54rem < width <= 68rem) {
+  .menueleiste .knopf { padding-inline: var(--abstand-4); }
+  .sprachwahl button { padding-inline: var(--abstand-1); }
 }
 
 /* ---------- Hero ---------- */

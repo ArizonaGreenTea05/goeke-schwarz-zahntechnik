@@ -1,0 +1,408 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SkipToContent" xml:space="preserve">
+    <value>Skip to content</value>
+  </data>
+  <data name="MainMenu" xml:space="preserve">
+    <value>Main menu</value>
+  </data>
+  <data name="Menu" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="History" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="Services" xml:space="preserve">
+    <value>Services</value>
+  </data>
+  <data name="Team" xml:space="preserve">
+    <value>Team</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="LanguageChoice" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="HeadlineTradition" xml:space="preserve">
+    <value>Preserving tradition.</value>
+  </data>
+  <data name="HeadlineFuture" xml:space="preserve">
+    <value>Shaping the future.</value>
+  </data>
+  <data name="Lead" xml:space="preserve">
+    <value>Over 30 years of experience. Two generations. One passion for dental technology.</value>
+  </data>
+  <data name="ContactUs" xml:space="preserve">
+    <value>Contact us</value>
+  </data>
+  <data name="ViewServices" xml:space="preserve">
+    <value>View our services</value>
+  </data>
+  <data name="Claim" xml:space="preserve">
+    <value>Rooted in tradition, made for the future.</value>
+  </data>
+  <data name="NewNameHeadline" xml:space="preserve">
+    <value>A new name. The same values.</value>
+  </data>
+  <data name="NewNameValues" xml:space="preserve">
+    <value>What has set us apart for over 30 years remains: the highest standards of quality, personal collaboration and the trust of our long-standing partners.</value>
+  </data>
+  <data name="NewNameTechnology" xml:space="preserve">
+    <value>We combine decades of experience and traditional craftsmanship with innovative manufacturing technologies, digital dental technology and new ideas.</value>
+  </data>
+  <data name="MeetTheTeam" xml:space="preserve">
+    <value>Meet the team</value>
+  </data>
+  <data name="PhotoPlaceholderTop" xml:space="preserve">
+    <value>Placeholder for a photo</value>
+  </data>
+  <data name="PhotoPlaceholderBottom" xml:space="preserve">
+    <value>of dental laboratory work</value>
+  </data>
+  <data name="MillingTitle" xml:space="preserve">
+    <value>Three in-house milling machines</value>
+  </data>
+  <data name="MillingText" xml:space="preserve">
+    <value>For a high degree of precision, flexibility and independence in production.</value>
+  </data>
+  <data name="EmployeesTitle" xml:space="preserve">
+    <value>14 employees</value>
+  </data>
+  <data name="EmployeesText" xml:space="preserve">
+    <value>From a one-man business to a modern, forward-looking company.</value>
+  </data>
+  <data name="PleaseCheck" xml:space="preserve">
+    <value>please check</value>
+  </data>
+  <data name="MilestonesTitle" xml:space="preserve">
+    <value>Milestones</value>
+  </data>
+  <data name="Milestone1993" xml:space="preserve">
+    <value>Paul Rütten lays the foundation of the dental laboratory, as a one-man business in the basement of his own house.</value>
+  </data>
+  <data name="Milestone2009" xml:space="preserve">
+    <value>His daughter Kathrin Goeke, née Rütten, joins the family business.</value>
+  </data>
+  <data name="Milestone2014" xml:space="preserve">
+    <value>After finishing her apprenticeship as the best of her year, she passes the master craftsman’s examination.</value>
+  </data>
+  <data name="Milestone2015" xml:space="preserve">
+    <value>Kathrin Goeke qualifies in business administration.</value>
+  </data>
+  <data name="Milestone2017" xml:space="preserve">
+    <value>Kathrin Goeke joins the company’s management.</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="TodayText" xml:space="preserve">
+    <value>Kathrin Goeke and Leon Schwarz run the company as Goeke &amp; Schwarz Zahntechnik GmbH.</value>
+  </data>
+  <data name="ServiceFixed" xml:space="preserve">
+    <value>Fixed restorations</value>
+  </data>
+  <data name="ServiceFixedCrowns" xml:space="preserve">
+    <value>Zirconia crowns and bridges</value>
+  </data>
+  <data name="ServiceFixedCeramic" xml:space="preserve">
+    <value>All-ceramic restorations</value>
+  </data>
+  <data name="ServiceFixedDisilicate" xml:space="preserve">
+    <value>Lithium disilicate restorations (e.g. IPS e.max)</value>
+  </data>
+  <data name="ServiceFixedVeneers" xml:space="preserve">
+    <value>Veneers, inlays, onlays and partial crowns</value>
+  </data>
+  <data name="ServiceFixedMetalCeramic" xml:space="preserve">
+    <value>Metal-ceramic restorations</value>
+  </data>
+  <data name="ServiceFixedAnterior" xml:space="preserve">
+    <value>Custom aesthetic anterior restorations</value>
+  </data>
+  <data name="ServiceImplant" xml:space="preserve">
+    <value>Implant prosthetics</value>
+  </data>
+  <data name="ServiceImplantAbutments" xml:space="preserve">
+    <value>Custom implant abutments</value>
+  </data>
+  <data name="ServiceImplantCrowns" xml:space="preserve">
+    <value>Screw-retained and cemented implant crowns</value>
+  </data>
+  <data name="ServiceImplantBridges" xml:space="preserve">
+    <value>Implant-supported bridges</value>
+  </data>
+  <data name="ServiceImplantRemovable" xml:space="preserve">
+    <value>Implant-supported removable restorations</value>
+  </data>
+  <data name="ServiceImplantBars" xml:space="preserve">
+    <value>Bar and telescopic constructions on implants</value>
+  </data>
+  <data name="ServiceRemovable" xml:space="preserve">
+    <value>Removable &amp; combined restorations</value>
+  </data>
+  <data name="ServiceRemovableTelescopic" xml:space="preserve">
+    <value>Telescopic restorations</value>
+  </data>
+  <data name="ServiceRemovableAttachments" xml:space="preserve">
+    <value>Precision attachment restorations</value>
+  </data>
+  <data name="ServiceRemovableCastPartial" xml:space="preserve">
+    <value>Cast partial dentures</value>
+  </data>
+  <data name="ServiceRemovableDentures" xml:space="preserve">
+    <value>Complete and partial dentures</value>
+  </data>
+  <data name="ServiceRemovableCombined" xml:space="preserve">
+    <value>Custom combined restorations</value>
+  </data>
+  <data name="ServiceRemovableRepairs" xml:space="preserve">
+    <value>Denture repairs and extensions</value>
+  </data>
+  <data name="ServiceFlexible" xml:space="preserve">
+    <value>Flexible dentures &amp; special resins</value>
+  </data>
+  <data name="ServiceFlexibleValplast" xml:space="preserve">
+    <value>Valplast dentures</value>
+  </data>
+  <data name="ServiceFlexibleAstron" xml:space="preserve">
+    <value>Astron dentures</value>
+  </data>
+  <data name="ServiceFlexibleInterim" xml:space="preserve">
+    <value>Aesthetic interim and special restorations</value>
+  </data>
+  <data name="ServiceSplints" xml:space="preserve">
+    <value>Splints &amp; jaw function</value>
+  </data>
+  <data name="ServiceSplintsGrinding" xml:space="preserve">
+    <value>Custom night guards for teeth grinding</value>
+  </data>
+  <data name="ServiceSplintsBite" xml:space="preserve">
+    <value>Bite and relaxation splints</value>
+  </data>
+  <data name="ServiceSplintsSnoring" xml:space="preserve">
+    <value>Anti-snoring splints</value>
+  </data>
+  <data name="ServiceSplintsFunctional" xml:space="preserve">
+    <value>Custom functional splints</value>
+  </data>
+  <data name="ServiceDigital" xml:space="preserve">
+    <value>Digital dental technology &amp; CAD/CAM</value>
+  </data>
+  <data name="ServiceDigitalDesign" xml:space="preserve">
+    <value>Digital design with CAD software</value>
+  </data>
+  <data name="ServiceDigitalMilling" xml:space="preserve">
+    <value>In-house CAD/CAM milling</value>
+  </data>
+  <data name="ServiceDigitalScans" xml:space="preserve">
+    <value>Digital processing of intraoral scans</value>
+  </data>
+  <data name="ServiceDigitalPlanning" xml:space="preserve">
+    <value>Digital planning and custom designs</value>
+  </data>
+  <data name="TeamHeadline" xml:space="preserve">
+    <value>The team</value>
+  </data>
+  <data name="PortraitsToFollow" xml:space="preserve">
+    <value>Portrait photos will follow.</value>
+  </data>
+  <data name="KathrinGoekeRole" xml:space="preserve">
+    <value>Managing director</value>
+  </data>
+  <data name="KathrinGoekeQualification" xml:space="preserve">
+    <value>Master dental technician, business administrator</value>
+  </data>
+  <data name="KathrinGoekeBiography" xml:space="preserve">
+    <value>In the family business since 2009 and in its management since 2017.</value>
+  </data>
+  <data name="LeonSchwarzRole" xml:space="preserve">
+    <value>Managing director</value>
+  </data>
+  <data name="LeonSchwarzQualification" xml:space="preserve">
+    <value>Master dental technician</value>
+  </data>
+  <data name="LeonSchwarzBiography" xml:space="preserve">
+    <value>He completed his apprenticeship at Zahntechnik Rütten and has continued to develop his expertise ever since.</value>
+  </data>
+  <data name="PaulRuettenRole" xml:space="preserve">
+    <value>Company founder</value>
+  </data>
+  <data name="PaulRuettenQualification" xml:space="preserve">
+    <value>Master dental technician</value>
+  </data>
+  <data name="PaulRuettenBiography" xml:space="preserve">
+    <value>Continues to bring his experience to everyday work in the laboratory.</value>
+  </data>
+  <data name="Administration" xml:space="preserve">
+    <value>Administration</value>
+  </data>
+  <data name="ViewMap" xml:space="preserve">
+    <value>View directions on a map</value>
+  </data>
+  <data name="OfficeHoursTitle" xml:space="preserve">
+    <value>Office hours</value>
+  </data>
+  <data name="MondayTuesdayThursday" xml:space="preserve">
+    <value>Monday, Tuesday &amp; Thursday</value>
+  </data>
+  <data name="MondayTuesdayThursdayHours" xml:space="preserve">
+    <value>8:00 – 18:30</value>
+  </data>
+  <data name="WednesdayFriday" xml:space="preserve">
+    <value>Wednesday &amp; Friday</value>
+  </data>
+  <data name="WednesdayFridayHours" xml:space="preserve">
+    <value>7:00 – 15:00</value>
+  </data>
+  <data name="WriteToUs" xml:space="preserve">
+    <value>Write to us</value>
+  </data>
+  <data name="EmailGeneral" xml:space="preserve">
+    <value>General enquiries</value>
+  </data>
+  <data name="EmailBilling" xml:space="preserve">
+    <value>Billing &amp; cost estimates</value>
+  </data>
+  <data name="EmailSuppliers" xml:space="preserve">
+    <value>Suppliers &amp; tax advisers</value>
+  </data>
+  <data name="EmailManagement" xml:space="preserve">
+    <value>Managing directors personally</value>
+  </data>
+  <data name="LegalNotice" xml:space="preserve">
+    <value>Legal notice</value>
+  </data>
+  <data name="LegalNoticeText" xml:space="preserve">
+    <value>Placeholder. Register details, VAT ID and authorised representatives of Goeke &amp; Schwarz Zahntechnik GmbH will be added before launch.</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="PrivacyText" xml:space="preserve">
+    <value>Placeholder. The privacy policy will be added before launch.</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+</root>
