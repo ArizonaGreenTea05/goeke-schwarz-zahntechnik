@@ -1,0 +1,52 @@
+<section class="abschnitt" id="geschichte">
+    <div class="breite">
+        <div class="tafel">
+            <div>
+                <h2>Ein neuer Name. Die gleichen Werte.</h2>
+                <p>Was uns seit über 30 Jahren auszeichnet, bleibt bestehen: höchste Qualitätsansprüche, persönliche Zusammenarbeit und das Vertrauen unserer langjährigen Partner.</p>
+                <p>Dabei verbinden wir jahrzehntelange Erfahrung und traditionelles Handwerk mit innovativen Fertigungstechnologien, digitaler Zahntechnik und neuen Ideen.</p>
+                <a class="knopf" href="#team">Team kennenlernen</a>
+            </div>
+            <div class="foto">Platzhalter für ein Foto<br />einer zahntechnischen Arbeit</div>
+            <ul class="fakten">
+                <li>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7zM3.5 7L12 12l8.5-5M12 12v10" /></svg>
+                    <div>
+                        <h3>Drei eigene Fräsanlagen</h3>
+                        <p>Für ein hohes Maß an Präzision, Flexibilität und Unabhängigkeit in der Fertigung.</p>
+                    </div>
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-6.5 7-6.5s7 2.500 7 6.500M16 3.500a4 4 0 010 7.500M18 15c2.500.8 4 3 4 6" /></svg>
+                    <div>
+                        <h3>14 Mitarbeiter <span class="pruefen">bitte prüfen</span></h3>
+                        <p>Vom Ein-Mann-Betrieb zum modernen, zukunftsorientierten Unternehmen.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="werdegang">
+            <h3>Werdegang</h3>
+            @* The wide layout is built for six entries (.zeit in components.css). *@
+            <ol class="zeit">
+                @foreach (var (year, text) in Milestones)
+                {
+                    <li><time datetime="@year">@year</time><p>@text</p></li>
+                }
+                <li><strong>Heute</strong><p>Kathrin Goeke und Leon Schwarz führen das Unternehmen als Goeke &amp; Schwarz Zahntechnik GmbH.</p></li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+@code {
+    private static readonly (int Year, string Text)[] Milestones =
+    [
+        (1993, "Paul Rütten legt den Grundstein für das Dentallabor, als Ein-Mann-Betrieb im hauseigenen Keller."),
+        (2009, "Seine Tochter Kathrin Goeke, geb. Rütten, wird Teil des Familienbetriebs."),
+        (2014, "Nach ihrer Ausbildung, die sie als Jahrgangsbeste abschloss, folgt die Meisterprüfung."),
+        (2015, "Kathrin Goeke schließt als Betriebswirtin ab."),
+        (2017, "Kathrin Goeke tritt in die Geschäftsführung ein."),
+    ];
+}

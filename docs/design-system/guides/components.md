@@ -4,6 +4,8 @@ Live examples with markup: [style guide](../index.html#components). Styles: [`cs
 
 Class names are German, matching the mockup.
 
+The script sets up the markup present when it runs. If a framework renders the page later, call `GoekeSchwarz.init()` once after that render.
+
 | Component | Class | Script |
 |---|---|---|
 | [Skip link](#skip-link) | `.sprunglink` | |

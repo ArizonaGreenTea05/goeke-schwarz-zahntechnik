@@ -45,9 +45,15 @@
     button.addEventListener('click', () => document.getElementById(button.dataset.dialog).showModal());
   }
 
-  document.querySelectorAll('[data-signet-scan]').forEach(signetScan);
-  document.querySelectorAll('.menueleiste').forEach(menu);
-  document.querySelectorAll('[data-dialog]').forEach(dialogTrigger);
+  function init() {
+    document.querySelectorAll('[data-signet-scan]').forEach(signetScan);
+    document.querySelectorAll('.menueleiste').forEach(menu);
+    document.querySelectorAll('[data-dialog]').forEach(dialogTrigger);
+  }
 
-  window.GoekeSchwarz = { signetScan }; // e.g. to replay the animation
+  init();
+
+  // init: for markup rendered after this script ran. Call it once per render; it does not skip
+  // elements that are already set up. signetScan: e.g. to replay the animation.
+  window.GoekeSchwarz = { init, signetScan };
 })();

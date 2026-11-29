@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>GoekeSchwarz.Website</RootNamespace>
+    <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+    <!-- Static German content: no culture or time zone data to download. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <BlazorEnableTimeZoneSupport>false</BlazorEnableTimeZoneSupport>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.15" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.15" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- The design system in docs/ stays the single source. Building copies its web files into
+       wwwroot/design-system (git-ignored): the dev server returns linked files empty. -->
+  <ItemGroup>
+    <DesignSystem Include="..\..\docs\design-system\**\*.css;..\..\docs\design-system\**\*.js;..\..\docs\design-system\**\favicon.svg" />
+    <!-- Listed by name, so they are also part of the first build of a fresh clone. -->
+    <Content Remove="wwwroot\design-system\**" />
+    <Content Include="@(DesignSystem->'wwwroot\design-system\%(RecursiveDir)%(Filename)%(Extension)')" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="..\..\docs\design-system\assets\signet-symbol.svg" LogicalName="signet-symbol.svg" />
+  </ItemGroup>
+
+  <Target Name="CopyDesignSystem" BeforeTargets="BeforeBuild">
+    <Copy SourceFiles="@(DesignSystem)" DestinationFiles="@(DesignSystem->'wwwroot\design-system\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

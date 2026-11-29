@@ -1,0 +1,48 @@
+<section class="abschnitt kontakt" id="kontakt">
+    <div class="breite">
+        <div>
+            <h2>Kontakt</h2>
+            <address class="anschrift">
+                Goeke &amp; Schwarz Zahntechnik GmbH<br />
+                Neuenhausener Str. 208<br />
+                41515 Grevenbroich<br />
+                <a href="https://www.openstreetmap.org/search?query=Neuenhausener%20Stra%C3%9Fe%20208%2C%2041515%20Grevenbroich" target="_blank" rel="noopener">Anfahrt auf der Karte ansehen</a>
+            </address>
+            <a class="telefon" href="tel:+492181659320">02181 659320</a>
+            <p class="fax">Fax 02181 659555 <span class="pruefen">bitte prüfen</span></p>
+            <h3>Sprechzeiten</h3>
+            <dl class="zeiten">
+                <div><dt>Montag, Dienstag &amp; Donnerstag</dt><dd>8:00 – 18:30 Uhr</dd></div>
+                <div><dt>Mittwoch &amp; Freitag</dt><dd>7:00 – 15:00 Uhr</dd></div>
+            </dl>
+        </div>
+
+        <div class="post">
+            <h3>Schreiben Sie uns</h3>
+            <dl>
+                @foreach (var (purpose, addresses) in Emails)
+                {
+                    <div>
+                        <dt>@purpose</dt>
+                        <dd>
+                            @foreach (var address in addresses)
+                            {
+                                <a href="mailto:@address">@address</a>
+                            }
+                        </dd>
+                    </div>
+                }
+            </dl>
+        </div>
+    </div>
+</section>
+
+@code {
+    private static readonly (string Purpose, string[] Addresses)[] Emails =
+    [
+        ("Allgemeine Fragen", ["info@goeke-schwarz.de"]),
+        ("Abrechnung & Kostenvoranschläge", ["abrechnung@goeke-schwarz.de"]),
+        ("Lieferanten & Steuerbüro", ["buchhaltung@goeke-schwarz.de"]),
+        ("Geschäftsführung persönlich", ["k.goeke@goeke-schwarz.de", "l.schwarz@goeke-schwarz.de"]),
+    ];
+}

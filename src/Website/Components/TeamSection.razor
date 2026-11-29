@@ -1,0 +1,68 @@
+<section class="abschnitt abschnitt--papier team" id="team">
+    <div class="breite">
+        <h2>Das Team</h2>
+        <p>Die Porträtfotos folgen.</p>
+
+        <ul class="leitung">
+            @foreach (var leader in Leadership)
+            {
+                <li class="person">
+                    <div class="bild" aria-hidden="true">@Initials(leader.Name)</div>
+                    <h3>@leader.Name</h3>
+                    <p class="rolle">@leader.Role<br />@leader.Qualification</p>
+                    <p class="vita">@leader.Biography</p>
+                </li>
+            }
+        </ul>
+
+        <ul class="alle">
+            @foreach (var (name, role) in Staff)
+            {
+                <li class="person">
+                    <div class="bild" aria-hidden="true">@Initials(name)</div>
+                    <h3>@name</h3>
+                    @if (role is not null)
+                    {
+                        <p>@role</p>
+                    }
+                </li>
+            }
+        </ul>
+    </div>
+</section>
+
+@code {
+    private static readonly (string Name, string Role, string Qualification, string Biography)[] Leadership =
+    [
+        ("Kathrin Goeke", "Geschäftsführerin", "Zahntechnikermeisterin, Betriebswirtin",
+            "Seit 2009 im Familienbetrieb und seit 2017 in der Geschäftsführung."),
+        ("Leon Schwarz", "Geschäftsführer", "Zahntechnikermeister",
+            "Schon seine Ausbildung hat er bei Zahntechnik Rütten absolviert und sich seitdem fachlich weiterentwickelt."),
+        ("Paul Rütten", "Firmengründer", "Zahntechnikermeister",
+            "Bringt seine Erfahrung auch künftig in den Laboralltag ein."),
+    ];
+
+    // Do not invent roles: leave null until confirmed.
+    private static readonly (string Name, string? Role)[] Staff =
+    [
+        ("Birgit Rütten", "Administration"),
+        ("Jörg Schälte", null),
+        ("Markus Kirberg", null),
+        ("Birgit Hanke", null),
+        ("Alexander Goebel", null),
+        ("Pelagia Petzka", null),
+        ("Eva Lenders", null),
+        ("Manuela van den Burg", null),
+        ("Ursula Eßers", null),
+        ("Georg Kamps", null),
+        ("Klaus Juwig", null),
+        ("Omar Alhasan", null),
+    ];
+
+    // First letter of the first and last word: "Manuela van den Burg" becomes "MB".
+    private static string Initials(string name)
+    {
+        var words = name.Split(' ');
+        return $"{words[0][0]}{words[^1][0]}";
+    }
+}
