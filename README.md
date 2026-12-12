@@ -22,7 +22,9 @@ The texts are resource files in [`src/Website/Localization`](src/Website/Localiz
 
 ### Photos
 
-No photos exist yet; these places show placeholders: the photo beside the history text, the dialog opened by "Drei eigene Fräsanlagen" (three photos), the photo areas of the digital-manufacturing banner and the six service cards, and the team portraits. To add one, put the file in `src/Website/wwwroot` (for example in `images/`) and place an `<img>` with a meaningful `alt` in the component. Use relative addresses without a leading slash, so the site keeps working in any folder. How each placeholder is built is described in the [components guide](docs/design-system/guides/components.md#photo-placeholder).
+No real photos exist yet. Every place that will show one has a dummy picture with a "DUMMY" watermark ([`wwwroot/images/dummy`](src/Website/wwwroot/images/dummy)): the photo beside the history text, the three milling machines in the dialog, the digital-manufacturing banner, the six service cards and the team portraits.
+
+[`src/Website/Images.cs`](src/Website/Images.cs) lists all of them. To use a real photo, put the file in `src/Website/wwwroot` (for example in `images/`) and replace its path there. Use relative paths without a leading slash, so the site keeps working in any folder. Then also give the `<img>` in the component a meaningful `alt` (the portraits need none; the name follows). The classes are described in the [components guide](docs/design-system/guides/components.md#photo-placeholder).
 
 Run locally:
 

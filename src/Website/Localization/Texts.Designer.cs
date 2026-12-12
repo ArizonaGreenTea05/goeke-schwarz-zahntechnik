@@ -106,6 +106,15 @@ namespace GoekeSchwarz.Website.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Dummy-Bild.
+        /// </summary>
+        internal static string DummyImage {
+            get {
+                return ResourceManager.GetString("DummyImage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Abrechnung &amp; Kostenvoranschläge.
         /// </summary>
         internal static string EmailBilling {
@@ -615,24 +624,6 @@ namespace GoekeSchwarz.Website.Localization {
         internal static string PaulRuettenRole {
             get {
                 return ResourceManager.GetString("PaulRuettenRole", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to einer zahntechnischen Arbeit.
-        /// </summary>
-        internal static string PhotoPlaceholderBottom {
-            get {
-                return ResourceManager.GetString("PhotoPlaceholderBottom", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Platzhalter für ein Foto.
-        /// </summary>
-        internal static string PhotoPlaceholderTop {
-            get {
-                return ResourceManager.GetString("PhotoPlaceholderTop", resourceCulture);
             }
         }
         

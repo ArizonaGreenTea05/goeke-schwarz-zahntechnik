@@ -10,7 +10,7 @@
                 <p>@Texts.NewNameFounder</p>
                 <a class="knopf" href="#team">@Texts.MeetTheTeam</a>
             </div>
-            <div class="foto">@Texts.PhotoPlaceholderTop<br />@Texts.PhotoPlaceholderBottom</div>
+            <img class="abbild" src="@Images.Laboratory" alt="@Texts.DummyImage" />
             <ul class="fakten">
                 <li>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7zM3.5 7L12 12l8.5-5M12 12v10" /></svg>
@@ -48,9 +48,10 @@
 <dialog class="dialog dialog--galerie" id="fraesanlagen" aria-labelledby="fraesanlagen-titel">
     <h2 id="fraesanlagen-titel">@Texts.MillingTitle</h2>
     <ul class="galerie">
-        @for (var number = 1; number <= MillingMachines; number++)
+        @for (var number = 1; number <= Images.MillingMachines.Length; number++)
         {
-            <li class="foto">@Texts.PhotoPlaceholderTop<br />@Texts.MillingMachine @number</li>
+            var alt = $"{Texts.MillingMachine} {number} ({Texts.DummyImage})";
+            <li><img class="abbild" src="@Images.MillingMachines[number - 1]" alt="@alt" /></li>
         }
     </ul>
     <p>@Texts.PhotosToFollow</p>
@@ -58,8 +59,6 @@
 </dialog>
 
 @code {
-    private const int MillingMachines = 3;
-
     // A property, not a field: the texts are read again after a language switch.
     // "Today" closes the list in the markup above, so it is not part of it.
     private static (int Year, string Title, string Text)[] Milestones =>

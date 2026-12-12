@@ -41,8 +41,7 @@
                     </div>
                 </li>
             </ul>
-            @* Becomes an <img> once there is a photo (see "Photo placeholder" in the design system). *@
-            <div class="fokus-foto" aria-hidden="true"></div>
+            <div class="fokus-foto" aria-hidden="true"><img src="@Images.DigitalManufacturing" alt="" /></div>
         </div>
 
         <ol class="karten">
@@ -53,7 +52,7 @@
                     <span class="nr">@((index + 1).ToString("00"))</span>
                     <h3><button type="button" data-dialog="@id" aria-haspopup="dialog">@services[index].Title</button></h3>
                     <span class="pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
-                    <span class="karte-foto" aria-hidden="true"></span>
+                    <span class="karte-foto" aria-hidden="true"><img src="@Images.Services[index]" alt="" /></span>
                 </li>
             }
         </ol>

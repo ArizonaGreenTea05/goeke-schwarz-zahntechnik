@@ -190,13 +190,6 @@
   <data name="MeetTheTeam" xml:space="preserve">
     <value>Team kennenlernen</value>
   </data>
-  <data name="PhotoPlaceholderTop" xml:space="preserve">
-    <value>Platzhalter für ein Foto</value>
-    <comment>First line of the photo placeholder; PhotoPlaceholderBottom is the second</comment>
-  </data>
-  <data name="PhotoPlaceholderBottom" xml:space="preserve">
-    <value>einer zahntechnischen Arbeit</value>
-  </data>
   <data name="MillingTitle" xml:space="preserve">
     <value>Drei eigene Fräsanlagen</value>
   </data>
@@ -213,6 +206,10 @@
   </data>
   <data name="PhotosToFollow" xml:space="preserve">
     <value>Die Fotos folgen.</value>
+  </data>
+  <data name="DummyImage" xml:space="preserve">
+    <value>Dummy-Bild</value>
+    <comment>Alternative text of the dummy pictures; they show a DUMMY watermark</comment>
   </data>
   <data name="EmployeesTitle" xml:space="preserve">
     <value>14 Mitarbeiter</value>

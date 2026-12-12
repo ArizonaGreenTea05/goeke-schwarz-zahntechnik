@@ -167,7 +167,11 @@ A framed three-part block: text and button, photo, facts. Used once, to introduc
 
 Dashed box with a description of the missing photo. **Replace every one before launch** with an `img` that has the same aspect ratio, `object-fit: cover` and a meaningful `alt`.
 
-The service photo areas (`.fokus-foto`, `.karte-foto`) are placeholders too, without a caption: a gradient that fades towards the text. Put an `<img>` inside; it fills the area (`object-fit: cover`) and keeps the fade. Give it a meaningful `alt`, and remove `aria-hidden` from the area.
+A photo is an `<img class="abbild">`: 4 : 5, 4 : 3 on phones, `object-fit: cover`, rounded like the placeholder. In the gallery dialog it is 4 : 3.
+
+The service photo areas (`.fokus-foto`, `.karte-foto`) hold an `<img>` that fills the area (`object-fit: cover`); the area fades towards the text and shows a gradient while the image is missing. Give a real photo a meaningful `alt`, and remove `aria-hidden` from the area.
+
+The website uses watermarked dummy pictures in every one of these places until the photos exist (see the README).
 
 ## Fact list
 
