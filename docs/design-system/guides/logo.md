@@ -44,8 +44,9 @@ In the website header and footer the logo is built from the line symbol and live
 
 | Placement | Mark size | Line width | Name | Subline |
 |---|---|---|---|---|
-| Header | 35 × 44 px | 11.5 | 1.02 rem, spacing .24 em | .62 rem, spacing .42 em |
-| Header, phone | 28 × 35 px | 11.5 | .72 rem, spacing .18 em | .52 rem, spacing .32 em |
+| Header | 44 × 55 px | 11.5 | 1.3 rem, spacing .24 em | .78 rem, spacing .42 em |
+| Header, 54 to 68 rem wide | 38 × 48 px | 11.5 | 1.12 rem, spacing .24 em | .68 rem, spacing .42 em |
+| Header, phone | 34 × 42 px | 11.5 | .86 rem, spacing .18 em | .6 rem, spacing .32 em |
 | Footer (stacked) | 56 × 70 px | 9 | 1.02 rem (.95 rem phone) | .62 rem (.52 rem phone), divider 4.5 rem above |
 
 ## Line width by size
@@ -54,8 +55,8 @@ The tooth mark must look equally fine at every size, so the line width in SVG un
 
 | Rendered height | Units | Result |
 |---|---|---|
-| 35 px | 11.5 | 0.67 px |
-| 44 px | 11.5 | 0.84 px |
+| 42 px | 11.5 | 0.80 px |
+| 55 px | 11.5 | 1.05 px |
 | 70 px | 9 | 1.05 px |
 | ~300 px (hero) | 2.4 | 1.2 px |
 

@@ -21,12 +21,12 @@ The script sets up the markup present when it runs. If a framework renders the p
 | [Fact list](#fact-list) | `.fakten` | |
 | [Draft tag](#draft-tag) | `.pruefen` | |
 | [Timeline](#timeline) | `.werdegang`, `.zeit` | |
-| [Service grid](#service-grid) | `.raster` | |
+| [Services](#services) | `.einstieg`, `.fokus`, `.karten`, `.liste` | dialog |
 | [Team](#team) | `.leitung`, `.alle`, `.person` | |
 | [Contact block](#contact-block) | `.anschrift`, `.telefon`, `.zeiten` | |
 | [Email directory](#email-directory) | `.post` | |
 | [Footer](#footer) | `.fuss` | |
-| [Dialog](#dialog) | `.dialog` | dialog |
+| [Dialog](#dialog) | `.dialog`, `.dialog--galerie` | dialog |
 
 There are no form fields, tables, alerts or loading states: the mockup has none. Design them from these foundations when a real need appears.
 
@@ -103,7 +103,7 @@ The mark plus live text, linking to the top of the page. Sizes and rules: [logo.
 
 | Variant | Where | Layout |
 |---|---|---|
-| Header | inside `.kopf` | Mark left, two lines right |
+| Header | inside `.kopf` | Mark left, two lines right; larger than the footer lockup, in three steps (wide, 54 to 68 rem, phone) |
 | Footer | inside `.fuss` | Stacked, divider between name and subline |
 
 Requires the `#signet` symbol once in the page. The mark is `aria-hidden`; the text names the link.
@@ -167,9 +167,13 @@ A framed three-part block: text and button, photo, facts. Used once, to introduc
 
 Dashed box with a description of the missing photo. **Replace every one before launch** with an `img` that has the same aspect ratio, `object-fit: cover` and a meaningful `alt`.
 
+The service photo areas (`.fokus-foto`, `.karte-foto`) are placeholders too, without a caption: a gradient that fades towards the text. Put an `<img>` inside; it fills the area (`object-fit: cover`) and keeps the fade. Give it a meaningful `alt`, and remove `aria-hidden` from the area.
+
 ## Fact list
 
 Icon in a ring, short title, one sentence. Use two items beside a photo. Only state facts the company has confirmed. Titles are `h3`; icons are `aria-hidden`.
+
+A fact can lead on, to photos or to another section. Add a link or button with the class `.mehr` after the sentence: its `::after` stretches over the whole fact, so the icon and text are clickable too, and the ring fills on hover. Use a link (`<a href="#team">`) to scroll, a button (`<button data-dialog="…">`) to open a [dialog](#dialog). Say where it leads: "Fotos der Fräsanlagen ansehen".
 
 ## Draft tag
 
@@ -177,17 +181,29 @@ Icon in a ring, short title, one sentence. Use two items beside a photo. Only st
 
 ## Timeline
 
-An ordered list of dated steps, horizontal on wide screens and vertical from 68 rem down. The last step is the present: label it **Heute** with `<strong>`; its dot is filled.
+An ordered list of dated steps, horizontal on wide screens and vertical from 68 rem down. Each step has the year, a short title (`h4`) and a sentence or two. The last step is the present: label it **Heute** with `<strong>`; its dot is filled.
 
 - Use `<time datetime="YYYY">` for years.
-- The wide layout is built for six entries. Change `repeat(6, 1fr)` if the number changes.
+- The wide layout has four steps a row; further steps wrap into the next row, each with its own line. Change `repeat(4, 1fr)` to change the width of the steps.
 - Use only for true sequences.
 
-## Service grid
+## Services
 
-Numbered service categories, each with a title and a short list. Numbers (01–06) follow the company's own catalogue and identify categories; they do not rank them.
+Three parts on the `graphit` surface:
 
-Titles reserve two lines (`min-height: 2.4em`) so lists align; this is released on phones. Keep items to one or two lines.
+| Part | Class | Content |
+|---|---|---|
+| Introduction | `.einstieg` | Keyword (`.stichwort`), `h2`, and a lead sentence beside it, set off by a hairline |
+| Focus | `.fokus` | One highlighted topic: keyword, `h3`, a sentence, up to three icon points (`.fokus-punkte`), and a photo area (`.fokus-foto`) that is hidden below 68 rem |
+| Cards | `.karten` > `.karte` | Number, title, arrow, photo area (`.karte-foto`) |
+
+`.stichwort` is a small label with a line after it. It is not set in capitals (see [foundations](foundations.md#typography)).
+
+A card is a summary: its title is a `<button data-dialog="…">` inside the `h3`, and the button's `::after` stretches over the card, so all of it is clickable. The details open in a [dialog](#dialog) with a dash list (`.liste`), one `dialog` per card. Numbers (01–06) follow the company's own catalogue and identify categories; they do not rank them.
+
+An icon point that opens something is a `<button class="punkt">` with a hint line below the title; a plain one is a `<div class="punkt">`.
+
+Cards have three columns, two from 68 rem down, one on phones. Keep titles to three lines.
 
 ## Team
 
@@ -230,4 +246,6 @@ Native `<dialog>` opened with `showModal()`: focus moves inside, Escape closes i
 </dialog>
 ```
 
-Use for short notices only.
+Use for short notices and lists. `.dialog--galerie` widens the dialog for a row of photos (`.galerie`, three columns, one on phones); fill it with [photo placeholders](#photo-placeholder) until the photos exist.
+
+The same dialog can be opened from several places: every `data-dialog` with its `id` works. Keep the dialog in one place only.

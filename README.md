@@ -20,6 +20,10 @@ The texts are resource files in [`src/Website/Localization`](src/Website/Localiz
 - Visual Studio and Rider generate `Texts.Designer.cs` again when `Texts.resx` is saved. `dotnet build` does not, so after adding, renaming or removing a text elsewhere, run the generator in the IDE and commit the result.
 - The loading, error and no-JavaScript messages appear without the app, so both languages of them are in [`index.html`](src/Website/wwwroot/index.html).
 
+### Photos
+
+No photos exist yet; these places show placeholders: the photo beside the history text, the dialog opened by "Drei eigene Fräsanlagen" (three photos), the photo areas of the digital-manufacturing banner and the six service cards, and the team portraits. To add one, put the file in `src/Website/wwwroot` (for example in `images/`) and place an `<img>` with a meaningful `alt` in the component. Use relative addresses without a leading slash, so the site keeps working in any folder. How each placeholder is built is described in the [components guide](docs/design-system/guides/components.md#photo-placeholder).
+
 Run locally:
 
 ```

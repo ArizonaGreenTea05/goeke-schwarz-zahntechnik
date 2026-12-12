@@ -10,8 +10,8 @@ A single page. The menu links to sections on it.
 |---|---|---|---|---|
 | 1 | Header | | `nacht`, translucent | Logo lockup, main menu, language switch |
 | 2 | Start | `start` | Hero gradient | Hero, signet disc |
-| 3 | Geschichte | `geschichte` | `nacht` | Panel, photo placeholder, fact list, timeline |
-| 4 | Leistungen | `leistungen` | `graphit` | Service grid |
+| 3 | Geschichte | `geschichte` | `nacht` | Panel, photo placeholder, fact list, timeline, gallery dialog |
+| 4 | Leistungen | `leistungen` | `graphit` | Services (introduction, focus, cards), one dialog per card |
 | 5 | Team | `team` | `papier` | Team |
 | 6 | Kontakt | `kontakt` | `nacht` | Contact block, email directory |
 | 7 | Footer | | `nacht`, hairline | Footer, dialogs |
@@ -53,10 +53,10 @@ The symbol must be inline: browsers do not load `<use href="file.svg#id">` from 
 | Part | Wide | ≤ 68 rem | ≤ 54 rem | ≤ 40 rem |
 |---|---|---|---|---|
 | Menu and language switch | Inline | Tighter spacing | Button and panel | |
-| Logo | Full | | | Compact |
+| Logo | Full | Smaller | | Compact |
 | Hero | Text beside disc | | Stacked, disc below | |
 | Panel | 3 columns | 2, facts below | | 1 |
-| Timeline | Horizontal | Vertical | | |
+| Timeline | Horizontal, 4 a row | Vertical | | |
 | Services | 3 columns | 2 | | 1 |
 | Leadership | 3 | | | 1 |
 | Team | 6 | 4 | | 2 |

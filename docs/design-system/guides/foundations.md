@@ -119,8 +119,8 @@ Fluid spacing:
 |---|---|
 | Hero | 1.2 : 0.8 |
 | Panel | 1.25 : 1 : 1 |
-| Timeline | 6 equal |
-| Services | 3 equal |
+| Timeline | 4 equal, wrapping |
+| Services | 3 equal cards; focus 1.1 : 1.3 : 0.8 |
 | Leadership / team | 3 / 6 equal |
 | Contact | 1 : 1.25 |
 
@@ -130,9 +130,9 @@ CSS custom properties cannot be used in media queries, so these are fixed consta
 
 | Query | Name | What changes |
 |---|---|---|
-| `max-width: 68rem` (1088 px) | Medium | Panel 2 columns, timeline vertical, services 2, team 4, tighter menu |
+| `max-width: 68rem` (1088 px) | Medium | Panel 2 columns, timeline vertical, service cards 2, focus photo hidden, team 4, tighter menu and smaller header logo |
 | `max-width: 54rem` (864 px) | Narrow | Menu button, hero and contact 1 column, smaller centred disc |
-| `max-width: 40rem` (640 px) | Phone | Panel, facts, services, leadership 1 column; team 2; compact logo; wider photo ratio |
+| `max-width: 40rem` (640 px) | Phone | Panel, facts, service cards and focus, leadership 1 column; team 2; compact logo; wider photo ratio |
 
 ## Shape and depth
 
@@ -163,7 +163,7 @@ With `prefers-reduced-motion: reduce`, the mark appears complete and scrolling j
 
 - Line icons on a 24 × 24 grid, stroke `--icon-strich` (1.4), round caps and joins, no fills.
 - Shown inside a 3 rem circle with a hairline, 24 px drawing area.
-- Existing: [`icon-fraeseinheit.svg`](../assets/icon-fraeseinheit.svg) (milling), [`icon-team.svg`](../assets/icon-team.svg) (people).
+- Existing: [`icon-fraeseinheit.svg`](../assets/icon-fraeseinheit.svg) (milling), [`icon-3d-druck.svg`](../assets/icon-3d-druck.svg) (3D printing), [`icon-cad-cam.svg`](../assets/icon-cad-cam.svg) (design on a screen), [`icon-team.svg`](../assets/icon-team.svg) (people).
 - Icons accompany a text title and are hidden from screen readers.
 
 ## Imagery

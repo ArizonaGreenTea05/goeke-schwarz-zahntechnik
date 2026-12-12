@@ -7,6 +7,7 @@
                 <h2>@Texts.NewNameHeadline</h2>
                 <p>@Texts.NewNameValues</p>
                 <p>@Texts.NewNameTechnology</p>
+                <p>@Texts.NewNameFounder</p>
                 <a class="knopf" href="#team">@Texts.MeetTheTeam</a>
             </div>
             <div class="foto">@Texts.PhotoPlaceholderTop<br />@Texts.PhotoPlaceholderBottom</div>
@@ -16,6 +17,7 @@
                     <div>
                         <h3>@Texts.MillingTitle</h3>
                         <p>@Texts.MillingText</p>
+                        <button class="mehr" type="button" data-dialog="fraesanlagen" aria-haspopup="dialog">@Texts.ViewMillingPhotos</button>
                     </div>
                 </li>
                 <li>
@@ -23,6 +25,7 @@
                     <div>
                         <h3>@Texts.EmployeesTitle <span class="pruefen">@Texts.PleaseCheck</span></h3>
                         <p>@Texts.EmployeesText</p>
+                        <a class="mehr" href="#team">@Texts.ViewEmployeePhotos</a>
                     </div>
                 </li>
             </ul>
@@ -30,26 +33,42 @@
 
         <div class="werdegang">
             <h3>@Texts.MilestonesTitle</h3>
-            @* The wide layout is built for six entries (.zeit in components.css). *@
             <ol class="zeit">
-                @foreach (var (year, text) in Milestones)
+                @foreach (var (year, title, text) in Milestones)
                 {
-                    <li><time datetime="@year">@year</time><p>@text</p></li>
+                    <li><time datetime="@year">@year</time><h4>@title</h4><p>@text</p></li>
                 }
-                <li><strong>@Texts.Today</strong><p>@Texts.TodayText</p></li>
+                <li><strong>@Texts.Today</strong><h4>@Texts.TodayTitle</h4><p>@Texts.TodayText</p></li>
             </ol>
         </div>
     </div>
 </section>
 
+@* Opened by the milling facts here and in ServicesSection (data-dialog="fraesanlagen"). *@
+<dialog class="dialog dialog--galerie" id="fraesanlagen" aria-labelledby="fraesanlagen-titel">
+    <h2 id="fraesanlagen-titel">@Texts.MillingTitle</h2>
+    <ul class="galerie">
+        @for (var number = 1; number <= MillingMachines; number++)
+        {
+            <li class="foto">@Texts.PhotoPlaceholderTop<br />@Texts.MillingMachine @number</li>
+        }
+    </ul>
+    <p>@Texts.PhotosToFollow</p>
+    <form method="dialog"><button class="knopf voll">@Texts.Close</button></form>
+</dialog>
+
 @code {
+    private const int MillingMachines = 3;
+
     // A property, not a field: the texts are read again after a language switch.
-    private static (int Year, string Text)[] Milestones =>
+    // "Today" closes the list in the markup above, so it is not part of it.
+    private static (int Year, string Title, string Text)[] Milestones =>
     [
-        (1993, Texts.Milestone1993),
-        (2009, Texts.Milestone2009),
-        (2014, Texts.Milestone2014),
-        (2015, Texts.Milestone2015),
-        (2017, Texts.Milestone2017),
+        (1993, Texts.Milestone1993Title, Texts.Milestone1993),
+        (2009, Texts.Milestone2009Title, Texts.Milestone2009),
+        (2014, Texts.Milestone2014Title, Texts.Milestone2014),
+        (2017, Texts.Milestone2017Title, Texts.Milestone2017),
+        (2018, Texts.Milestone2018Title, Texts.Milestone2018),
+        (2026, Texts.Milestone2026Title, Texts.Milestone2026),
     ];
 }
