@@ -22,7 +22,7 @@ The texts are resource files in [`src/Website/Localization`](src/Website/Localiz
 
 ### Photos
 
-No real photos exist yet. Every place that will show one has a dummy picture with a "DUMMY" watermark ([`wwwroot/images/dummy`](src/Website/wwwroot/images/dummy)): the photo beside the history text, the three milling machines in the dialog, the digital-manufacturing banner, the six service cards and the portraits of the three managers. The other team members show their initials; `Images.cs` is also where a photo is added for one of them.
+No real photos exist yet. Every place that will show one has a dummy picture with a "DUMMY" watermark ([`wwwroot/images/dummy`](src/Website/wwwroot/images/dummy)): the photo beside the history text, the three milling machines in the dialog, the digital-manufacturing banner, the six service cards and the portraits of the three managers. Team portraits are listed by name in `Images.Portraits`; everyone not listed shows their initials, so adding a name there is how a team member gets a photo.
 
 [`src/Website/Images.cs`](src/Website/Images.cs) lists all of them. To use a real photo, put the file in `src/Website/wwwroot` (for example in `images/`) and replace its path there. Use relative paths without a leading slash, so the site keeps working in any folder. Then also give the `<img>` in the component a meaningful `alt` (the portraits need none; the name follows). The classes are described in the [components guide](docs/design-system/guides/components.md#photo-placeholder).
 

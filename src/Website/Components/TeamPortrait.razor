@@ -1,0 +1,24 @@
+@* The portrait of a team member: their photo if Images.Portraits has one, otherwise their initials. *@
+@if (Images.Portraits.TryGetValue(Name, out var portrait))
+{
+    <img class="bild" src="@portrait" alt="" />
+}
+else
+{
+    <div class="bild" aria-hidden="true">@Initials</div>
+}
+
+@code {
+    /// <summary>The name as written in TeamSection and in Images.Portraits.</summary>
+    [Parameter, EditorRequired] public string Name { get; set; } = "";
+
+    // First letter of the first and last word: "Manuela van den Burg" becomes "MB".
+    private string Initials
+    {
+        get
+        {
+            var words = Name.Split(' ');
+            return $"{words[0][0]}{words[^1][0]}";
+        }
+    }
+}
