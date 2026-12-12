@@ -96,7 +96,7 @@ Use the form that fits the person: Zahntechnikermeisterin or Zahntechnikermeiste
 | Staff | The history text and the timeline say 14 employees ("14-köpfiges Team"); the team list has 15 names |
 | Timeline | The 2015 step (Kathrin Goeke qualifies as Betriebswirtin) is not in the owners' latest wording and was dropped; her team entry still lists the qualification |
 | Services | The layout follows the owners' sketch (introduction, focus on digital manufacturing, six cards). The sketch's sixth card, "Weitere Leistungen", repeated entries of card 03 (Teleskope, Modellguss, Totalprothesen, Reparaturen), so card 06 is still Digitale Zahntechnik & CAD/CAM. The 3D printing point ("z. B. Löffel, Modelle") comes from the sketch |
-| Photos | Photos of the laboratory, the milling machines, the services (banner and six cards) and the employees are still needed; all are dummy pictures with a watermark |
+| Photos | Photos of the laboratory, the milling machines, the services (banner and six cards) and the three managers are still needed; all are dummy pictures with a watermark. The other team members show initials; ask whether any of them wants a portrait |
 | Services | The old website also describes CMD treatment and shows what appears to be sports mouthguards; neither is in the new list |
 | Legal pages | Register, tax and representative details are still needed; decide whether the English pages need a note that the German version is binding |
 | English | The owners have not yet reviewed the translation, including the job titles |

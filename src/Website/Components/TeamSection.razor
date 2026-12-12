@@ -21,7 +21,14 @@
             @foreach (var (name, role) in Staff)
             {
                 <li class="person">
-                    <img class="bild" src="@Images.Portrait" alt="" />
+                    @if (Images.StaffPortraits.TryGetValue(name, out var portrait))
+                    {
+                        <img class="bild" src="@portrait" alt="" />
+                    }
+                    else
+                    {
+                        <div class="bild" aria-hidden="true">@Initials(name)</div>
+                    }
                     <h3>@name</h3>
                     @if (role is not null)
                     {
@@ -58,4 +65,11 @@
         ("Klaus Juwig", null),
         ("Omar Alhasan", null),
     ];
+
+    // First letter of the first and last word: "Manuela van den Burg" becomes "MB".
+    private static string Initials(string name)
+    {
+        var words = name.Split(' ');
+        return $"{words[0][0]}{words[^1][0]}";
+    }
 }

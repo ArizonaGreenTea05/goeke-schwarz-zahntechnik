@@ -22,6 +22,12 @@ internal static class Images
     /// <summary>One photo per service card, in the order of the cards (the left side fades out).</summary>
     public static readonly string[] Services = [Photo, Photo, Photo, Photo, Photo, Photo];
 
-    /// <summary>The portrait of every team member (square, shown in a circle). Make it per person once photos exist.</summary>
+    /// <summary>The portrait of the three managers (square, shown in a circle). Make it per person once photos exist.</summary>
     public const string Portrait = PortraitPhoto;
+
+    /// <summary>
+    /// Portraits of the other team members, by name as written in TeamSection. Everyone not listed here shows
+    /// their initials, as they probably will not get a photo. Add a person to show a photo instead.
+    /// </summary>
+    public static readonly Dictionary<string, string> StaffPortraits = [];
 }
