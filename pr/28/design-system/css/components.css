@@ -114,6 +114,12 @@ button.knopf { font-family: inherit; cursor: pointer; }
   .foto { aspect-ratio: 4 / 3; }
 }
 
+/* ---------- Photo (replaces the placeholder) ---------- */
+.abbild { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-klein); }
+@media (max-width: 40rem) {
+  .abbild { aspect-ratio: 4 / 3; }
+}
+
 /* ---------- Fact list ---------- */
 .fakten li { position: relative; display: grid; grid-template-columns: 3rem 1fr; gap: var(--abstand-4); margin-bottom: var(--abstand-8); }
 .fakten svg, .fokus-punkte svg { width: 3rem; height: 3rem; padding: var(--abstand-3); border: var(--strich) solid var(--linie); border-radius: var(--radius-kreis); fill: none; stroke: var(--weiss); stroke-width: var(--icon-strich); stroke-linecap: round; stroke-linejoin: round; transition: background-color var(--dauer-kurz), stroke var(--dauer-kurz); }
@@ -174,8 +180,9 @@ button.punkt:hover svg { background: var(--weiss); stroke: var(--nacht); }
 button.punkt:hover small { color: var(--weiss); }
 /* Photo areas fade into the surface on the side facing the text. Until the photos exist this is the placeholder. */
 .fokus-foto, .karte-foto { background: var(--verlauf-foto); }
-.fokus-foto { align-self: stretch; margin: calc(-1 * var(--innen)) calc(-1 * var(--innen)) calc(-1 * var(--innen)) 0; border-radius: 0 calc(var(--radius) - var(--strich)) calc(var(--radius) - var(--strich)) 0; mask-image: linear-gradient(to right, transparent, #000 45%); }
+.fokus-foto { position: relative; align-self: stretch; margin: calc(-1 * var(--innen)) calc(-1 * var(--innen)) calc(-1 * var(--innen)) 0; border-radius: 0 calc(var(--radius) - var(--strich)) calc(var(--radius) - var(--strich)) 0; mask-image: linear-gradient(to right, transparent, #000 45%); }
 .fokus-foto img, .karte-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fokus-foto img { position: absolute; inset: 0; }
 .karten { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--abstand-5); }
 .nr { display: block; font: var(--gewicht-normal) var(--schrift-text-klein) var(--serif); color: var(--leise); }
 .karte { position: relative; isolation: isolate; display: grid; grid-template-rows: auto 1fr auto; justify-items: start; row-gap: var(--abstand-3); min-height: 11rem; background: var(--nacht); border: var(--strich) solid var(--linie); border-radius: var(--radius); padding: var(--abstand-6); transition: border-color var(--dauer-kurz); }
@@ -211,6 +218,7 @@ button.punkt:hover small { color: var(--weiss); }
 /* ---------- Team (place inside .abschnitt--papier) ---------- */
 .team > .breite > p { color: var(--leise-hell); margin-top: var(--abstand-3); }
 .person .bild { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--radius-kreis); background: var(--verlauf-portrait); font: var(--gewicht-normal) var(--schrift-initialen) var(--serif); color: var(--text-initialen); }
+img.bild { display: block; object-fit: cover; }
 .leitung { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--abstand-10); margin: var(--abstand-12) 0 var(--abstand-16); text-align: center; }
 .leitung .bild { width: min(100%, 13rem); margin: 0 auto var(--abstand-6); font-size: var(--schrift-initialen-gross); }
 .leitung h3 { font-size: var(--schrift-titel-gross); }
@@ -269,7 +277,7 @@ button.punkt:hover small { color: var(--weiss); }
 .dialog .liste { margin-bottom: var(--abstand-8); }
 .dialog--galerie { width: min(56rem, 100% - 2rem); }
 .galerie { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--abstand-4); margin-bottom: var(--abstand-4); }
-.galerie .foto { aspect-ratio: 4 / 3; }
+.galerie .foto, .galerie .abbild { aspect-ratio: 4 / 3; }
 @media (max-width: 40rem) {
   .galerie { grid-template-columns: 1fr; }
 }
