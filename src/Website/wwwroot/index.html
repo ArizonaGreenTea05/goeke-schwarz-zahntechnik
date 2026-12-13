@@ -49,6 +49,8 @@
   </div>
 
   <script src="design-system/js/design-system.js"></script>
-  <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
+  <!-- js/start.js starts the app: it downloads a file again when the first try fails. -->
+  <script src="_framework/blazor.webassembly#[.{fingerprint}].js" autostart="false"></script>
+  <script src="js/start.js"></script>
 </body>
 </html>
