@@ -406,9 +406,6 @@
   <data name="TeamHeadline" xml:space="preserve">
     <value>Das Team</value>
   </data>
-  <data name="PortraitsToFollow" xml:space="preserve">
-    <value>Die Porträtfotos folgen.</value>
-  </data>
   <data name="KathrinGoekeRole" xml:space="preserve">
     <value>Geschäftsführerin</value>
   </data>
