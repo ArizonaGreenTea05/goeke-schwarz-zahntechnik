@@ -400,9 +400,6 @@
   <data name="TeamHeadline" xml:space="preserve">
     <value>The team</value>
   </data>
-  <data name="PortraitsToFollow" xml:space="preserve">
-    <value>Portrait photos will follow.</value>
-  </data>
   <data name="KathrinGoekeRole" xml:space="preserve">
     <value>Managing director</value>
   </data>

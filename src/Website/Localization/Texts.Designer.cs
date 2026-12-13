@@ -646,15 +646,6 @@ namespace GoekeSchwarz.Website.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Die Porträtfotos folgen..
-        /// </summary>
-        internal static string PortraitsToFollow {
-            get {
-                return ResourceManager.GetString("PortraitsToFollow", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Datenschutz.
         /// </summary>
         internal static string Privacy {
