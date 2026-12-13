@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+  <title>Dummy</title>
+  <defs>
+    <linearGradient id="grund" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d6d6d4"/>
+      <stop offset="1" stop-color="#bdbdbb"/>
+    </linearGradient>
+    <!-- The watermark: DUMMY, tiled and tilted, so every crop of the picture shows it. -->
+    <pattern id="wasserzeichen" width="300" height="150" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+      <text x="150" y="86" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="700" letter-spacing="6" fill="#262626" fill-opacity=".3">DUMMY</text>
+    </pattern>
+  </defs>
+  <rect width="400" height="400" fill="url(#grund)"/>
+  <g fill="#8d8e92">
+    <circle cx="200" cy="150" r="62"/>
+    <path d="M70 400C70 290 130 235 200 235s130 55 130 165z"/>
+  </g>
+  <rect width="400" height="400" fill="url(#wasserzeichen)"/>
+</svg>
