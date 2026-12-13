@@ -10,7 +10,7 @@
        in any folder (release and pull request previews), and #anchors never reload the page.
        Keep new URLs relative: no leading slash. -->
   <link rel="icon" href="design-system/assets/favicon.svg">
-  <link href="_framework/dotnet.efanxhtlxp.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-iklo/hpQU3AF/h8lE2hkeTdZhJdvHReyQmsP/njAfQ4=" />
+  <link href="_framework/dotnet.73dla9v350.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-fQyefauJMvi0ZW5ACGQzYKea5h6Tfb1PmAfA4j/+IMk=" />
   <!-- Prototype only: self-host the fonts before going live (DSGVO). -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +21,7 @@
   <script type="importmap">{
   "imports": {
     "./_framework/blazor.webassembly.js": "./_framework/blazor.webassembly.w3qd1tpl0e.js",
-    "./_framework/dotnet.js": "./_framework/dotnet.efanxhtlxp.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.73dla9v350.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.bbiwzaak48.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.l54crp4aof.js"
   },
@@ -29,8 +29,8 @@
   "integrity": {
     "./_framework/blazor.webassembly.js": "sha256-lDXsDYFgm62F+YUvxES7IOTCXYpiHpU3uR45YdC6mq4=",
     "./_framework/blazor.webassembly.w3qd1tpl0e.js": "sha256-lDXsDYFgm62F+YUvxES7IOTCXYpiHpU3uR45YdC6mq4=",
-    "./_framework/dotnet.efanxhtlxp.js": "sha256-iklo/hpQU3AF/h8lE2hkeTdZhJdvHReyQmsP/njAfQ4=",
-    "./_framework/dotnet.js": "sha256-iklo/hpQU3AF/h8lE2hkeTdZhJdvHReyQmsP/njAfQ4=",
+    "./_framework/dotnet.73dla9v350.js": "sha256-fQyefauJMvi0ZW5ACGQzYKea5h6Tfb1PmAfA4j/+IMk=",
+    "./_framework/dotnet.js": "sha256-fQyefauJMvi0ZW5ACGQzYKea5h6Tfb1PmAfA4j/+IMk=",
     "./_framework/dotnet.native.bbiwzaak48.js": "sha256-SdDlvEu8c0iHGxmLq87F729/b/ZV4MXsRiYPEBeHugI=",
     "./_framework/dotnet.native.js": "sha256-SdDlvEu8c0iHGxmLq87F729/b/ZV4MXsRiYPEBeHugI=",
     "./_framework/dotnet.runtime.js": "sha256-CV91s0qrgeRX6YQJtZMc3TAjlZUHYJFvXPEmv2nIgjE=",
@@ -67,6 +67,8 @@
   </div>
 
   <script src="design-system/js/design-system.js"></script>
-  <script src="_framework/blazor.webassembly.w3qd1tpl0e.js"></script>
+  <!-- js/start.js starts the app: it downloads a file again when the first try fails. -->
+  <script src="_framework/blazor.webassembly.w3qd1tpl0e.js" autostart="false"></script>
+  <script src="js/start.js"></script>
 </body>
 </html>
