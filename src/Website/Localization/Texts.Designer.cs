@@ -106,6 +106,15 @@ namespace GoekeSchwarz.Website.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Dummy-Bild.
+        /// </summary>
+        internal static string DummyImage {
+            get {
+                return ResourceManager.GetString("DummyImage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Abrechnung &amp; Kostenvoranschläge.
         /// </summary>
         internal static string EmailBilling {
@@ -156,6 +165,78 @@ namespace GoekeSchwarz.Website.Localization {
         internal static string EmployeesTitle {
             get {
                 return ResourceManager.GetString("EmployeesTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CAD/CAM.
+        /// </summary>
+        internal static string FocusCadCam {
+            get {
+                return ResourceManager.GetString("FocusCadCam", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Konstruktion &amp; Design.
+        /// </summary>
+        internal static string FocusCadCamNote {
+            get {
+                return ResourceManager.GetString("FocusCadCamNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unser Fokus.
+        /// </summary>
+        internal static string FocusEyebrow {
+            get {
+                return ResourceManager.GetString("FocusEyebrow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Digitale Fertigung.
+        /// </summary>
+        internal static string FocusHeadline {
+            get {
+                return ResourceManager.GetString("FocusHeadline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 3 eigene Fräsanlagen.
+        /// </summary>
+        internal static string FocusMilling {
+            get {
+                return ResourceManager.GetString("FocusMilling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 3D-Druck.
+        /// </summary>
+        internal static string FocusPrinting {
+            get {
+                return ResourceManager.GetString("FocusPrinting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to z. B. Löffel, Modelle.
+        /// </summary>
+        internal static string FocusPrintingNote {
+            get {
+                return ResourceManager.GetString("FocusPrintingNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Effizient, präzise und reproduzierbar – mit modernster CAD/CAM-Technologie in unserem eigenen Labor..
+        /// </summary>
+        internal static string FocusText {
+            get {
+                return ResourceManager.GetString("FocusText", resourceCulture);
             }
         }
         
@@ -313,7 +394,7 @@ namespace GoekeSchwarz.Website.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Paul Rütten legt den Grundstein für das Dentallabor, als Ein-Mann-Betrieb im hauseigenen Keller..
+        ///   Looks up a localized string similar to Paul Rütten gründet sein eigenes Dentallabor im heimischen Keller. Mit handwerklichem Können, Leidenschaft und unternehmerischem Mut entwickelt er aus einem Ein-Mann-Betrieb ein erfolgreiches Dentallabor..
         /// </summary>
         internal static string Milestone1993 {
             get {
@@ -322,7 +403,16 @@ namespace GoekeSchwarz.Website.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Seine Tochter Kathrin Goeke, geb. Rütten, wird Teil des Familienbetriebs..
+        ///   Looks up a localized string similar to Der Grundstein.
+        /// </summary>
+        internal static string Milestone1993Title {
+            get {
+                return ResourceManager.GetString("Milestone1993Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Seine Tochter Kathrin Goeke, geb. Rütten, beginnt ihre Ausbildung zur Zahntechnikerin und tritt damit in die Fußstapfen ihres Vaters..
         /// </summary>
         internal static string Milestone2009 {
             get {
@@ -331,7 +421,16 @@ namespace GoekeSchwarz.Website.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Nach ihrer Ausbildung, die sie als Jahrgangsbeste abschloss, folgt die Meisterprüfung..
+        ///   Looks up a localized string similar to Die nächste Generation.
+        /// </summary>
+        internal static string Milestone2009Title {
+            get {
+                return ResourceManager.GetString("Milestone2009Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kathrin Goeke legt ihre Meisterprüfung im Zahntechnikerhandwerk als Jahrgangsbeste ab..
         /// </summary>
         internal static string Milestone2014 {
             get {
@@ -340,20 +439,65 @@ namespace GoekeSchwarz.Website.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Kathrin Goeke schließt als Betriebswirtin ab..
+        ///   Looks up a localized string similar to Handwerkliche Exzellenz.
         /// </summary>
-        internal static string Milestone2015 {
+        internal static string Milestone2014Title {
             get {
-                return ResourceManager.GetString("Milestone2015", resourceCulture);
+                return ResourceManager.GetString("Milestone2014Title", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Kathrin Goeke tritt in die Geschäftsführung ein..
+        ///   Looks up a localized string similar to Kathrin Goeke tritt in die Geschäftsführung ein und gestaltet gemeinsam mit ihrem Vater die Zukunft des Familienunternehmens..
         /// </summary>
         internal static string Milestone2017 {
             get {
                 return ResourceManager.GetString("Milestone2017", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Verantwortung übernehmen.
+        /// </summary>
+        internal static string Milestone2017Title {
+            get {
+                return ResourceManager.GetString("Milestone2017Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Leon Schwarz beginnt seine Ausbildung zum Zahntechniker im Labor und verstärkt ab sofort das Team..
+        /// </summary>
+        internal static string Milestone2018 {
+            get {
+                return ResourceManager.GetString("Milestone2018", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Verstärkung für das Team.
+        /// </summary>
+        internal static string Milestone2018Title {
+            get {
+                return ResourceManager.GetString("Milestone2018Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nach erfolgreich abgeschlossener Ausbildung und gesammelter Berufserfahrung legt Leon Schwarz seine Meisterprüfung im Zahntechnikerhandwerk ab..
+        /// </summary>
+        internal static string Milestone2026 {
+            get {
+                return ResourceManager.GetString("Milestone2026", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ein neues Kapitel.
+        /// </summary>
+        internal static string Milestone2026Title {
+            get {
+                return ResourceManager.GetString("Milestone2026Title", resourceCulture);
             }
         }
         
@@ -363,6 +507,15 @@ namespace GoekeSchwarz.Website.Localization {
         internal static string MilestonesTitle {
             get {
                 return ResourceManager.GetString("MilestonesTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fräsanlage.
+        /// </summary>
+        internal static string MillingMachine {
+            get {
+                return ResourceManager.GetString("MillingMachine", resourceCulture);
             }
         }
         
@@ -399,6 +552,15 @@ namespace GoekeSchwarz.Website.Localization {
         internal static string MondayTuesdayThursdayHours {
             get {
                 return ResourceManager.GetString("MondayTuesdayThursdayHours", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gründer Paul Rütten bleibt dem Unternehmen auch weiterhin eng verbunden und begleitet die nächste Generation in den kommenden Jahren mit seiner langjährigen Erfahrung, seiner fachlichen Expertise und seinem wertvollen Rat..
+        /// </summary>
+        internal static string NewNameFounder {
+            get {
+                return ResourceManager.GetString("NewNameFounder", resourceCulture);
             }
         }
         
@@ -466,20 +628,11 @@ namespace GoekeSchwarz.Website.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to einer zahntechnischen Arbeit.
+        ///   Looks up a localized string similar to Die Fotos folgen..
         /// </summary>
-        internal static string PhotoPlaceholderBottom {
+        internal static string PhotosToFollow {
             get {
-                return ResourceManager.GetString("PhotoPlaceholderBottom", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Platzhalter für ein Foto.
-        /// </summary>
-        internal static string PhotoPlaceholderTop {
-            get {
-                return ResourceManager.GetString("PhotoPlaceholderTop", resourceCulture);
+                return ResourceManager.GetString("PhotosToFollow", resourceCulture);
             }
         }
         
@@ -790,6 +943,33 @@ namespace GoekeSchwarz.Website.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Unsere Leistungen.
+        /// </summary>
+        internal static string ServicesEyebrow {
+            get {
+                return ResourceManager.GetString("ServicesEyebrow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Moderne Zahntechnik auf höchstem Niveau.
+        /// </summary>
+        internal static string ServicesHeadline {
+            get {
+                return ResourceManager.GetString("ServicesHeadline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Individuelle Lösungen, präzise gefertigt und ästhetisch überzeugend – von hochwertigem Zahnersatz bis zur digitalen Fertigung..
+        /// </summary>
+        internal static string ServicesLead {
+            get {
+                return ResourceManager.GetString("ServicesLead", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Schienen &amp; Funktion.
         /// </summary>
         internal static string ServiceSplints {
@@ -871,11 +1051,29 @@ namespace GoekeSchwarz.Website.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Kathrin Goeke und Leon Schwarz führen das Unternehmen als Goeke &amp; Schwarz Zahntechnik GmbH..
+        ///   Looks up a localized string similar to Kathrin Goeke und Leon Schwarz führen das Unternehmen unter dem neuen Namen Goeke &amp; Schwarz Zahntechnik GmbH weiter. Gemeinsam mit einem 14-köpfigen Team verbinden sie die Werte und Erfahrungen des Gründers mit modernster Zahntechnik und innovativen Technologien..
         /// </summary>
         internal static string TodayText {
             get {
                 return ResourceManager.GetString("TodayText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gemeinsam in die Zukunft.
+        /// </summary>
+        internal static string TodayTitle {
+            get {
+                return ResourceManager.GetString("TodayTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fotos der Mitarbeiter ansehen.
+        /// </summary>
+        internal static string ViewEmployeePhotos {
+            get {
+                return ResourceManager.GetString("ViewEmployeePhotos", resourceCulture);
             }
         }
         
@@ -885,6 +1083,24 @@ namespace GoekeSchwarz.Website.Localization {
         internal static string ViewMap {
             get {
                 return ResourceManager.GetString("ViewMap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fotos der Fräsanlagen ansehen.
+        /// </summary>
+        internal static string ViewMillingPhotos {
+            get {
+                return ResourceManager.GetString("ViewMillingPhotos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fotos ansehen.
+        /// </summary>
+        internal static string ViewPhotos {
+            get {
+                return ResourceManager.GetString("ViewPhotos", resourceCulture);
             }
         }
         

@@ -135,7 +135,16 @@
   </data>
   <data name="Services" xml:space="preserve">
     <value>Leistungen</value>
-    <comment>Menu link and section headline</comment>
+    <comment>Menu link</comment>
+  </data>
+  <data name="ServicesEyebrow" xml:space="preserve">
+    <value>Unsere Leistungen</value>
+  </data>
+  <data name="ServicesHeadline" xml:space="preserve">
+    <value>Moderne Zahntechnik auf höchstem Niveau</value>
+  </data>
+  <data name="ServicesLead" xml:space="preserve">
+    <value>Individuelle Lösungen, präzise gefertigt und ästhetisch überzeugend – von hochwertigem Zahnersatz bis zur digitalen Fertigung.</value>
   </data>
   <data name="Team" xml:space="preserve">
     <value>Team</value>
@@ -175,21 +184,32 @@
   <data name="NewNameTechnology" xml:space="preserve">
     <value>Dabei verbinden wir jahrzehntelange Erfahrung und traditionelles Handwerk mit innovativen Fertigungstechnologien, digitaler Zahntechnik und neuen Ideen.</value>
   </data>
+  <data name="NewNameFounder" xml:space="preserve">
+    <value>Gründer Paul Rütten bleibt dem Unternehmen auch weiterhin eng verbunden und begleitet die nächste Generation in den kommenden Jahren mit seiner langjährigen Erfahrung, seiner fachlichen Expertise und seinem wertvollen Rat.</value>
+  </data>
   <data name="MeetTheTeam" xml:space="preserve">
     <value>Team kennenlernen</value>
-  </data>
-  <data name="PhotoPlaceholderTop" xml:space="preserve">
-    <value>Platzhalter für ein Foto</value>
-    <comment>First line of the photo placeholder; PhotoPlaceholderBottom is the second</comment>
-  </data>
-  <data name="PhotoPlaceholderBottom" xml:space="preserve">
-    <value>einer zahntechnischen Arbeit</value>
   </data>
   <data name="MillingTitle" xml:space="preserve">
     <value>Drei eigene Fräsanlagen</value>
   </data>
   <data name="MillingText" xml:space="preserve">
     <value>Für ein hohes Maß an Präzision, Flexibilität und Unabhängigkeit in der Fertigung.</value>
+  </data>
+  <data name="ViewMillingPhotos" xml:space="preserve">
+    <value>Fotos der Fräsanlagen ansehen</value>
+    <comment>Link text of the milling fact; opens the photo dialog</comment>
+  </data>
+  <data name="MillingMachine" xml:space="preserve">
+    <value>Fräsanlage</value>
+    <comment>Caption of a milling machine photo; a number follows</comment>
+  </data>
+  <data name="PhotosToFollow" xml:space="preserve">
+    <value>Die Fotos folgen.</value>
+  </data>
+  <data name="DummyImage" xml:space="preserve">
+    <value>Dummy-Bild</value>
+    <comment>Alternative text of the dummy pictures; they show a DUMMY watermark</comment>
   </data>
   <data name="EmployeesTitle" xml:space="preserve">
     <value>14 Mitarbeiter</value>
@@ -198,6 +218,10 @@
   <data name="EmployeesText" xml:space="preserve">
     <value>Vom Ein-Mann-Betrieb zum modernen, zukunftsorientierten Unternehmen.</value>
   </data>
+  <data name="ViewEmployeePhotos" xml:space="preserve">
+    <value>Fotos der Mitarbeiter ansehen</value>
+    <comment>Link text of the employees fact; goes to the team section</comment>
+  </data>
   <data name="PleaseCheck" xml:space="preserve">
     <value>bitte prüfen</value>
     <comment>Draft tag next to unconfirmed facts</comment>
@@ -205,26 +229,50 @@
   <data name="MilestonesTitle" xml:space="preserve">
     <value>Werdegang</value>
   </data>
+  <data name="Milestone1993Title" xml:space="preserve">
+    <value>Der Grundstein</value>
+  </data>
   <data name="Milestone1993" xml:space="preserve">
-    <value>Paul Rütten legt den Grundstein für das Dentallabor, als Ein-Mann-Betrieb im hauseigenen Keller.</value>
+    <value>Paul Rütten gründet sein eigenes Dentallabor im heimischen Keller. Mit handwerklichem Können, Leidenschaft und unternehmerischem Mut entwickelt er aus einem Ein-Mann-Betrieb ein erfolgreiches Dentallabor.</value>
+  </data>
+  <data name="Milestone2009Title" xml:space="preserve">
+    <value>Die nächste Generation</value>
   </data>
   <data name="Milestone2009" xml:space="preserve">
-    <value>Seine Tochter Kathrin Goeke, geb. Rütten, wird Teil des Familienbetriebs.</value>
+    <value>Seine Tochter Kathrin Goeke, geb. Rütten, beginnt ihre Ausbildung zur Zahntechnikerin und tritt damit in die Fußstapfen ihres Vaters.</value>
+  </data>
+  <data name="Milestone2014Title" xml:space="preserve">
+    <value>Handwerkliche Exzellenz</value>
   </data>
   <data name="Milestone2014" xml:space="preserve">
-    <value>Nach ihrer Ausbildung, die sie als Jahrgangsbeste abschloss, folgt die Meisterprüfung.</value>
+    <value>Kathrin Goeke legt ihre Meisterprüfung im Zahntechnikerhandwerk als Jahrgangsbeste ab.</value>
   </data>
-  <data name="Milestone2015" xml:space="preserve">
-    <value>Kathrin Goeke schließt als Betriebswirtin ab.</value>
+  <data name="Milestone2017Title" xml:space="preserve">
+    <value>Verantwortung übernehmen</value>
   </data>
   <data name="Milestone2017" xml:space="preserve">
-    <value>Kathrin Goeke tritt in die Geschäftsführung ein.</value>
+    <value>Kathrin Goeke tritt in die Geschäftsführung ein und gestaltet gemeinsam mit ihrem Vater die Zukunft des Familienunternehmens.</value>
+  </data>
+  <data name="Milestone2018Title" xml:space="preserve">
+    <value>Verstärkung für das Team</value>
+  </data>
+  <data name="Milestone2018" xml:space="preserve">
+    <value>Leon Schwarz beginnt seine Ausbildung zum Zahntechniker im Labor und verstärkt ab sofort das Team.</value>
+  </data>
+  <data name="Milestone2026Title" xml:space="preserve">
+    <value>Ein neues Kapitel</value>
+  </data>
+  <data name="Milestone2026" xml:space="preserve">
+    <value>Nach erfolgreich abgeschlossener Ausbildung und gesammelter Berufserfahrung legt Leon Schwarz seine Meisterprüfung im Zahntechnikerhandwerk ab.</value>
   </data>
   <data name="Today" xml:space="preserve">
     <value>Heute</value>
   </data>
+  <data name="TodayTitle" xml:space="preserve">
+    <value>Gemeinsam in die Zukunft</value>
+  </data>
   <data name="TodayText" xml:space="preserve">
-    <value>Kathrin Goeke und Leon Schwarz führen das Unternehmen als Goeke &amp; Schwarz Zahntechnik GmbH.</value>
+    <value>Kathrin Goeke und Leon Schwarz führen das Unternehmen unter dem neuen Namen Goeke &amp; Schwarz Zahntechnik GmbH weiter. Gemeinsam mit einem 14-köpfigen Team verbinden sie die Werte und Erfahrungen des Gründers mit modernster Zahntechnik und innovativen Technologien.</value>
   </data>
   <data name="ServiceFixed" xml:space="preserve">
     <value>Festsitzender Zahnersatz</value>
@@ -327,6 +375,33 @@
   </data>
   <data name="ServiceDigitalPlanning" xml:space="preserve">
     <value>Digitale Planung und individuelle Konstruktionen</value>
+  </data>
+  <data name="FocusEyebrow" xml:space="preserve">
+    <value>Unser Fokus</value>
+  </data>
+  <data name="FocusHeadline" xml:space="preserve">
+    <value>Digitale Fertigung</value>
+  </data>
+  <data name="FocusText" xml:space="preserve">
+    <value>Effizient, präzise und reproduzierbar – mit modernster CAD/CAM-Technologie in unserem eigenen Labor.</value>
+  </data>
+  <data name="FocusMilling" xml:space="preserve">
+    <value>3 eigene Fräsanlagen</value>
+  </data>
+  <data name="ViewPhotos" xml:space="preserve">
+    <value>Fotos ansehen</value>
+  </data>
+  <data name="FocusPrinting" xml:space="preserve">
+    <value>3D-Druck</value>
+  </data>
+  <data name="FocusPrintingNote" xml:space="preserve">
+    <value>z. B. Löffel, Modelle</value>
+  </data>
+  <data name="FocusCadCam" xml:space="preserve">
+    <value>CAD/CAM</value>
+  </data>
+  <data name="FocusCadCamNote" xml:space="preserve">
+    <value>Konstruktion &amp; Design</value>
   </data>
   <data name="TeamHeadline" xml:space="preserve">
     <value>Das Team</value>

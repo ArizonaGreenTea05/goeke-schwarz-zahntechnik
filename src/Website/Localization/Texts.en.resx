@@ -135,6 +135,15 @@
   <data name="Services" xml:space="preserve">
     <value>Services</value>
   </data>
+  <data name="ServicesEyebrow" xml:space="preserve">
+    <value>Our services</value>
+  </data>
+  <data name="ServicesHeadline" xml:space="preserve">
+    <value>Modern dental technology at the highest level</value>
+  </data>
+  <data name="ServicesLead" xml:space="preserve">
+    <value>Individual solutions, precisely manufactured and aesthetically convincing – from high-quality dentures to digital manufacturing.</value>
+  </data>
   <data name="Team" xml:space="preserve">
     <value>Team</value>
   </data>
@@ -171,14 +180,11 @@
   <data name="NewNameTechnology" xml:space="preserve">
     <value>We combine decades of experience and traditional craftsmanship with innovative manufacturing technologies, digital dental technology and new ideas.</value>
   </data>
+  <data name="NewNameFounder" xml:space="preserve">
+    <value>Founder Paul Rütten remains closely connected to the company and will continue to support the next generation in the coming years with his many years of experience, his technical expertise and his valuable advice.</value>
+  </data>
   <data name="MeetTheTeam" xml:space="preserve">
     <value>Meet the team</value>
-  </data>
-  <data name="PhotoPlaceholderTop" xml:space="preserve">
-    <value>Placeholder for a photo</value>
-  </data>
-  <data name="PhotoPlaceholderBottom" xml:space="preserve">
-    <value>of dental laboratory work</value>
   </data>
   <data name="MillingTitle" xml:space="preserve">
     <value>Three in-house milling machines</value>
@@ -186,11 +192,30 @@
   <data name="MillingText" xml:space="preserve">
     <value>For a high degree of precision, flexibility and independence in production.</value>
   </data>
+  <data name="ViewMillingPhotos" xml:space="preserve">
+    <value>View photos of the milling machines</value>
+    <comment>Link text of the milling fact; opens the photo dialog</comment>
+  </data>
+  <data name="MillingMachine" xml:space="preserve">
+    <value>Milling machine</value>
+    <comment>Caption of a milling machine photo; a number follows</comment>
+  </data>
+  <data name="PhotosToFollow" xml:space="preserve">
+    <value>The photos will follow.</value>
+  </data>
+  <data name="DummyImage" xml:space="preserve">
+    <value>Dummy image</value>
+    <comment>Alternative text of the dummy pictures; they show a DUMMY watermark</comment>
+  </data>
   <data name="EmployeesTitle" xml:space="preserve">
     <value>14 employees</value>
   </data>
   <data name="EmployeesText" xml:space="preserve">
     <value>From a one-man business to a modern, forward-looking company.</value>
+  </data>
+  <data name="ViewEmployeePhotos" xml:space="preserve">
+    <value>View photos of our employees</value>
+    <comment>Link text of the employees fact; goes to the team section</comment>
   </data>
   <data name="PleaseCheck" xml:space="preserve">
     <value>please check</value>
@@ -198,26 +223,50 @@
   <data name="MilestonesTitle" xml:space="preserve">
     <value>Milestones</value>
   </data>
+  <data name="Milestone1993Title" xml:space="preserve">
+    <value>The foundation</value>
+  </data>
   <data name="Milestone1993" xml:space="preserve">
-    <value>Paul Rütten lays the foundation of the dental laboratory, as a one-man business in the basement of his own house.</value>
+    <value>Paul Rütten founds his own dental laboratory in the basement of his home. With craftsmanship, passion and entrepreneurial courage, he builds a one-man business into a successful dental laboratory.</value>
+  </data>
+  <data name="Milestone2009Title" xml:space="preserve">
+    <value>The next generation</value>
   </data>
   <data name="Milestone2009" xml:space="preserve">
-    <value>His daughter Kathrin Goeke, née Rütten, joins the family business.</value>
+    <value>His daughter Kathrin Goeke, née Rütten, begins her apprenticeship as a dental technician, following in her father’s footsteps.</value>
+  </data>
+  <data name="Milestone2014Title" xml:space="preserve">
+    <value>Excellence in craftsmanship</value>
   </data>
   <data name="Milestone2014" xml:space="preserve">
-    <value>After finishing her apprenticeship as the best of her year, she passes the master craftsman’s examination.</value>
+    <value>Kathrin Goeke passes the master craftsman’s examination in dental technology as the best of her year.</value>
   </data>
-  <data name="Milestone2015" xml:space="preserve">
-    <value>Kathrin Goeke qualifies in business administration.</value>
+  <data name="Milestone2017Title" xml:space="preserve">
+    <value>Taking responsibility</value>
   </data>
   <data name="Milestone2017" xml:space="preserve">
-    <value>Kathrin Goeke joins the company’s management.</value>
+    <value>Kathrin Goeke joins the management and, together with her father, shapes the future of the family business.</value>
+  </data>
+  <data name="Milestone2018Title" xml:space="preserve">
+    <value>Reinforcing the team</value>
+  </data>
+  <data name="Milestone2018" xml:space="preserve">
+    <value>Leon Schwarz begins his apprenticeship as a dental technician at the laboratory and strengthens the team from day one.</value>
+  </data>
+  <data name="Milestone2026Title" xml:space="preserve">
+    <value>A new chapter</value>
+  </data>
+  <data name="Milestone2026" xml:space="preserve">
+    <value>After successfully completing his apprenticeship and gaining professional experience, Leon Schwarz passes the master craftsman’s examination in dental technology.</value>
   </data>
   <data name="Today" xml:space="preserve">
     <value>Today</value>
   </data>
+  <data name="TodayTitle" xml:space="preserve">
+    <value>Together into the future</value>
+  </data>
   <data name="TodayText" xml:space="preserve">
-    <value>Kathrin Goeke and Leon Schwarz run the company as Goeke &amp; Schwarz Zahntechnik GmbH.</value>
+    <value>Kathrin Goeke and Leon Schwarz continue the company under its new name, Goeke &amp; Schwarz Zahntechnik GmbH. Together with a team of 14, they combine the founder’s values and experience with the most modern dental technology and innovative technologies.</value>
   </data>
   <data name="ServiceFixed" xml:space="preserve">
     <value>Fixed restorations</value>
@@ -320,6 +369,33 @@
   </data>
   <data name="ServiceDigitalPlanning" xml:space="preserve">
     <value>Digital planning and custom designs</value>
+  </data>
+  <data name="FocusEyebrow" xml:space="preserve">
+    <value>Our focus</value>
+  </data>
+  <data name="FocusHeadline" xml:space="preserve">
+    <value>Digital manufacturing</value>
+  </data>
+  <data name="FocusText" xml:space="preserve">
+    <value>Efficient, precise and reproducible – with state-of-the-art CAD/CAM technology in our own laboratory.</value>
+  </data>
+  <data name="FocusMilling" xml:space="preserve">
+    <value>3 in-house milling machines</value>
+  </data>
+  <data name="ViewPhotos" xml:space="preserve">
+    <value>View photos</value>
+  </data>
+  <data name="FocusPrinting" xml:space="preserve">
+    <value>3D printing</value>
+  </data>
+  <data name="FocusPrintingNote" xml:space="preserve">
+    <value>e.g. custom trays, models</value>
+  </data>
+  <data name="FocusCadCam" xml:space="preserve">
+    <value>CAD/CAM</value>
+  </data>
+  <data name="FocusCadCamNote" xml:space="preserve">
+    <value>Design &amp; construction</value>
   </data>
   <data name="TeamHeadline" xml:space="preserve">
     <value>The team</value>

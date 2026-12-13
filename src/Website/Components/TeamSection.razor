@@ -9,7 +9,7 @@
             @foreach (var (name, role, qualification, biography) in Leadership)
             {
                 <li class="person">
-                    <div class="bild" aria-hidden="true">@Initials(name)</div>
+                    <TeamPortrait Name="@name" />
                     <h3>@name</h3>
                     <p class="rolle">@role<br />@qualification</p>
                     <p class="vita">@biography</p>
@@ -21,7 +21,7 @@
             @foreach (var (name, role) in Staff)
             {
                 <li class="person">
-                    <div class="bild" aria-hidden="true">@Initials(name)</div>
+                    <TeamPortrait Name="@name" />
                     <h3>@name</h3>
                     @if (role is not null)
                     {
@@ -58,11 +58,4 @@
         ("Klaus Juwig", null),
         ("Omar Alhasan", null),
     ];
-
-    // First letter of the first and last word: "Manuela van den Burg" becomes "MB".
-    private static string Initials(string name)
-    {
-        var words = name.Split(' ');
-        return $"{words[0][0]}{words[^1][0]}";
-    }
 }
