@@ -1,5 +1,9 @@
 using System.Text.RegularExpressions;
 using System.Net;
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.Unicode;
 using System.Xml.Linq;
 using GoekeSchwarz.Website.Data;
 using GoekeSchwarz.Website.Localization;
@@ -157,7 +161,63 @@ internal sealed class SiteBuild(string root, string folder, SiteOptions options)
             tags.Add($"""<meta name="twitter:image:alt" content="{alt}">""");
         }
 
+        tags.Add($"""<script type="application/ld+json">{StructuredData(language)}</script>""");
         return string.Join("\n", tags.Select(tag => "  " + tag));
+    }
+
+    private static readonly JsonSerializerOptions JsonLdOptions = new()
+    {
+        // Umlauts stay readable; <, >, & and ' are still escaped, so the text cannot end the script element.
+        Encoder = JavaScriptEncoder.Create(UnicodeRanges.All),
+    };
+
+    /// <summary>
+    /// The company as schema.org LocalBusiness (JSON-LD), so search engines can show address, phone and hours and match the
+    /// page to the Business Profile. It is written from the same files as the visible contact section (Data/contact.json),
+    /// so the two cannot differ. The fax number and the number of employees are not included: they are not confirmed yet.
+    /// </summary>
+    private string StructuredData(Language language)
+    {
+        var contact = SiteData.Contact;
+        var business = new JsonObject
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "LocalBusiness",
+            ["name"] = contact.Company,
+            ["description"] = SiteData.Seo.Description.For(language),
+            ["telephone"] = contact.InternationalPhone,
+            ["email"] = contact.PublicEmail,
+            ["address"] = new JsonObject
+            {
+                ["@type"] = "PostalAddress",
+                ["streetAddress"] = contact.Street,
+                ["postalCode"] = contact.PostalCode,
+                ["addressLocality"] = contact.City,
+                ["addressCountry"] = "DE",
+            },
+            ["openingHoursSpecification"] = new JsonArray(contact.OfficeHours.Select(hours => (JsonNode)new JsonObject
+            {
+                ["@type"] = "OpeningHoursSpecification",
+                ["dayOfWeek"] = new JsonArray(hours.Days.Select(day => (JsonNode)day.ToString()).ToArray()),
+                ["opens"] = hours.Opens.ToString("HH:mm"),
+                ["closes"] = hours.Closes.ToString("HH:mm"),
+            }).ToArray()),
+        };
+
+        if (options.SiteUrl is { } site)
+        {
+            business["@id"] = new Uri(site, "#business").AbsoluteUri;
+            business["url"] = site.AbsoluteUri;
+            business["logo"] = new Uri(site, "images/icons/icon-192.png").AbsoluteUri;
+            business["image"] = new Uri(site, ShareImage).AbsoluteUri;
+        }
+
+        if (contact.SameAs is { Count: > 0 } profiles)
+        {
+            business["sameAs"] = new JsonArray(profiles.Select(profile => (JsonNode)profile).ToArray());
+        }
+
+        return business.ToJsonString(JsonLdOptions);
     }
 
     /// <summary>The picture in link previews: 1200 x 630, made by tools/generate-images.</summary>

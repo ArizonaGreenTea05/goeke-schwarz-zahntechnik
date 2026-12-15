@@ -1,5 +1,5 @@
 {
-  "_comment": "Address, phone, office hours and e-mail addresses. They appear in the contact section and later in the search engine data. Phone numbers are written as they are shown, with the area code. Days are English names (Monday ... Sunday), times are 'H:mm'.",
+  "_comment": "Address, phone, office hours and e-mail addresses. They appear in the contact section and later in the search engine data. Phone numbers are written as they are shown, with the area code. Days are English names (Monday ... Sunday), times are 'H:mm'. The first e-mail address is the one search engines show. sameAs: addresses of the company's profiles elsewhere (Google Business Profile, Bing Places, Apple Business Connect, LinkedIn ...), each a complete https:// address; they help search engines match the website to them.",
   "company": "Goeke & Schwarz Zahntechnik GmbH",
   "street": "Neuenhausener Str. 208",
   "postalCode": "41515",
@@ -11,6 +11,7 @@
     { "days": ["Monday", "Tuesday", "Thursday"], "from": "8:00", "to": "18:30" },
     { "days": ["Wednesday", "Friday"], "from": "7:00", "to": "15:00" }
   ],
+  "sameAs": [],
   "emails": [
     { "purpose": { "de": "Allgemeine Fragen", "en": "General enquiries" }, "addresses": ["info@goeke-schwarz.de"] },
     { "purpose": { "de": "Abrechnung & Kostenvoranschläge", "en": "Billing & cost estimates" }, "addresses": ["abrechnung@goeke-schwarz.de"] },
