@@ -186,8 +186,12 @@ public sealed record ContactData(
     bool FaxNeedsCheck,
     IReadOnlyList<OpeningHours> OfficeHours,
     IReadOnlyList<EmailGroup> Emails,
+    IReadOnlyList<string>? SameAs = null,
     [property: JsonPropertyName("_comment")] string? Comment = null)
 {
+    /// <summary>The address search engines may show for the company: the first e-mail address in the file.</summary>
+    public string PublicEmail => Emails[0].Addresses[0];
+
     /// <summary>The phone number as a <c>tel:</c> address: "02181 659320" becomes "tel:+492181659320".</summary>
     public string PhoneLink => $"tel:{InternationalPhone}";
 
@@ -209,6 +213,19 @@ public sealed record ContactData(
         SiteDataChecks.GermanNumber(Fax, "fax");
         SiteDataChecks.Required(OfficeHours, "officeHours");
         SiteDataChecks.Required(Emails, "emails");
+        if (Emails.Count == 0)
+        {
+            throw new InvalidOperationException("at least one e-mail address is needed");
+        }
+
+        foreach (var address in SameAs ?? [])
+        {
+            if (!Uri.TryCreate(address, UriKind.Absolute, out var url) || url.Scheme != Uri.UriSchemeHttps)
+            {
+                throw new InvalidOperationException($"sameAs: \"{address}\" must be a complete https:// address");
+            }
+        }
+
         foreach (var hours in OfficeHours)
         {
             hours.Validate();
