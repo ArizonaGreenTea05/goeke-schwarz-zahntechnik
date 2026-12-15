@@ -1,60 +1,34 @@
 @inherits LocalizedComponent
+@using GoekeSchwarz.Website.Data
 
 <section class="abschnitt abschnitt--papier team" id="team">
     <div class="breite">
         <h2>@Texts.TeamHeadline</h2>
 
         <ul class="leitung">
-            @foreach (var (name, role, qualification, biography) in Leadership)
+            @foreach (var person in SiteData.Team.Leadership)
             {
                 <li class="person">
-                    <TeamPortrait Name="@name" />
-                    <h3>@name</h3>
-                    <p class="rolle">@role<br />@qualification</p>
-                    <p class="vita">@biography</p>
+                    <TeamPortrait Name="@person.Name" Portrait="@person.Portrait" />
+                    <h3>@person.Name</h3>
+                    <p class="rolle">@person.Role?.For(Current)<br />@person.Qualification?.For(Current)</p>
+                    <p class="vita">@person.Biography?.For(Current)</p>
                 </li>
             }
         </ul>
 
         <ul class="alle">
-            @foreach (var (name, role) in Staff)
+            @foreach (var person in SiteData.Team.Staff)
             {
                 <li class="person">
-                    <TeamPortrait Name="@name" />
-                    <h3>@name</h3>
-                    @if (role is not null)
+                    <TeamPortrait Name="@person.Name" Portrait="@person.Portrait" />
+                    <h3>@person.Name</h3>
+                    @if (person.Role is not null)
                     {
-                        <p>@role</p>
+                        <p>@person.Role.For(Current)</p>
                     }
                 </li>
             }
         </ul>
     </div>
 </section>
-
-@code {
-    // Properties, not fields: the texts are read again after a language switch.
-    private static (string Name, string Role, string Qualification, string Biography)[] Leadership =>
-    [
-        ("Kathrin Goeke", Texts.KathrinGoekeRole, Texts.KathrinGoekeQualification, Texts.KathrinGoekeBiography),
-        ("Leon Schwarz", Texts.LeonSchwarzRole, Texts.LeonSchwarzQualification, Texts.LeonSchwarzBiography),
-        ("Paul Rütten", Texts.PaulRuettenRole, Texts.PaulRuettenQualification, Texts.PaulRuettenBiography),
-    ];
-
-    // Do not invent roles: leave null until confirmed.
-    private static (string Name, string? Role)[] Staff =>
-    [
-        ("Birgit Rütten", Texts.Administration),
-        ("Jörg Schälte", null),
-        ("Markus Kirberg", null),
-        ("Birgit Hanke", null),
-        ("Alexander Goebel", null),
-        ("Pelagia Petzka", null),
-        ("Eva Lenders", null),
-        ("Manuela van den Burg", null),
-        ("Ursula Eßers", null),
-        ("Georg Kamps", null),
-        ("Klaus Juwig", null),
-        ("Omar Alhasan", null),
-    ];
-}

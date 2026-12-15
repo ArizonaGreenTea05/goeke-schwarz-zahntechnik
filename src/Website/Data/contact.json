@@ -1,0 +1,20 @@
+{
+  "_comment": "Address, phone, office hours and e-mail addresses. They appear in the contact section and later in the search engine data. Phone numbers are written as they are shown, with the area code. Days are English names (Monday ... Sunday), times are 'H:mm'.",
+  "company": "Goeke & Schwarz Zahntechnik GmbH",
+  "street": "Neuenhausener Str. 208",
+  "postalCode": "41515",
+  "city": "Grevenbroich",
+  "phone": "02181 659320",
+  "fax": "02181 659555",
+  "faxNeedsCheck": true,
+  "officeHours": [
+    { "days": ["Monday", "Tuesday", "Thursday"], "from": "8:00", "to": "18:30" },
+    { "days": ["Wednesday", "Friday"], "from": "7:00", "to": "15:00" }
+  ],
+  "emails": [
+    { "purpose": { "de": "Allgemeine Fragen", "en": "General enquiries" }, "addresses": ["info@goeke-schwarz.de"] },
+    { "purpose": { "de": "Abrechnung & Kostenvoranschläge", "en": "Billing & cost estimates" }, "addresses": ["abrechnung@goeke-schwarz.de"] },
+    { "purpose": { "de": "Lieferanten & Steuerbüro", "en": "Suppliers & tax advisers" }, "addresses": ["buchhaltung@goeke-schwarz.de"] },
+    { "purpose": { "de": "Geschäftsführung persönlich", "en": "Managing directors personally" }, "addresses": ["k.goeke@goeke-schwarz.de", "l.schwarz@goeke-schwarz.de"] }
+  ]
+}

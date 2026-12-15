@@ -43,6 +43,9 @@ jobs:
         with:
           global-json-file: global.json
 
+      # Checks the content in src/Website/Data (texts in both languages, phone numbers, photo files): a mistake fails here, before anything is published.
+      - run: dotnet test src/Website.Tests
+
       - run: dotnet publish src/Website -c Release -o publish
 
       - uses: actions/upload-artifact@v7

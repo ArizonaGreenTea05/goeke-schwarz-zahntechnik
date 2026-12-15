@@ -30,6 +30,11 @@
     <EmbeddedResource Include="..\..\docs\design-system\assets\signet-symbol.svg" LogicalName="signet-symbol.svg" />
   </ItemGroup>
 
+  <!-- The content in Data/*.json (team, contact, photos) is compiled into the app: no extra download, no loading state. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Data\*.json" LogicalName="data/%(Filename)%(Extension)" />
+  </ItemGroup>
+
   <!-- Visual Studio and Rider generate Texts.Designer.cs again when Texts.resx is saved; dotnet build does not. -->
   <ItemGroup>
     <EmbeddedResource Update="Localization\Texts.resx">
