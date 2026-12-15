@@ -47,7 +47,15 @@ jobs:
       - run: dotnet test src/Website.Tests
 
       # Publishes the app and renders the page to static HTML (see tools/SiteBuilder).
-      - run: dotnet run --project tools/SiteBuilder -c Release -- publish
+      # Pages ask search engines not to list them (noindex), except the release once the repository variable
+      # ALLOW_INDEXING is "true". Pull request previews never are.
+      - name: Build the website
+        env:
+          INDEXING: ${{ github.event_name != 'pull_request' && vars.ALLOW_INDEXING == 'true' }}
+        run: |
+          flags=()
+          if [ "$INDEXING" = true ]; then flags+=(--index); fi
+          dotnet run --project tools/SiteBuilder -c Release -- publish "${flags[@]}"
 
       - uses: actions/upload-artifact@v7
         with:
