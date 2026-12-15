@@ -74,26 +74,28 @@ Sticky bar with logo left and menu right. The last item, **Kontakt**, is an outl
 
 ## Language switch
 
-*Added by the design system; the mockup does not have it.* Changes the language of the page. It is the last item of the main menu, so on narrow screens it sits in the panel.
+*Added by the design system; the mockup does not have it.* Changes the language of the page. It is the last item of the main menu, so on narrow screens it sits in the panel. Items are links when each language has its own address, buttons when the page changes its texts in place.
 
 ```html
 <li>
   <div class="sprachwahl" role="group" aria-label="Sprache">
-    <button type="button" lang="de" aria-label="Deutsch" aria-pressed="true">DE</button>
-    <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
+    <a href="./" lang="de" hreflang="de" aria-label="Deutsch" aria-current="true">DE</a>
+    <a href="en/" lang="en" hreflang="en" aria-label="English">EN</a>
   </div>
 </li>
 ```
+
+With buttons instead: `<button type="button" lang="de" aria-label="Deutsch" aria-pressed="true">DE</button>`.
 
 | State | Appearance |
 |---|---|
 | Default | `--leise` |
 | Hover | White |
-| Current (`aria-pressed="true"`) | White, underlined |
+| Current (`aria-current="true"`, or `aria-pressed="true"` on a button) | White, underlined |
 
-**Behaviour:** the design system only styles it; the page changes its texts and `lang`. Choosing a language keeps the narrow menu open.
+**Behaviour:** the design system only styles it. Links go to the page in that language; buttons need the page to change its texts and `lang`, and keep the narrow menu open.
 
-**Accessibility:** name each button in its own language, with matching `lang`. Translate the group's `aria-label`. The underline marks the current language, so colour is not the only sign.
+**Accessibility:** name each link or button in its own language, with matching `lang`. Translate the group's `aria-label`. The underline marks the current language, so colour is not the only sign.
 
 - Do label with language codes, not flags.
 

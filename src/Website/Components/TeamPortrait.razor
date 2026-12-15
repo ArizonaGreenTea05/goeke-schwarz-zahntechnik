@@ -1,7 +1,8 @@
+@inherits LocalizedComponent
 @* The portrait of a team member: their photo if they have one (Data/team.json), otherwise their initials. *@
 @if (Portrait is not null)
 {
-    <img class="bild" src="@Portrait" alt="" />
+    <img class="bild" src="@Asset(Portrait)" alt="" />
 }
 else
 {

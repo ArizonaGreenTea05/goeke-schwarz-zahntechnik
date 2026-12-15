@@ -7,11 +7,14 @@
        The SiteBuilder replaces this with "index, follow" for a production build (--index, see README). -->
   <!--robots--><meta name="robots" content="noindex"><!--/robots-->
   <title>Goeke &amp; Schwarz Zahntechnik</title>
-  <!-- No <base> element, on purpose. All URLs are relative, so the published files work unchanged
+  <!-- Parts between &lt;!--wasm--&gt; markers exist only while developing (dotnet run --project src/Website, which runs the app).
+       The SiteBuilder removes them: the published pages are static HTML without the .NET runtime.
+       No <base> element, on purpose. All URLs are relative, so the published files work unchanged
        in any folder (release and pull request previews), and #anchors never reload the page.
        Keep new URLs relative: no leading slash. -->
   <link rel="icon" href="design-system/assets/favicon.svg">
-  <link rel="preload" id="webassembly">
+  <!--seo--><!--/seo-->
+  <!--wasm--><link rel="preload" id="webassembly"><!--/wasm-->
   <!-- Fonts are self-hosted (css/fonts.css): no request goes to Google. The two latin files are used by
        every visitor, so they start downloading right away. -->
   <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,12 +23,13 @@
   <link rel="stylesheet" href="design-system/css/design-system.css">
   <link rel="stylesheet" href="css/site.css">
   <script src="js/language.js"></script>
-  <script type="importmap"></script>
+  <!--wasm--><script src="js/dev-language.js"></script>
+  <script type="importmap"></script><!--/wasm-->
 </head>
 <body>
   <div id="app">
-    <!-- The SiteBuilder replaces everything between the markers with the page, rendered to HTML. Without it (dotnet run)
-         and until the app has started on a build without it, this is what the visitor sees. -->
+    <!-- The SiteBuilder replaces everything between the markers with the page, rendered to HTML. While developing
+         (dotnet run) the app does that in the browser, and this is what the visitor sees until it has started. -->
     <!--prerender-->
     <div class="laden" role="status">
       <img src="design-system/assets/favicon.svg" width="64" height="64" alt="">
@@ -35,14 +39,18 @@
     <!--/prerender-->
   </div>
 
+  <!--wasm-->
   <div id="blazor-error-ui" role="alert">
     <span lang="de">Ein Fehler ist aufgetreten. <a href="" class="reload">Seite neu laden</a></span>
     <span lang="en">An error has occurred. <a href="" class="reload">Reload page</a></span>
   </div>
+  <!--/wasm-->
 
   <script src="design-system/js/design-system.js"></script>
+  <!--wasm-->
   <!-- js/start.js starts the app: it downloads a file again when the first try fails. -->
   <script src="_framework/blazor.webassembly#[.{fingerprint}].js" autostart="false"></script>
   <script src="js/start.js"></script>
+  <!--/wasm-->
 </body>
 </html>

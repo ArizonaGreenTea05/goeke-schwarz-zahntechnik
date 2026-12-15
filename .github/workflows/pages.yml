@@ -43,14 +43,19 @@ jobs:
         with:
           global-json-file: global.json
 
-      # Publishes the app and renders the page to static HTML (see tools/SiteBuilder).
+      # Builds the static pages (see tools/SiteBuilder and the README).
       # Pages ask search engines not to list them (noindex), except the release once the repository variable
       # ALLOW_INDEXING is "true". Pull request previews never are.
+      # SITE_URL (repository variable) is the final address of the site; until it is set, the github.io address.
       - name: Build the website
         env:
           INDEXING: ${{ github.event_name != 'pull_request' && vars.ALLOW_INDEXING == 'true' }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          PR: ${{ github.event.pull_request.number }} # empty for a release
         run: |
-          flags=()
+          site="${SITE_URL:-https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/}"
+          if [ -n "$PR" ]; then site="${site%/}/pr/$PR/"; fi
+          flags=(--site-url "$site")
           if [ "$INDEXING" = true ]; then flags+=(--index); fi
           dotnet run --project tools/SiteBuilder -c Release -- publish "${flags[@]}"
 
