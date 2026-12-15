@@ -61,15 +61,6 @@ namespace GoekeSchwarz.Website.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Administration.
-        /// </summary>
-        internal static string Administration {
-            get {
-                return ResourceManager.GetString("Administration", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Aus Tradition verbunden, für die Zukunft gemacht..
         /// </summary>
         internal static string Claim {
@@ -111,42 +102,6 @@ namespace GoekeSchwarz.Website.Localization {
         internal static string DummyImage {
             get {
                 return ResourceManager.GetString("DummyImage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Abrechnung &amp; Kostenvoranschläge.
-        /// </summary>
-        internal static string EmailBilling {
-            get {
-                return ResourceManager.GetString("EmailBilling", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Allgemeine Fragen.
-        /// </summary>
-        internal static string EmailGeneral {
-            get {
-                return ResourceManager.GetString("EmailGeneral", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Geschäftsführung persönlich.
-        /// </summary>
-        internal static string EmailManagement {
-            get {
-                return ResourceManager.GetString("EmailManagement", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Lieferanten &amp; Steuerbüro.
-        /// </summary>
-        internal static string EmailSuppliers {
-            get {
-                return ResourceManager.GetString("EmailSuppliers", resourceCulture);
             }
         }
         
@@ -241,6 +196,15 @@ namespace GoekeSchwarz.Website.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Freitag.
+        /// </summary>
+        internal static string Friday {
+            get {
+                return ResourceManager.GetString("Friday", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Zukunft gestalten..
         /// </summary>
         internal static string HeadlineFuture {
@@ -277,33 +241,6 @@ namespace GoekeSchwarz.Website.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Seit 2009 im Familienbetrieb und seit 2017 in der Geschäftsführung..
-        /// </summary>
-        internal static string KathrinGoekeBiography {
-            get {
-                return ResourceManager.GetString("KathrinGoekeBiography", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Zahntechnikermeisterin, Betriebswirtin.
-        /// </summary>
-        internal static string KathrinGoekeQualification {
-            get {
-                return ResourceManager.GetString("KathrinGoekeQualification", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Geschäftsführerin.
-        /// </summary>
-        internal static string KathrinGoekeRole {
-            get {
-                return ResourceManager.GetString("KathrinGoekeRole", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Sprache.
         /// </summary>
         internal static string LanguageChoice {
@@ -336,33 +273,6 @@ namespace GoekeSchwarz.Website.Localization {
         internal static string LegalNoticeText {
             get {
                 return ResourceManager.GetString("LegalNoticeText", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Schon seine Ausbildung hat er bei Zahntechnik Rütten absolviert und sich seitdem fachlich weiterentwickelt..
-        /// </summary>
-        internal static string LeonSchwarzBiography {
-            get {
-                return ResourceManager.GetString("LeonSchwarzBiography", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Zahntechnikermeister.
-        /// </summary>
-        internal static string LeonSchwarzQualification {
-            get {
-                return ResourceManager.GetString("LeonSchwarzQualification", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Geschäftsführer.
-        /// </summary>
-        internal static string LeonSchwarzRole {
-            get {
-                return ResourceManager.GetString("LeonSchwarzRole", resourceCulture);
             }
         }
         
@@ -538,20 +448,11 @@ namespace GoekeSchwarz.Website.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Montag, Dienstag &amp; Donnerstag.
+        ///   Looks up a localized string similar to Montag.
         /// </summary>
-        internal static string MondayTuesdayThursday {
+        internal static string Monday {
             get {
-                return ResourceManager.GetString("MondayTuesdayThursday", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 8:00 – 18:30 Uhr.
-        /// </summary>
-        internal static string MondayTuesdayThursdayHours {
-            get {
-                return ResourceManager.GetString("MondayTuesdayThursdayHours", resourceCulture);
+                return ResourceManager.GetString("Monday", resourceCulture);
             }
         }
         
@@ -592,38 +493,20 @@ namespace GoekeSchwarz.Website.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} – {1} Uhr.
+        /// </summary>
+        internal static string OfficeHoursRange {
+            get {
+                return ResourceManager.GetString("OfficeHoursRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Sprechzeiten.
         /// </summary>
         internal static string OfficeHoursTitle {
             get {
                 return ResourceManager.GetString("OfficeHoursTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Bringt seine Erfahrung auch künftig in den Laboralltag ein..
-        /// </summary>
-        internal static string PaulRuettenBiography {
-            get {
-                return ResourceManager.GetString("PaulRuettenBiography", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Zahntechnikermeister.
-        /// </summary>
-        internal static string PaulRuettenQualification {
-            get {
-                return ResourceManager.GetString("PaulRuettenQualification", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Firmengründer.
-        /// </summary>
-        internal static string PaulRuettenRole {
-            get {
-                return ResourceManager.GetString("PaulRuettenRole", resourceCulture);
             }
         }
         
@@ -660,6 +543,15 @@ namespace GoekeSchwarz.Website.Localization {
         internal static string PrivacyText {
             get {
                 return ResourceManager.GetString("PrivacyText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Samstag.
+        /// </summary>
+        internal static string Saturday {
+            get {
+                return ResourceManager.GetString("Saturday", resourceCulture);
             }
         }
         
@@ -1015,6 +907,15 @@ namespace GoekeSchwarz.Website.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Sonntag.
+        /// </summary>
+        internal static string Sunday {
+            get {
+                return ResourceManager.GetString("Sunday", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Team.
         /// </summary>
         internal static string Team {
@@ -1029,6 +930,15 @@ namespace GoekeSchwarz.Website.Localization {
         internal static string TeamHeadline {
             get {
                 return ResourceManager.GetString("TeamHeadline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Donnerstag.
+        /// </summary>
+        internal static string Thursday {
+            get {
+                return ResourceManager.GetString("Thursday", resourceCulture);
             }
         }
         
@@ -1056,6 +966,15 @@ namespace GoekeSchwarz.Website.Localization {
         internal static string TodayTitle {
             get {
                 return ResourceManager.GetString("TodayTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dienstag.
+        /// </summary>
+        internal static string Tuesday {
+            get {
+                return ResourceManager.GetString("Tuesday", resourceCulture);
             }
         }
         
@@ -1105,20 +1024,11 @@ namespace GoekeSchwarz.Website.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Mittwoch &amp; Freitag.
+        ///   Looks up a localized string similar to Mittwoch.
         /// </summary>
-        internal static string WednesdayFriday {
+        internal static string Wednesday {
             get {
-                return ResourceManager.GetString("WednesdayFriday", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 7:00 – 15:00 Uhr.
-        /// </summary>
-        internal static string WednesdayFridayHours {
-            get {
-                return ResourceManager.GetString("WednesdayFridayHours", resourceCulture);
+                return ResourceManager.GetString("Wednesday", resourceCulture);
             }
         }
         

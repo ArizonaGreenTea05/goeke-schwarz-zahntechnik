@@ -406,68 +406,14 @@
   <data name="TeamHeadline" xml:space="preserve">
     <value>Das Team</value>
   </data>
-  <data name="KathrinGoekeRole" xml:space="preserve">
-    <value>Geschäftsführerin</value>
-  </data>
-  <data name="KathrinGoekeQualification" xml:space="preserve">
-    <value>Zahntechnikermeisterin, Betriebswirtin</value>
-  </data>
-  <data name="KathrinGoekeBiography" xml:space="preserve">
-    <value>Seit 2009 im Familienbetrieb und seit 2017 in der Geschäftsführung.</value>
-  </data>
-  <data name="LeonSchwarzRole" xml:space="preserve">
-    <value>Geschäftsführer</value>
-  </data>
-  <data name="LeonSchwarzQualification" xml:space="preserve">
-    <value>Zahntechnikermeister</value>
-  </data>
-  <data name="LeonSchwarzBiography" xml:space="preserve">
-    <value>Schon seine Ausbildung hat er bei Zahntechnik Rütten absolviert und sich seitdem fachlich weiterentwickelt.</value>
-  </data>
-  <data name="PaulRuettenRole" xml:space="preserve">
-    <value>Firmengründer</value>
-  </data>
-  <data name="PaulRuettenQualification" xml:space="preserve">
-    <value>Zahntechnikermeister</value>
-  </data>
-  <data name="PaulRuettenBiography" xml:space="preserve">
-    <value>Bringt seine Erfahrung auch künftig in den Laboralltag ein.</value>
-  </data>
-  <data name="Administration" xml:space="preserve">
-    <value>Administration</value>
-  </data>
   <data name="ViewMap" xml:space="preserve">
     <value>Anfahrt auf der Karte ansehen</value>
   </data>
   <data name="OfficeHoursTitle" xml:space="preserve">
     <value>Sprechzeiten</value>
   </data>
-  <data name="MondayTuesdayThursday" xml:space="preserve">
-    <value>Montag, Dienstag &amp; Donnerstag</value>
-  </data>
-  <data name="MondayTuesdayThursdayHours" xml:space="preserve">
-    <value>8:00 – 18:30 Uhr</value>
-  </data>
-  <data name="WednesdayFriday" xml:space="preserve">
-    <value>Mittwoch &amp; Freitag</value>
-  </data>
-  <data name="WednesdayFridayHours" xml:space="preserve">
-    <value>7:00 – 15:00 Uhr</value>
-  </data>
   <data name="WriteToUs" xml:space="preserve">
     <value>Schreiben Sie uns</value>
-  </data>
-  <data name="EmailGeneral" xml:space="preserve">
-    <value>Allgemeine Fragen</value>
-  </data>
-  <data name="EmailBilling" xml:space="preserve">
-    <value>Abrechnung &amp; Kostenvoranschläge</value>
-  </data>
-  <data name="EmailSuppliers" xml:space="preserve">
-    <value>Lieferanten &amp; Steuerbüro</value>
-  </data>
-  <data name="EmailManagement" xml:space="preserve">
-    <value>Geschäftsführung persönlich</value>
   </data>
   <data name="LegalNotice" xml:space="preserve">
     <value>Impressum</value>
@@ -483,5 +429,29 @@
   </data>
   <data name="Close" xml:space="preserve">
     <value>Schließen</value>
+  </data>
+  <data name="Monday" xml:space="preserve">
+    <value>Montag</value>
+  </data>
+  <data name="Tuesday" xml:space="preserve">
+    <value>Dienstag</value>
+  </data>
+  <data name="Wednesday" xml:space="preserve">
+    <value>Mittwoch</value>
+  </data>
+  <data name="Thursday" xml:space="preserve">
+    <value>Donnerstag</value>
+  </data>
+  <data name="Friday" xml:space="preserve">
+    <value>Freitag</value>
+  </data>
+  <data name="Saturday" xml:space="preserve">
+    <value>Samstag</value>
+  </data>
+  <data name="Sunday" xml:space="preserve">
+    <value>Sonntag</value>
+  </data>
+  <data name="OfficeHoursRange" xml:space="preserve">
+    <value>{0} – {1} Uhr</value>
   </data>
 </root>

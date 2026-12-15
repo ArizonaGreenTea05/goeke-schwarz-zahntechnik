@@ -24,11 +24,26 @@ The texts are resource files in [`src/Website/Localization`](src/Website/Localiz
 
 Montserrat and Playfair Display are served by the website itself ([`wwwroot/fonts`](src/Website/wwwroot/fonts), declared in [`css/fonts.css`](src/Website/wwwroot/css/fonts.css)), so a visitor's browser makes no request to Google (DSGVO). Both are variable fonts: one file per subset (Latin, Latin Extended) covers all weights. The licence (SIL Open Font License) is in [`fonts/LICENSE.txt`](src/Website/wwwroot/fonts/LICENSE.txt). To add a character set or weight, download it from Google Fonts and extend `css/fonts.css`.
 
+### Content that changes
+
+The team, the contact data and the photos are in JSON files in [`src/Website/Data`](src/Website/Data). To change them, edit the file and deploy again: no HTML, CSS, code or script has to change.
+
+| File | Content |
+| --- | --- |
+| [`team.json`](src/Website/Data/team.json) | The people: `leadership` (with role, qualification and biography) and `staff`. A person with a `portrait` shows that photo, everyone else their initials. Add, remove or reorder entries freely |
+| [`contact.json`](src/Website/Data/contact.json) | Company name, address, phone, fax, office hours and e-mail addresses. `faxNeedsCheck` shows the "please check" note |
+| [`images.json`](src/Website/Data/images.json) | Every photo except the portraits |
+
+- A text that differs by language is written `{ "de": "…", "en": "…" }`. Both languages are required.
+- Days of the week are English names (`"Monday"`), times are `"H:mm"`. The website writes the day names and the hours in the visitor's language.
+- The files are compiled into the app. A mistake, such as a missing text, an unknown property or a misspelled name, stops the app with a message that names the file.
+- Texts that belong to the page design rather than to the data (headlines, services, history) stay in the resource files (see Texts above).
+
 ### Photos
 
-No real photos exist yet. Every place that will show one has a dummy picture with a "DUMMY" watermark ([`wwwroot/images/dummy`](src/Website/wwwroot/images/dummy)): the photo beside the history text, the three milling machines in the dialog, the digital-manufacturing banner, the six service cards and the portraits of the three managers. Team portraits are listed by name in `Images.Portraits`; everyone not listed shows their initials, so adding a name there is how a team member gets a photo.
+No real photos exist yet. Every place that will show one has a dummy picture with a "DUMMY" watermark ([`wwwroot/images/dummy`](src/Website/wwwroot/images/dummy)): the photo beside the history text, the three milling machines in the dialog, the digital-manufacturing banner, the six service cards and the portraits of the three managers.
 
-[`src/Website/Images.cs`](src/Website/Images.cs) lists all of them. To use a real photo, put the file in `src/Website/wwwroot` (for example in `images/`) and replace its path there. Use relative paths without a leading slash, so the site keeps working in any folder. Then also give the `<img>` in the component a meaningful `alt` (the portraits need none; the name follows). The classes are described in the [components guide](docs/design-system/guides/components.md#photo-placeholder).
+To use a real photo, put the file in `src/Website/wwwroot` (for example in `images/`) and replace its path in [`images.json`](src/Website/Data/images.json), or in [`team.json`](src/Website/Data/team.json) for a portrait. Use relative paths without a leading slash, so the site keeps working in any folder. Then also give the `<img>` in the component a meaningful `alt` (the portraits need none; the name follows). The classes are described in the [components guide](docs/design-system/guides/components.md#photo-placeholder).
 
 Run locally:
 

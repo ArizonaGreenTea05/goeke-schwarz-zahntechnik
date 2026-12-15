@@ -1,0 +1,40 @@
+{
+  "_comment": "The people on the website. Add, remove or change an entry and deploy again; no code has to change. A person with a 'portrait' shows that photo (square, shown in a circle, path relative to wwwroot, no leading slash); everyone else shows their initials. 'role', 'qualification' and 'biography' are optional, and each needs a text per language.",
+  "leadership": [
+    {
+      "name": "Kathrin Goeke",
+      "portrait": "images/dummy/portrait.svg",
+      "role": { "de": "Geschäftsführerin", "en": "Managing director" },
+      "qualification": { "de": "Zahntechnikermeisterin, Betriebswirtin", "en": "Master dental technician, business administrator" },
+      "biography": { "de": "Seit 2009 im Familienbetrieb und seit 2017 in der Geschäftsführung.", "en": "In the family business since 2009 and in its management since 2017." }
+    },
+    {
+      "name": "Leon Schwarz",
+      "portrait": "images/dummy/portrait.svg",
+      "role": { "de": "Geschäftsführer", "en": "Managing director" },
+      "qualification": { "de": "Zahntechnikermeister", "en": "Master dental technician" },
+      "biography": { "de": "Schon seine Ausbildung hat er bei Zahntechnik Rütten absolviert und sich seitdem fachlich weiterentwickelt.", "en": "He completed his apprenticeship at Zahntechnik Rütten and has continued to develop his expertise ever since." }
+    },
+    {
+      "name": "Paul Rütten",
+      "portrait": "images/dummy/portrait.svg",
+      "role": { "de": "Firmengründer", "en": "Company founder" },
+      "qualification": { "de": "Zahntechnikermeister", "en": "Master dental technician" },
+      "biography": { "de": "Bringt seine Erfahrung auch künftig in den Laboralltag ein.", "en": "Continues to bring his experience to everyday work in the laboratory." }
+    }
+  ],
+  "staff": [
+    { "name": "Birgit Rütten", "role": { "de": "Administration", "en": "Administration" } },
+    { "name": "Jörg Schälte" },
+    { "name": "Markus Kirberg" },
+    { "name": "Birgit Hanke" },
+    { "name": "Alexander Goebel" },
+    { "name": "Pelagia Petzka" },
+    { "name": "Eva Lenders" },
+    { "name": "Manuela van den Burg" },
+    { "name": "Ursula Eßers" },
+    { "name": "Georg Kamps" },
+    { "name": "Klaus Juwig" },
+    { "name": "Omar Alhasan" }
+  ]
+}

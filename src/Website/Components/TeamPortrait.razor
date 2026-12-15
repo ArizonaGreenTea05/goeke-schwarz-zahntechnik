@@ -1,7 +1,7 @@
-@* The portrait of a team member: their photo if Images.Portraits has one, otherwise their initials. *@
-@if (Images.Portraits.TryGetValue(Name, out var portrait))
+@* The portrait of a team member: their photo if they have one (Data/team.json), otherwise their initials. *@
+@if (Portrait is not null)
 {
-    <img class="bild" src="@portrait" alt="" />
+    <img class="bild" src="@Portrait" alt="" />
 }
 else
 {
@@ -9,8 +9,11 @@ else
 }
 
 @code {
-    /// <summary>The name as written in TeamSection and in Images.Portraits.</summary>
+    /// <summary>The name as written in Data/team.json.</summary>
     [Parameter, EditorRequired] public string Name { get; set; } = "";
+
+    /// <summary>Path of the photo, or null for the initials.</summary>
+    [Parameter] public string? Portrait { get; set; }
 
     // First letter of the first and last word: "Manuela van den Burg" becomes "MB".
     private string Initials

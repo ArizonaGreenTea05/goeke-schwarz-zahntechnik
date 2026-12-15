@@ -1,0 +1,7 @@
+{
+  "_comment": "Every photo on the page except the team portraits (see team.json). Until the real photos exist each one is a dummy picture with a 'DUMMY' watermark. To use a real photo, put the file in wwwroot (for example in images/) and replace its path here. Paths are relative to wwwroot, without a leading slash: the site must work in any folder (see wwwroot/index.html).",
+  "laboratory": "images/dummy/foto.svg",
+  "digitalManufacturing": "images/dummy/foto.svg",
+  "millingMachines": ["images/dummy/foto.svg", "images/dummy/foto.svg", "images/dummy/foto.svg"],
+  "services": ["images/dummy/foto.svg", "images/dummy/foto.svg", "images/dummy/foto.svg", "images/dummy/foto.svg", "images/dummy/foto.svg", "images/dummy/foto.svg"]
+}

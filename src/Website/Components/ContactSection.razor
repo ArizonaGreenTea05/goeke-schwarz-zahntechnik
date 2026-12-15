@@ -1,22 +1,24 @@
 @inherits LocalizedComponent
+@using GoekeSchwarz.Website.Data
+@{ var contact = SiteData.Contact; }
 
 <section class="abschnitt kontakt" id="kontakt">
     <div class="breite">
         <div>
             <h2>@Texts.Contact</h2>
             <address class="anschrift">
-                Goeke &amp; Schwarz Zahntechnik GmbH<br />
-                Neuenhausener Str. 208<br />
-                41515 Grevenbroich<br />
-                <a href="https://www.openstreetmap.org/search?query=Neuenhausener%20Stra%C3%9Fe%20208%2C%2041515%20Grevenbroich" target="_blank" rel="noopener">@Texts.ViewMap</a>
+                @contact.Company<br />
+                @contact.Street<br />
+                @contact.PostalCode @contact.City<br />
+                <a href="@contact.MapLink" target="_blank" rel="noopener">@Texts.ViewMap</a>
             </address>
-            <a class="telefon" href="tel:+492181659320">02181 659320</a>
-            <p class="fax">Fax 02181 659555 <span class="pruefen">@Texts.PleaseCheck</span></p>
+            <a class="telefon" href="@contact.PhoneLink">@contact.Phone</a>
+            <p class="fax">Fax @contact.Fax@if (contact.FaxNeedsCheck) { <text> </text><span class="pruefen">@Texts.PleaseCheck</span> }</p>
             <h3>@Texts.OfficeHoursTitle</h3>
             <dl class="zeiten">
-                @foreach (var (days, hours) in OfficeHours)
+                @foreach (var hours in contact.OfficeHours)
                 {
-                    <div><dt>@days</dt><dd>@hours</dd></div>
+                    <div><dt>@DayNames(hours.Days)</dt><dd>@string.Format(Texts.OfficeHoursRange, hours.From, hours.To)</dd></div>
                 }
             </dl>
         </div>
@@ -24,12 +26,12 @@
         <div class="post">
             <h3>@Texts.WriteToUs</h3>
             <dl>
-                @foreach (var (purpose, addresses) in Emails)
+                @foreach (var group in contact.Emails)
                 {
                     <div>
-                        <dt>@purpose</dt>
+                        <dt>@group.Purpose.For(Current)</dt>
                         <dd>
-                            @foreach (var address in addresses)
+                            @foreach (var address in group.Addresses)
                             {
                                 <a href="mailto:@address">@address</a>
                             }
@@ -42,18 +44,21 @@
 </section>
 
 @code {
-    // Properties, not fields: the texts are read again after a language switch.
-    private static (string Days, string Hours)[] OfficeHours =>
-    [
-        (Texts.MondayTuesdayThursday, Texts.MondayTuesdayThursdayHours),
-        (Texts.WednesdayFriday, Texts.WednesdayFridayHours),
-    ];
+    // "Montag, Dienstag & Donnerstag". Read again after a language switch, so not cached.
+    private static string DayNames(IReadOnlyList<DayOfWeek> days)
+    {
+        var names = days.Select(DayName).ToArray();
+        return names.Length == 1 ? names[0] : $"{string.Join(", ", names[..^1])} & {names[^1]}";
+    }
 
-    private static (string Purpose, string[] Addresses)[] Emails =>
-    [
-        (Texts.EmailGeneral, ["info@goeke-schwarz.de"]),
-        (Texts.EmailBilling, ["abrechnung@goeke-schwarz.de"]),
-        (Texts.EmailSuppliers, ["buchhaltung@goeke-schwarz.de"]),
-        (Texts.EmailManagement, ["k.goeke@goeke-schwarz.de", "l.schwarz@goeke-schwarz.de"]),
-    ];
+    private static string DayName(DayOfWeek day) => day switch
+    {
+        DayOfWeek.Monday => Texts.Monday,
+        DayOfWeek.Tuesday => Texts.Tuesday,
+        DayOfWeek.Wednesday => Texts.Wednesday,
+        DayOfWeek.Thursday => Texts.Thursday,
+        DayOfWeek.Friday => Texts.Friday,
+        DayOfWeek.Saturday => Texts.Saturday,
+        _ => Texts.Sunday,
+    };
 }
