@@ -6,13 +6,16 @@
   <!-- Search engines must not list development builds, pull request previews and the github.io address.
        The SiteBuilder replaces this with "index, follow" for a production build (--index, see README). -->
   <!--robots--><meta name="robots" content="noindex"><!--/robots-->
-  <title>Goeke &amp; Schwarz Zahntechnik</title>
+  <!--title--><title>Goeke &amp; Schwarz Zahntechnik</title><!--/title-->
   <!-- Parts between &lt;!--wasm--&gt; markers exist only while developing (dotnet run --project src/Website, which runs the app).
        The SiteBuilder removes them: the published pages are static HTML without the .NET runtime.
        No <base> element, on purpose. All URLs are relative, so the published files work unchanged
        in any folder (release and pull request previews), and #anchors never reload the page.
        Keep new URLs relative: no leading slash. -->
-  <link rel="icon" href="design-system/assets/favicon.svg">
+  <link rel="icon" href="design-system/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/icons/icon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="images/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png">
   <!--seo--><!--/seo-->
   <!--wasm--><link rel="preload" id="webassembly"><!--/wasm-->
   <!-- Fonts are self-hosted (css/fonts.css): no request goes to Google. The two latin files are used by
