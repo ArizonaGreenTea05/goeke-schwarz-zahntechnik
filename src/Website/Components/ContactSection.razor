@@ -13,7 +13,7 @@
                 <a href="@contact.MapLink" target="_blank" rel="noopener">@Texts.ViewMap</a>
             </address>
             <a class="telefon" href="@contact.PhoneLink">@contact.Phone</a>
-            <p class="fax">Fax @contact.Fax@if (contact.FaxNeedsCheck) { <text> </text><span class="pruefen">@Texts.PleaseCheck</span> }</p>
+            <p class="fax">Fax @contact.Fax@if (contact.FaxNeedsCheck) { @(" ")<span class="pruefen">@Texts.PleaseCheck</span> }</p>
             <h3>@Texts.OfficeHoursTitle</h3>
             <dl class="zeiten">
                 @foreach (var hours in contact.OfficeHours)
