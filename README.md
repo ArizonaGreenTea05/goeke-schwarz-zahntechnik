@@ -54,10 +54,26 @@ dotnet run --project src/Website
 Publish as a static site:
 
 ```
-dotnet publish src/Website -c Release -o publish
+dotnet run --project tools/SiteBuilder -c Release -- publish
 ```
 
-Upload the content of `publish/wwwroot` to any static host. All URLs are relative, so it works at a domain root or in any subfolder without changes.
+Upload the content of `publish` to any static host. All URLs are relative, so it works at a domain root or in any subfolder without changes. Do not upload the output of a plain `dotnet publish`: it has no content in its HTML (see below).
+
+### Search engines: prerendering
+
+Decision: the site stays a Blazor WebAssembly app, and its page is rendered to static HTML when the site is built. A Blazor app alone sends only a "loading" placeholder; the texts appear after the .NET runtime has downloaded and started. Search engines, link previews and AI crawlers often do not wait for that. The alternatives were a Blazor Web App with static server rendering (needs a server) or a static site generator (a second implementation of the page next to the components), both worse for a one-page site that is already a set of components.
+
+[`tools/SiteBuilder`](tools/SiteBuilder) does it in one step:
+
+1. `dotnet publish src/Website` into a temporary folder.
+2. Renders the real `App` component to HTML with Blazor's `HtmlRenderer` and puts the result into `index.html` between `<!--prerender-->` markers, so the page is the one the components produce and cannot drift from them.
+3. Writes the result into the output folder (emptied first; it refuses to empty the repository).
+
+The visitor sees the page at once; the app starts in the background, replaces the same content and makes the menu language switch work. The raw HTML (no JavaScript) contains all texts: headings, services, history, team and contact. Check it with *View source* or `curl`, and with *URL Inspection > View crawled page* in Search Console.
+
+Components must therefore not need JavaScript or the browser to render their first output: anything that does goes into `OnAfterRenderAsync`, which a build does not run. `App.InitialLanguage` is how the build sets the language; in the browser `js/language.js` does.
+
+`dotnet run --project src/Website` (development) is not prerendered and shows the loading placeholder until the app has started.
 
 ### GitHub Pages
 

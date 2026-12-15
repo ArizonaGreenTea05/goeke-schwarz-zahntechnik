@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Builds the website for publishing: publishes src/Website, then renders the page to static HTML at build time,
+       so the HTML a visitor, a search engine or a link preview receives already contains all texts.
+       How to run it is in the README. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>GoekeSchwarz.SiteBuilder</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <!-- Like the website: no culture data needed, the cultures are only names that select the texts. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <PredefinedCulturesOnly>false</PredefinedCulturesOnly>
+    <!-- Website has a satellite assembly for English: the renderer needs it. -->
+    <SatelliteResourceLanguages>en;de</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- HtmlRenderer and the dependency injection of the components. -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\..\src\Website\Website.csproj" />
+  </ItemGroup>
+
+</Project>

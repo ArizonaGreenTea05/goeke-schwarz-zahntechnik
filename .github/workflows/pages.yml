@@ -43,12 +43,13 @@ jobs:
         with:
           global-json-file: global.json
 
-      - run: dotnet publish src/Website -c Release -o publish
+      # Publishes the app and renders the page to static HTML (see tools/SiteBuilder).
+      - run: dotnet run --project tools/SiteBuilder -c Release -- publish
 
       - uses: actions/upload-artifact@v7
         with:
           name: website
-          path: publish/wwwroot
+          path: publish
 
   deploy:
     needs: build
