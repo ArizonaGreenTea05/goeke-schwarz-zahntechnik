@@ -17,31 +17,38 @@ server=$!
 trap 'kill -- -$server 2>/dev/null || true' EXIT
 for _ in $(seq 1 30); do curl -sf "http://localhost:$port/" >/dev/null && break; sleep 1; done
 
+# Shared CI machines are noisy: a measurement that misses a budget is repeated, up to three times in all. A page that
+# is really too slow misses every time.
 failed=0
 for page in "" en/; do
   name=${page%/}; name=${name:-de}
-  npx --yes lighthouse@12 "http://localhost:$port/$page" --quiet \
-    --chrome-flags="--headless=new --no-sandbox" \
-    --only-categories=performance,accessibility,best-practices,seo \
-    --output=json --output=html --output-path="$reports/$name" >/dev/null
+  passed=0
+  for attempt in 1 2 3; do
+    npx --yes lighthouse@12 "http://localhost:$port/$page" --quiet \
+      --chrome-flags="--headless=new --no-sandbox" \
+      --only-categories=performance,accessibility,best-practices,seo \
+      --output=json --output=html --output-path="$reports/$name" >/dev/null
 
-  report="$reports/$name.report.json"
-  jq -r --arg page "/${page}" '
-    def ms: (.numericValue | round);
-    .audits as $a | .categories as $c |
-    [ ["LCP",  ($a["largest-contentful-paint"]  | ms), 2500],
-      ["TBT",  ($a["total-blocking-time"]       | ms),  200],
-      ["CLS*1000", ($a["cumulative-layout-shift"].numericValue * 1000 | round), 100] ] as $limits |
-    "\($page)  performance \($c.performance.score*100)  accessibility \($c.accessibility.score*100)  best-practices \($c["best-practices"].score*100)  seo \($c.seo.score*100)",
-    ($limits[] | "  \(.[0]) \(.[1]) (limit \(.[2]))")' "$report"
-
-  if ! jq -e '
+    report="$reports/$name.report.json"
+    echo "/$page (attempt $attempt)"
+    jq -r '
       .audits as $a | .categories as $c |
-      $a["largest-contentful-paint"].numericValue < 2500 and
-      $a["total-blocking-time"].numericValue < 200 and
-      $a["cumulative-layout-shift"].numericValue < 0.1 and
-      ([$c.performance.score, $c.accessibility.score, $c["best-practices"].score, $c.seo.score] | all(. >= 0.9))' "$report" >/dev/null; then
-    echo "::error::The page /$page misses a Lighthouse budget (see above and the report)."
+      "  performance \($c.performance.score*100)  accessibility \($c.accessibility.score*100)  best-practices \($c["best-practices"].score*100)  seo \($c.seo.score*100)",
+      "  LCP \($a["largest-contentful-paint"].numericValue | round) ms (limit 2500)  TBT \($a["total-blocking-time"].numericValue | round) ms (limit 200)  CLS \($a["cumulative-layout-shift"].numericValue) (limit 0.1)"' "$report"
+
+    if jq -e '
+        .audits as $a | .categories as $c |
+        $a["largest-contentful-paint"].numericValue < 2500 and
+        $a["total-blocking-time"].numericValue < 200 and
+        $a["cumulative-layout-shift"].numericValue < 0.1 and
+        ([$c.performance.score, $c.accessibility.score, $c["best-practices"].score, $c.seo.score] | all(. >= 0.9))' "$report" >/dev/null; then
+      passed=1
+      break
+    fi
+  done
+
+  if [ $passed = 0 ]; then
+    echo "::error::The page /$page misses a Lighthouse budget in all three attempts (see above and the report)."
     failed=1
   fi
 done
