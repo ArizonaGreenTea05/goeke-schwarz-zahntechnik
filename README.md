@@ -92,6 +92,34 @@ Components must therefore not need JavaScript or the browser to render: they are
 - The language links in the menu are ordinary links. [`js/language.js`](src/Website/wwwroot/js/language.js) remembers the visitor's choice. Only the German home page ever redirects: to the English page, when the visitor chose English earlier or has not chosen and their browser is not set to German. It does not redirect search engine crawlers (it recognises them by their user agent), and the English address is never redirected, so a link or search result to it is not overruled.
 - A new language needs: a `Language` entry (with the folder of its page) in `Localization/Language.cs`, a `Texts.<code>.resx` and a text per language in the JSON files in `Data`. The builder renders every language in `Language.All`.
 
+### Performance
+
+Measured with Lighthouse (mobile: slow 4G, 4x slower CPU), the same tool PageSpeed Insights uses:
+
+| Version | Performance | FCP | LCP | TBT | CLS | Transferred |
+| --- | --- | --- | --- | --- | --- | --- |
+| Before: Blazor WebAssembly app (`main`) | 46 | 2.3 s | 33.9 s | 1550 ms | 0 | 6.0 MB |
+| Static pages without the runtime | 100 | 1.2 s | 1.7 s | 0 ms | 0 | 96 KB |
+| Same, stylesheets inlined (now) | 99-100 | 0.9 s | 1.5-1.8 s | 0-4 ms | 0 | 91 KB |
+
+What made the difference, in order of size:
+
+- **No .NET runtime in the published site** (see *Static pages instead of an app*). That removes the several megabytes that decided the LCP, so trimming, AOT and Brotli for the runtime no longer matter.
+- **Stylesheets in the page**: the design system's `@import` chain and two more files were four requests that blocked the first paint. The builder puts them into a `<style>` element (imports resolved, comments and line breaks removed). Add a stylesheet between the `<!--styles-->` markers in `index.html` and it is included; the CSS files themselves are not published.
+- **Fonts**: self-hosted, only the two Latin files are preloaded, `font-display: swap` (see *Fonts*). No third-party request is made.
+- **Images** below the fold use `loading="lazy"`. Give real photos `width` and `height` (the layout does not shift while they load, CLS stays 0) and WebP/AVIF in sizes that fit.
+
+GitHub Pages decides the HTTP headers: it compresses text with gzip (not Brotli) and caches for 10 minutes. A custom domain behind a CDN (Cloudflare, for example) could improve both; with the current setup nothing can be set from this repository.
+
+**Budgets** (Core Web Vitals "good"): LCP < 2.5 s, CLS < 0.1, TBT < 200 ms, and Lighthouse scores of at least 90 for performance, accessibility, best practices and SEO, on both pages. The [Lighthouse workflow](.github/workflows/lighthouse.yml) checks them on every pull request and uploads the reports. To run it locally (Chrome, Node.js and jq are needed):
+
+```
+dotnet run --project tools/SiteBuilder -c Release -- publish --index --site-url http://localhost:8080/
+tools/lighthouse/check.sh publish
+```
+
+Re-measure with PageSpeed Insights on the real address after go-live and add real photos; the lab numbers above use dummy pictures.
+
 ### Search results and link previews
 
 Every page has its own `<title>`, meta description, canonical address and link preview tags (Open Graph and X/Twitter), written by the builder per language:

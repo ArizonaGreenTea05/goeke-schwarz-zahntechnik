@@ -22,9 +22,13 @@
        every visitor, so they start downloading right away. -->
   <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- The SiteBuilder puts these stylesheets (@import resolved, minified) into the page as a style element: the
+       first paint then waits for no further request. Add a stylesheet here and it is included. -->
+  <!--styles-->
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="design-system/css/design-system.css">
   <link rel="stylesheet" href="css/site.css">
+  <!--/styles-->
   <script src="js/language.js"></script>
   <!--wasm--><script src="js/dev-language.js"></script>
   <script type="importmap"></script><!--/wasm-->

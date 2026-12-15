@@ -17,8 +17,13 @@ namespace GoekeSchwarz.SiteBuilder;
 /// </summary>
 internal sealed class SiteBuild(string root, string folder, SiteOptions options)
 {
+    private Css stylesheets = null!;
+
     // Files of wwwroot that exist only for the app that runs while developing.
     private static readonly string[] DevelopmentFiles = ["index.html", Path.Combine("js", "dev-language.js"), Path.Combine("js", "start.js")];
+
+    // The stylesheets are inside the pages (see Styles), so the files are not published.
+    private static readonly string[] InlinedFiles = [Path.Combine("css", "fonts.css"), Path.Combine("css", "site.css"), Path.Combine("design-system", "css"), Path.Combine("design-system", "tokens")];
 
     public async Task RunAsync()
     {
@@ -33,9 +38,10 @@ internal sealed class SiteBuild(string root, string folder, SiteOptions options)
             Directory.Delete(folder, recursive: true);
         }
 
-        Paths.Copy(wwwroot, folder, skip: DevelopmentFiles);
+        Paths.Copy(wwwroot, folder, skip: [.. DevelopmentFiles, .. InlinedFiles]);
 
         var template = await File.ReadAllTextAsync(Path.Combine(wwwroot, "index.html"));
+        stylesheets = Css.Load(wwwroot, template);
         await using var rendering = new StaticRendering();
         foreach (var language in Language.All)
         {
@@ -109,6 +115,7 @@ internal sealed class SiteBuild(string root, string folder, SiteOptions options)
 
         // Addresses in the template are relative to the root. A page in a subfolder reaches them with ../
         html = Html.Rebase(html, language.RootPath);
+        html = Html.ReplaceBetween(html, "<!--styles-->", "<!--/styles-->", $"<style>{stylesheets.For(language.RootPath)}</style>");
 
         var seo = SiteData.Seo;
         html = Html.ReplaceBetween(html, "<!--title-->", "<!--/title-->", $"<title>{Encode(seo.Title.For(language))}</title>");
