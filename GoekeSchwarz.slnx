@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="src/Website/Website.csproj" />
+  <Project Path="src/Website.Tests/Website.Tests.csproj" />
   <Project Path="tools/SiteBuilder/SiteBuilder.csproj" />
 </Solution>

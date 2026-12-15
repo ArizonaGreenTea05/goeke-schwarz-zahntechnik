@@ -7,8 +7,9 @@ namespace GoekeSchwarz.Website.Data;
 /// <summary>
 /// The content that changes without the website changing: the team, the contact data and the photos. It is
 /// written in the JSON files next to this class, which are compiled into the app. To change something, edit
-/// the file and deploy again. A mistake (a missing text, a misspelled name) stops the build and the app with
-/// a message that names the file.
+/// the file and deploy again. A mistake (a missing text, a misspelled name) is reported with a message that
+/// names the file: by the tests in <c>src/Website.Tests</c>, which the build workflow runs before it publishes,
+/// and, as the last safety net, by the app itself when it starts.
 /// </summary>
 public static class SiteData
 {
@@ -22,6 +23,9 @@ public static class SiteData
     public static ContactData Contact => contact.Value;
 
     public static ImagesData Images => images.Value;
+
+    /// <summary>Loads and checks all files now. The app calls it at startup, so a mistake shows at once and not on first render of a section.</summary>
+    public static void Validate() => _ = (Team, Contact, Images);
 
     private static T Load<T>(string file, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> type, Action<T> validate)
     {
@@ -184,7 +188,7 @@ public sealed record ContactData(
     public string PhoneLink => $"tel:{InternationalPhone}";
 
     /// <summary>"+492181659320" (Germany).</summary>
-    public string InternationalPhone => "+49" + new string(Phone.Where(char.IsDigit).ToArray()).TrimStart('0');
+    public string InternationalPhone => SiteDataChecks.InternationalPhone(Phone);
 
     /// <summary>A map search for the address.</summary>
     public string MapLink => "https://www.openstreetmap.org/search?query=" + Uri.EscapeDataString($"{Street}, {PostalCode} {City}");
@@ -197,6 +201,8 @@ public sealed record ContactData(
         SiteDataChecks.Required(City, "city");
         SiteDataChecks.Required(Phone, "phone");
         SiteDataChecks.Required(Fax, "fax");
+        SiteDataChecks.GermanNumber(Phone, "phone");
+        SiteDataChecks.GermanNumber(Fax, "fax");
         SiteDataChecks.Required(OfficeHours, "officeHours");
         SiteDataChecks.Required(Emails, "emails");
         foreach (var hours in OfficeHours)
@@ -254,6 +260,28 @@ internal static class SiteDataChecks
         if (value is null or "")
         {
             throw new InvalidOperationException($"\"{name}\" is missing");
+        }
+    }
+
+    /// <summary>"+49" and the number without the leading 0 and without spaces, for a <c>tel:</c> link.</summary>
+    public static string InternationalPhone(string number) => "+49" + number.Replace(" ", "")[1..];
+
+    /// <summary>
+    /// A German number as it is shown: a 0, the area code, then the number, with single spaces allowed, such as
+    /// "02181 659320". Writing "+49 2181 …" or "(0)" would give a wrong <c>tel:</c> link.
+    /// </summary>
+    public static void GermanNumber(string number, string what)
+    {
+        var digits = number.Replace(" ", "");
+        var wellFormed = digits.Length >= 6
+            && digits.All(char.IsAsciiDigit)
+            && digits[0] == '0'
+            && digits[1] != '0'
+            && !number.Contains("  ")
+            && number == number.Trim();
+        if (!wellFormed)
+        {
+            throw new InvalidOperationException($"{what}: \"{number}\" must be a German number with area code, digits and single spaces only, such as \"02181 659320\" (no \"+49\", no brackets)");
         }
     }
 
