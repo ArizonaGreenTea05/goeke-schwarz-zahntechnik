@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="Website/Website.csproj" />
+  <Project Path="Website.Tests/Website.Tests.csproj" />
 </Solution>
