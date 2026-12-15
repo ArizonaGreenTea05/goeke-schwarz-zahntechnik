@@ -22,10 +22,15 @@
 @code {
     private Language language = Language.German;
 
-    // js/language.js chose the language before the app started and put it on <html lang>.
+    /// <summary>
+    /// The language to show. Set by the SiteBuilder, which renders the page to HTML at build time. In the browser it
+    /// is not set: js/language.js chose the language before the app started and put it on &lt;html lang&gt;.
+    /// </summary>
+    [Parameter] public Language? InitialLanguage { get; set; }
+
     // Read synchronously, so the first render already uses it.
     protected override void OnInitialized() =>
-        Show(Language.For(((IJSInProcessRuntime)JS).Invoke<string>("document.documentElement.getAttribute", "lang")));
+        Show(InitialLanguage ?? Language.For(((IJSInProcessRuntime)JS).Invoke<string>("document.documentElement.getAttribute", "lang")));
 
     private async Task ChooseLanguageAsync(Language chosen)
     {
