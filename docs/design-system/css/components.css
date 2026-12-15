@@ -62,13 +62,13 @@ button.knopf { font-family: inherit; cursor: pointer; }
 
 /* ---------- Language switch (added by the design system) ---------- */
 .sprachwahl { display: flex; gap: var(--abstand-1); }
-.sprachwahl button { font: var(--gewicht-mittel) var(--schrift-hinweis) var(--sans); background: none; color: var(--leise); border: 0; border-bottom: var(--strich) solid transparent; padding: var(--abstand-1) var(--abstand-2); cursor: pointer; transition: color var(--dauer-kurz); }
-.sprachwahl button:hover { color: var(--weiss); }
-.sprachwahl button[aria-pressed="true"] { color: var(--weiss); border-bottom-color: currentColor; }
+.sprachwahl :is(button, a) { text-decoration: none; font: var(--gewicht-mittel) var(--schrift-hinweis) var(--sans); background: none; color: var(--leise); border: 0; border-bottom: var(--strich) solid transparent; padding: var(--abstand-1) var(--abstand-2); cursor: pointer; transition: color var(--dauer-kurz); }
+.sprachwahl :is(button, a):hover { color: var(--weiss); }
+.sprachwahl :is([aria-pressed="true"], [aria-current="true"]) { color: var(--weiss); border-bottom-color: currentColor; }
 /* Just above the narrow menu, the inline menu needs the room. */
 @media (54rem < width <= 68rem) {
   .menueleiste .knopf { padding-inline: var(--abstand-4); }
-  .sprachwahl button { padding-inline: var(--abstand-1); }
+  .sprachwahl :is(button, a) { padding-inline: var(--abstand-1); }
 }
 
 /* ---------- Hero ---------- */

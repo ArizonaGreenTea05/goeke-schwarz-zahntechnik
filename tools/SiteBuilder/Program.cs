@@ -1,12 +1,37 @@
-using System.Diagnostics;
 using GoekeSchwarz.SiteBuilder;
 
-// dotnet run --project tools/SiteBuilder -c Release -- <output folder> [--index]
-var index = args.Contains("--index");
-if (args.Where(argument => argument != "--index").ToArray() is not [var output])
+const string usage = """
+    Usage: dotnet run --project tools/SiteBuilder -c Release -- <output folder> [options]
+      --site-url <address>  where the site will be, such as https://example.com/ (also a folder: https://example.com/pr/7/).
+                            Needed for the addresses search engines require to be absolute (hreflang, canonical, sitemap).
+      --index               production build: search engines may list the site (without it the pages say noindex)
+    """;
+
+string? output = null;
+string? siteUrl = null;
+var index = false;
+for (var position = 0; position < args.Length; position++)
 {
-    Console.Error.WriteLine("Usage: dotnet run --project tools/SiteBuilder -c Release -- <output folder> [--index]");
-    Console.Error.WriteLine("  --index  production build: search engines may list the site (without it the pages say noindex)");
+    switch (args[position])
+    {
+        case "--index":
+            index = true;
+            break;
+        case "--site-url" when position + 1 < args.Length:
+            siteUrl = args[++position];
+            break;
+        case var option when option.StartsWith("--") || output is not null:
+            Console.Error.WriteLine($"Unknown or misplaced argument: {option}\n{usage}");
+            return 2;
+        case var folder:
+            output = folder;
+            break;
+    }
+}
+
+if (output is null)
+{
+    Console.Error.WriteLine(usage);
     return 2;
 }
 
@@ -16,28 +41,8 @@ try
     var outputFolder = Path.GetFullPath(output);
     Paths.CheckOutputFolder(root, outputFolder);
 
-    // The published site, as `dotnet publish` makes it.
-    var published = Path.Combine(Path.GetTempPath(), "goeke-schwarz-publish-" + Guid.NewGuid().ToString("N"));
-    try
-    {
-        Publish(root, published);
-
-        if (Directory.Exists(outputFolder))
-        {
-            Directory.Delete(outputFolder, recursive: true);
-        }
-
-        Paths.Copy(Path.Combine(published, "wwwroot"), outputFolder);
-    }
-    finally
-    {
-        if (Directory.Exists(published))
-        {
-            Directory.Delete(published, recursive: true);
-        }
-    }
-
-    await new SiteBuild(outputFolder, new SiteOptions(AllowIndexing: index)).RunAsync();
+    var options = new SiteOptions(AllowIndexing: index, SiteUrl: siteUrl is null ? null : SiteOptions.ParseSiteUrl(siteUrl));
+    await new SiteBuild(root, outputFolder, options).RunAsync();
     Console.WriteLine($"The website is in {outputFolder}");
     return 0;
 }
@@ -45,21 +50,4 @@ catch (Exception exception)
 {
     Console.Error.WriteLine($"error: {exception.Message}");
     return 1;
-}
-
-static void Publish(string root, string folder)
-{
-    var dotnet = Environment.GetEnvironmentVariable("DOTNET_HOST_PATH") ?? "dotnet";
-    var start = new ProcessStartInfo(dotnet) { WorkingDirectory = root };
-    foreach (var argument in new[] { "publish", Path.Combine("src", "Website"), "-c", "Release", "-o", folder, "--nologo" })
-    {
-        start.ArgumentList.Add(argument);
-    }
-
-    using var process = Process.Start(start) ?? throw new InvalidOperationException("dotnet publish did not start");
-    process.WaitForExit();
-    if (process.ExitCode != 0)
-    {
-        throw new InvalidOperationException($"dotnet publish failed (exit code {process.ExitCode})");
-    }
 }

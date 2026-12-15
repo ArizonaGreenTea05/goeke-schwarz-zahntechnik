@@ -28,7 +28,8 @@ internal static class Paths
         }
     }
 
-    public static void Copy(string from, string to)
+    /// <summary>Copies a folder, except the listed files (paths relative to it).</summary>
+    public static void Copy(string from, string to, string[] skip)
     {
         Directory.CreateDirectory(to);
         foreach (var directory in Directory.EnumerateDirectories(from, "*", SearchOption.AllDirectories))
@@ -38,7 +39,11 @@ internal static class Paths
 
         foreach (var file in Directory.EnumerateFiles(from, "*", SearchOption.AllDirectories))
         {
-            File.Copy(file, Path.Combine(to, Path.GetRelativePath(from, file)));
+            var relative = Path.GetRelativePath(from, file);
+            if (!skip.Contains(relative))
+            {
+                File.Copy(file, Path.Combine(to, relative));
+            }
         }
     }
 }

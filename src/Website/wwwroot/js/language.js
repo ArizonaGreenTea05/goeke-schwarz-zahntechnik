@@ -1,5 +1,9 @@
-// Sets <html lang> before anything is shown: the visitor's earlier choice,
-// else German for German browsers and English for all others.
+// Every language has its own page (German at the root, English in en/). This script
+// 1. remembers which language the visitor chose with the language links, and
+// 2. sends a visitor who arrives at the German home page to the English page when that is the language they want: the
+//    language they chose earlier, else English unless the browser is set to German.
+// Only the home page does that. The English address always shows English, so a link to it (from a search result) is
+// not overruled. Search engines are not sent anywhere: each language must be found at its own address.
 (() => {
   // Prefixed: all GitHub Pages sites of an account share one origin.
   const key = 'goeke-schwarz.language';
@@ -9,12 +13,17 @@
   let saved = null;
   try { saved = localStorage.getItem(key); } catch { }
 
-  root.lang = saved === 'de' || saved === 'en' ? saved
-    : /^de\b/i.test(navigator.language) ? 'de' : 'en';
+  document.addEventListener('click', event => {
+    const link = event.target instanceof Element ? event.target.closest('a[data-language]') : null;
+    if (!link) return;
+    try { localStorage.setItem(key, link.dataset.language); } catch { }
+  });
 
-  // Called by the app when the visitor switches. Nothing is stored before that.
-  window.chooseLanguage = language => {
-    root.lang = language;
-    try { localStorage.setItem(key, language); } catch { }
-  };
+  // The build marks the home page with data-page-<code>="<address of that language's page>".
+  if (!root.hasAttribute('data-language-home')) return;
+  if (navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|pagespeed|headless|preview|facebookexternalhit/i.test(navigator.userAgent)) return;
+
+  const wanted = saved === 'de' || saved === 'en' ? saved : /^de\b/i.test(navigator.language) ? 'de' : 'en';
+  const page = root.getAttribute('data-page-' + wanted);
+  if (wanted !== root.lang && page) location.replace(page + location.hash);
 })();

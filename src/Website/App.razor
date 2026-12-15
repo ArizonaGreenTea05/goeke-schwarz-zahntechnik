@@ -3,6 +3,8 @@
 @inject NavigationManager Navigation
 
 <CascadingValue Value="language">
+<CascadingValue Value="rootPath" Name="RootPath">
+<CascadingValue Value="InitialLanguage is null" Name="Interactive">
     <SignetSymbol />
     <a class="knopf voll sprunglink" href="#inhalt">@Texts.SkipToContent</a>
 
@@ -18,13 +20,19 @@
 
     <SiteFooter />
 </CascadingValue>
+</CascadingValue>
+</CascadingValue>
 
 @code {
     private Language language = Language.German;
 
+    // A page built by the SiteBuilder lies in its language's folder and needs ../ for the images. In the browser
+    // (development) there is one page and the language changes in it.
+    private string rootPath => InitialLanguage?.RootPath ?? "";
+
     /// <summary>
-    /// The language to show. Set by the SiteBuilder, which renders the page to HTML at build time. In the browser it
-    /// is not set: js/language.js chose the language before the app started and put it on &lt;html lang&gt;.
+    /// The language to show. Set by the SiteBuilder, which renders each language's page to HTML at build time. In the
+    /// browser (development) it is not set: js/dev-language.js chose the language before the app started.
     /// </summary>
     [Parameter] public Language? InitialLanguage { get; set; }
 

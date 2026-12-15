@@ -64,15 +64,15 @@ The symbol must be inline: browsers do not load `<use href="file.svg#id">` from 
 
 ## Languages
 
-One page in German and English. The language switch changes the texts in place, so the address and the section ids stay the same.
+One page in German and English. Each language has its own address (German at the root, English in `en/`), so search engines can list both; the language switch links to the other one. The section ids are the same in both.
 
-| Visit | Language |
+| Visit to the German home page | Language |
 |---|---|
 | After the visitor has chosen one | That one |
 | Otherwise, browser set to German | German |
 | Otherwise | English |
 
-The page's `lang` always matches the language shown. The loading and error messages follow it; the no-JavaScript notice shows both languages.
+Only the home page chooses for the visitor. The English address always shows English, so a link to it is not overruled. The page's `lang` always matches the language shown.
 
 ## Navigation
 

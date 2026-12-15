@@ -4,7 +4,7 @@
 
 A prototype in Blazor WebAssembly, in [`src/Website`](src/Website). It follows the [design system](docs/design-system/README.md) and the [mockup](docs/mockup/index.html), and needs no server or API. Requires the .NET 10 SDK.
 
-The website is in German and English. Visitors switch with **DE / EN** in the menu; until then, German browsers see German and all others English.
+The website is in German and English, each at its own address: German at the root (`/`) and English in `en/`. Visitors switch with the **DE / EN** links in the menu. A visitor who arrives at the German home page without having chosen is sent to the English page unless their browser is set to German; the English address always shows English (see *Languages* below).
 
 ### Texts
 
@@ -18,7 +18,7 @@ The texts are resource files in [`src/Website/Localization`](src/Website/Localiz
 
 - Add or remove a text in both `.resx` files; the build fails if their names differ.
 - Visual Studio and Rider generate `Texts.Designer.cs` again when `Texts.resx` is saved. `dotnet build` does not, so after adding, renaming or removing a text elsewhere, run the generator in the IDE and commit the result.
-- The loading, error and no-JavaScript messages appear without the app, so both languages of them are in [`index.html`](src/Website/wwwroot/index.html).
+- The loading and error messages of the development app appear without the app, so both languages of them are in [`index.html`](src/Website/wwwroot/index.html).
 
 ### Fonts
 
@@ -60,28 +60,41 @@ dotnet run --project src/Website
 Publish as a static site:
 
 ```
-dotnet run --project tools/SiteBuilder -c Release -- publish
+dotnet run --project tools/SiteBuilder -c Release -- publish --site-url https://example.com/
 ```
 
-Upload the content of `publish` to any static host. All URLs are relative, so it works at a domain root or in any subfolder without changes. Do not upload the output of a plain `dotnet publish`: it has no content in its HTML (see below).
+Upload the content of `publish` to any static host. All URLs on the pages are relative, so it works at a domain root or in any subfolder without changes. `--site-url` is the address the site will have; it is only used where search engines require absolute addresses (see below). Do not upload the output of a plain `dotnet publish`: it is the development app, with no content in its HTML.
 
-### Search engines: prerendering
+### Static pages instead of an app
 
-Decision: the site stays a Blazor WebAssembly app, and its page is rendered to static HTML when the site is built. A Blazor app alone sends only a "loading" placeholder; the texts appear after the .NET runtime has downloaded and started. Search engines, link previews and AI crawlers often do not wait for that. The alternatives were a Blazor Web App with static server rendering (needs a server) or a static site generator (a second implementation of the page next to the components), both worse for a one-page site that is already a set of components.
+Decision: the Blazor project stays the place where the page is built from components, but the **published site is static HTML without the .NET runtime**. A Blazor WebAssembly app alone sends only a "loading" placeholder; the texts appear after several megabytes of runtime have downloaded and started. Search engines, link previews and AI crawlers often do not wait for that, and visitors on a slow connection see nothing for seconds. Rendering the same components to HTML at build time gives the finished page at once. Everything the page does in the browser (menu, dialogs, the logo animation) is plain JavaScript in the design system, so the app would only draw what is already there; it is therefore not shipped. The alternatives were a Blazor Web App with static server rendering (needs a server) and a separate static site generator (a second implementation of the page next to the components).
 
-[`tools/SiteBuilder`](tools/SiteBuilder) does it in one step:
+[`tools/SiteBuilder`](tools/SiteBuilder) builds the site in one step:
 
-1. `dotnet publish src/Website` into a temporary folder.
-2. Renders the real `App` component to HTML with Blazor's `HtmlRenderer` and puts the result into `index.html` between `<!--prerender-->` markers, so the page is the one the components produce and cannot drift from them.
-3. Writes the result into the output folder (emptied first; it refuses to empty the repository).
+1. Copies `src/Website/wwwroot` (CSS, fonts, images, scripts and the design system) into the output folder. The output folder is emptied first; the builder refuses to empty the repository.
+2. For each language, renders the real `App` component with Blazor's `HtmlRenderer` into the page template [`wwwroot/index.html`](src/Website/wwwroot/index.html) (between its `<!--prerender-->` markers), so the page is the one the components produce and cannot drift from them. German becomes `index.html`, English `en/index.html`.
+3. Removes the parts of the template marked `<!--wasm-->`: they exist only for the development app.
 
-The visitor sees the page at once; the app starts in the background, replaces the same content and makes the menu language switch work. The raw HTML (no JavaScript) contains all texts: headings, services, history, team and contact. Check it with *View source* or `curl`, and with *URL Inspection > View crawled page* in Search Console.
+The raw HTML (no JavaScript) contains all texts: headings, services, history, team and contact. Check it with *View source* or `curl`, and with *URL Inspection > View crawled page* in Search Console.
 
-Components must therefore not need JavaScript or the browser to render their first output: anything that does goes into `OnAfterRenderAsync`, which a build does not run. `App.InitialLanguage` is how the build sets the language; in the browser `js/language.js` does.
+Components must therefore not need JavaScript or the browser to render: they are rendered once at build time. `App.InitialLanguage` is how the build chooses the language; a component that needs an address of a file in `wwwroot` (an image) writes it with `Asset(...)`, because the English page lies in a subfolder and needs `../`. Keep all addresses relative, without a leading slash and without a `<base>` element, so the site works in any folder, such as the pull request previews.
 
-Every page says `noindex`, so search engines do not list development builds, pull request previews or the github.io address. A production build removes it: add `--index` to the command above. The Pages workflow does that for the release, but only once the repository variable `ALLOW_INDEXING` is `true` (*Settings > Secrets and variables > Actions > Variables*). Set it at go-live, after the legal pages, the real photos and the custom domain are done, then check the page with *URL Inspection* in Search Console. Previews keep `noindex` whatever the variable says.
+`dotnet run --project src/Website` is the development app: it runs in the browser with hot reload, shows a loading placeholder until it has started, and switches the language in place instead of opening the other page.
 
-`dotnet run --project src/Website` (development) is not prerendered and shows the loading placeholder until the app has started.
+### Languages
+
+| Page | Address | Notes |
+| --- | --- | --- |
+| German | `/` | `<html lang="de">`, the `x-default` of the `hreflang` links |
+| English | `/en/` | `<html lang="en">` |
+
+- Both pages carry `<link rel="alternate" hreflang="de|en|x-default">` for each other and for themselves. Search engines require absolute addresses there, so the builder writes them from `--site-url` (without it the tags are left out).
+- The language links in the menu are ordinary links. [`js/language.js`](src/Website/wwwroot/js/language.js) remembers the visitor's choice. Only the German home page ever redirects: to the English page, when the visitor chose English earlier or has not chosen and their browser is not set to German. It does not redirect search engine crawlers (it recognises them by their user agent), and the English address is never redirected, so a link or search result to it is not overruled.
+- A new language needs: a `Language` entry (with the folder of its page) in `Localization/Language.cs`, a `Texts.<code>.resx` and a text per language in the JSON files in `Data`. The builder renders every language in `Language.All`.
+
+### Indexing
+
+Every page says `noindex`, so search engines do not list development builds, pull request previews or the github.io address. A production build removes it: add `--index` to the build command. The Pages workflow does that for the release, but only once the repository variable `ALLOW_INDEXING` is `true` (*Settings > Secrets and variables > Actions > Variables*). Set it at go-live, after the legal pages, the real photos and the custom domain are done, then check the page with *URL Inspection* in Search Console. Previews keep `noindex` whatever the variable says.
 
 ### GitHub Pages
 
@@ -91,6 +104,8 @@ The [Pages workflow](.github/workflows/pages.yml) publishes the website automati
 | --- | --- | --- |
 | Latest release | <https://arizonagreentea05.github.io/goeke-schwarz-zahntechnik/> | a GitHub release is published (pre-releases are skipped) |
 | Pull request preview | `https://arizonagreentea05.github.io/goeke-schwarz-zahntechnik/pr/<number>/` | the pull request is opened or updated; removed when it is closed |
+
+The workflow tells the builder where the site will be (`--site-url`): for the release the repository variable `SITE_URL` (*Settings > Secrets and variables > Actions > Variables*, for example `https://goeke-schwarz.de/`) or, if it is not set, the github.io address above; for a preview that address plus `pr/<number>/`.
 
 The workflow comments the preview address on the pull request. Pull requests from forks are built, but get no preview. To publish the latest release again, run the workflow manually.
 
