@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using System.Net;
+using System.Xml.Linq;
 using GoekeSchwarz.Website.Data;
 using GoekeSchwarz.Website.Localization;
 
@@ -39,7 +40,49 @@ internal sealed class SiteBuild(string root, string folder, SiteOptions options)
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
             await File.WriteAllTextAsync(path, page);
         }
+
+        await File.WriteAllTextAsync(Path.Combine(folder, "robots.txt"), Robots());
+        if (options.SiteUrl is not null)
+        {
+            await File.WriteAllTextAsync(Path.Combine(folder, "sitemap.xml"), Sitemap());
+        }
     }
+
+    /// <summary>
+    /// Crawling is allowed: whether a page is listed is decided by its robots meta tag (noindex until go-live), which a
+    /// crawler can only read if it may fetch the page. Only the pull request previews are kept out of the crawl.
+    /// Crawlers read this file at the root of a domain only; elsewhere it is harmless.
+    /// </summary>
+    private string Robots()
+    {
+        var lines = new List<string> { "User-agent: *", "Allow: /" };
+        if (options.SiteUrl is { } site)
+        {
+            lines.Add($"Disallow: {site.AbsolutePath}pr/");
+            lines.Add("");
+            lines.Add($"Sitemap: {new Uri(site, "sitemap.xml").AbsoluteUri}");
+        }
+
+        return string.Join("\n", lines) + "\n";
+    }
+
+    /// <summary>Every language's page, each naming all the others (xhtml:link), as Google asks for.</summary>
+    private string Sitemap()
+    {
+        XNamespace sitemap = "http://www.sitemaps.org/schemas/sitemap/0.9";
+        XNamespace xhtml = "http://www.w3.org/1999/xhtml";
+        var urls = Language.All.Select(language => new XElement(sitemap + "url",
+            new XElement(sitemap + "loc", PageUrl(language)),
+            Language.All.Select(other => AlternateLink(xhtml, other.Code, PageUrl(other))),
+            AlternateLink(xhtml, "x-default", PageUrl(Language.German))));
+
+        var document = new XDocument(new XDeclaration("1.0", "utf-8", null),
+            new XElement(sitemap + "urlset", new XAttribute(XNamespace.Xmlns + "xhtml", xhtml), urls));
+        return document.Declaration + "\n" + document.ToString() + "\n";
+    }
+
+    private static XElement AlternateLink(XNamespace xhtml, string language, string address) =>
+        new(xhtml + "link", new XAttribute("rel", "alternate"), new XAttribute("hreflang", language), new XAttribute("href", address));
 
     private async Task<string> BuildPageAsync(string template, Language language, StaticRendering rendering)
     {
