@@ -28,20 +28,16 @@ internal static class Paths
         }
     }
 
-    /// <summary>Copies a folder, except the listed files (paths relative to it).</summary>
+    /// <summary>Copies a folder, except the listed files and folders (paths relative to it).</summary>
     public static void Copy(string from, string to, string[] skip)
     {
         Directory.CreateDirectory(to);
-        foreach (var directory in Directory.EnumerateDirectories(from, "*", SearchOption.AllDirectories))
-        {
-            Directory.CreateDirectory(Path.Combine(to, Path.GetRelativePath(from, directory)));
-        }
-
         foreach (var file in Directory.EnumerateFiles(from, "*", SearchOption.AllDirectories))
         {
             var relative = Path.GetRelativePath(from, file);
-            if (!skip.Contains(relative))
+            if (!skip.Any(path => relative == path || relative.StartsWith(path + Path.DirectorySeparatorChar, StringComparison.Ordinal)))
             {
+                Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(to, relative))!);
                 File.Copy(file, Path.Combine(to, relative));
             }
         }
