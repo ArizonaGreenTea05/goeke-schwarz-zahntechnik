@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Prototype: remove noindex when the site goes live. -->
+  <meta name="robots" content="noindex">
+  <title>Goeke &amp; Schwarz Zahntechnik</title>
+  <!-- No <base> element, on purpose. All URLs are relative, so the published files work unchanged
+       in any folder (release and pull request previews), and #anchors never reload the page.
+       Keep new URLs relative: no leading slash. -->
+  <link rel="icon" href="design-system/assets/favicon.svg">
+  <link href="_framework/dotnet.xrlpgljjw7.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-g1E7DmATYZ6QesbakVE0y+TEF9YiwvP6hZ3t/fGosV8=" />
+  <!-- Fonts are self-hosted (css/fonts.css): no request goes to Google. The two latin files are used by
+       every visitor, so they start downloading right away. -->
+  <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="design-system/css/design-system.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/language.js"></script>
+  <script type="importmap">{
+  "imports": {
+    "./_framework/blazor.webassembly.js": "./_framework/blazor.webassembly.w3qd1tpl0e.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.bbiwzaak48.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.l54crp4aof.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.xrlpgljjw7.js"
+  },
+  "scopes": {},
+  "integrity": {
+    "./_framework/blazor.webassembly.js": "sha256-lDXsDYFgm62F+YUvxES7IOTCXYpiHpU3uR45YdC6mq4=",
+    "./_framework/blazor.webassembly.w3qd1tpl0e.js": "sha256-lDXsDYFgm62F+YUvxES7IOTCXYpiHpU3uR45YdC6mq4=",
+    "./_framework/dotnet.js": "sha256-g1E7DmATYZ6QesbakVE0y+TEF9YiwvP6hZ3t/fGosV8=",
+    "./_framework/dotnet.native.bbiwzaak48.js": "sha256-SdDlvEu8c0iHGxmLq87F729/b/ZV4MXsRiYPEBeHugI=",
+    "./_framework/dotnet.native.js": "sha256-SdDlvEu8c0iHGxmLq87F729/b/ZV4MXsRiYPEBeHugI=",
+    "./_framework/dotnet.runtime.js": "sha256-CV91s0qrgeRX6YQJtZMc3TAjlZUHYJFvXPEmv2nIgjE=",
+    "./_framework/dotnet.runtime.l54crp4aof.js": "sha256-CV91s0qrgeRX6YQJtZMc3TAjlZUHYJFvXPEmv2nIgjE=",
+    "./_framework/dotnet.xrlpgljjw7.js": "sha256-g1E7DmATYZ6QesbakVE0y+TEF9YiwvP6hZ3t/fGosV8="
+  }
+}</script>
+</head>
+<body>
+  <div id="app">
+    <!-- Shown until the app has started. -->
+    <div class="laden" role="status">
+      <img src="design-system/assets/favicon.svg" width="64" height="64" alt="">
+      <p lang="de">Wird geladen …</p>
+      <p lang="en">Loading …</p>
+    </div>
+  </div>
+
+  <noscript>
+    <style>.laden { display: none; }</style>
+    <!-- Without JavaScript the visitor cannot switch, so both languages show. -->
+    <div class="ohne-skript">
+      <p>Diese Seite benötigt JavaScript. Sie erreichen uns unter
+        <a href="tel:+492181659320">02181 659320</a> oder
+        <a href="mailto:info@goeke-schwarz.de">info@goeke-schwarz.de</a>.</p>
+      <p lang="en">This page requires JavaScript. You can reach us on
+        <a href="tel:+492181659320">02181 659320</a> or at
+        <a href="mailto:info@goeke-schwarz.de">info@goeke-schwarz.de</a>.</p>
+    </div>
+  </noscript>
+
+  <div id="blazor-error-ui" role="alert">
+    <span lang="de">Ein Fehler ist aufgetreten. <a href="" class="reload">Seite neu laden</a></span>
+    <span lang="en">An error has occurred. <a href="" class="reload">Reload page</a></span>
+  </div>
+
+  <script src="design-system/js/design-system.js"></script>
+  <!-- js/start.js starts the app: it downloads a file again when the first try fails. -->
+  <script src="_framework/blazor.webassembly.w3qd1tpl0e.js" autostart="false"></script>
+  <script src="js/start.js"></script>
+</body>
+</html>
