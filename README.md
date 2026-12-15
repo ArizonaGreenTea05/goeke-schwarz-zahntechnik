@@ -79,6 +79,8 @@ The visitor sees the page at once; the app starts in the background, replaces th
 
 Components must therefore not need JavaScript or the browser to render their first output: anything that does goes into `OnAfterRenderAsync`, which a build does not run. `App.InitialLanguage` is how the build sets the language; in the browser `js/language.js` does.
 
+Every page says `noindex`, so search engines do not list development builds, pull request previews or the github.io address. A production build removes it: add `--index` to the command above. The Pages workflow does that for the release, but only once the repository variable `ALLOW_INDEXING` is `true` (*Settings > Secrets and variables > Actions > Variables*). Set it at go-live, after the legal pages, the real photos and the custom domain are done, then check the page with *URL Inspection* in Search Console. Previews keep `noindex` whatever the variable says.
+
 `dotnet run --project src/Website` (development) is not prerendered and shows the loading placeholder until the app has started.
 
 ### GitHub Pages

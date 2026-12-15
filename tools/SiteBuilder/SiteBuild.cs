@@ -3,7 +3,10 @@ using GoekeSchwarz.Website.Localization;
 namespace GoekeSchwarz.SiteBuilder;
 
 /// <summary>Turns the published site (a copy of src/Website/wwwroot with the runtime) into the final one.</summary>
-internal sealed class SiteBuild(string folder)
+/// <param name="AllowIndexing">A production build. Otherwise every page asks search engines not to list it.</param>
+internal sealed record SiteOptions(bool AllowIndexing);
+
+internal sealed class SiteBuild(string folder, SiteOptions options)
 {
     public async Task RunAsync()
     {
@@ -13,6 +16,11 @@ internal sealed class SiteBuild(string folder)
 
         // German is the page's default language; js/language.js switches it before the app starts if the visitor prefers another.
         html = Html.ReplaceBetween(html, "<!--prerender-->", "<!--/prerender-->", await rendering.RenderAsync(Language.German));
+
+        if (options.AllowIndexing)
+        {
+            html = Html.ReplaceBetween(html, "<!--robots-->", "<!--/robots-->", "<meta name=\"robots\" content=\"index, follow\">");
+        }
 
         await File.WriteAllTextAsync(index, html);
 

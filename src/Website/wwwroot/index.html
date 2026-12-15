@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Prototype: remove noindex when the site goes live. -->
-  <meta name="robots" content="noindex">
+  <!-- Search engines must not list development builds, pull request previews and the github.io address.
+       The SiteBuilder replaces this with "index, follow" for a production build (--index, see README). -->
+  <!--robots--><meta name="robots" content="noindex"><!--/robots-->
   <title>Goeke &amp; Schwarz Zahntechnik</title>
   <!-- No <base> element, on purpose. All URLs are relative, so the published files work unchanged
        in any folder (release and pull request previews), and #anchors never reload the page.

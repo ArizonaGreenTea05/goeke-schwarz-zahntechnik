@@ -1,10 +1,12 @@
 using System.Diagnostics;
 using GoekeSchwarz.SiteBuilder;
 
-// dotnet run --project tools/SiteBuilder -c Release -- <output folder>
-if (args is not [var output])
+// dotnet run --project tools/SiteBuilder -c Release -- <output folder> [--index]
+var index = args.Contains("--index");
+if (args.Where(argument => argument != "--index").ToArray() is not [var output])
 {
-    Console.Error.WriteLine("Usage: dotnet run --project tools/SiteBuilder -c Release -- <output folder>");
+    Console.Error.WriteLine("Usage: dotnet run --project tools/SiteBuilder -c Release -- <output folder> [--index]");
+    Console.Error.WriteLine("  --index  production build: search engines may list the site (without it the pages say noindex)");
     return 2;
 }
 
@@ -35,7 +37,7 @@ try
         }
     }
 
-    await new SiteBuild(outputFolder).RunAsync();
+    await new SiteBuild(outputFolder, new SiteOptions(AllowIndexing: index)).RunAsync();
     Console.WriteLine($"The website is in {outputFolder}");
     return 0;
 }
