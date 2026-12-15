@@ -91,7 +91,7 @@ The scale records the mockup exactly, so several steps are very close (.84, .85,
 
 ### Font loading
 
-The mockup and style guide load both fonts from Google Fonts, which sends each visitor's IP address to Google. **Self-host the files before going live** (data protection, DSGVO). Both families are available under the SIL Open Font License.
+The mockup and style guide load both fonts from Google Fonts, which sends each visitor's IP address to Google. The website does not: it serves the files itself (`src/Website/wwwroot/fonts`, declared in `css/fonts.css`). Any page that goes live must do the same (data protection, DSGVO). Both families are available under the SIL Open Font License.
 
 ```html
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap">

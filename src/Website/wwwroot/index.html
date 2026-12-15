@@ -11,10 +11,11 @@
        Keep new URLs relative: no leading slash. -->
   <link rel="icon" href="design-system/assets/favicon.svg">
   <link rel="preload" id="webassembly">
-  <!-- Prototype only: self-host the fonts before going live (DSGVO). -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap">
+  <!-- Fonts are self-hosted (css/fonts.css): no request goes to Google. The two latin files are used by
+       every visitor, so they start downloading right away. -->
+  <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="design-system/css/design-system.css">
   <link rel="stylesheet" href="css/site.css">
   <script src="js/language.js"></script>
