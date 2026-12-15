@@ -1,0 +1,15 @@
+{
+  "_comment": "What search engines and link previews show for each language's page. title: about 50-60 characters, description: about 150 (the build refuses more than 70 and 160). The company name is in contact.json.",
+  "title": {
+    "de": "Zahntechnik in Grevenbroich | Goeke & Schwarz Zahntechnik",
+    "en": "Dental Laboratory Grevenbroich | Goeke & Schwarz Zahntechnik"
+  },
+  "description": {
+    "de": "Zahntechnisches Labor in Grevenbroich: Zahnersatz, Implantatprothetik und digitale Zahntechnik mit CAD/CAM. Über 30 Jahre Erfahrung, zwei Generationen.",
+    "en": "Dental laboratory in Grevenbroich: restorations, implant prosthetics and digital dental technology with CAD/CAM. Over 30 years of experience, two generations."
+  },
+  "shareImageAlt": {
+    "de": "Logo von Goeke & Schwarz Zahntechnik: ein Zahn aus Dreiecken über dem Firmennamen",
+    "en": "Logo of Goeke & Schwarz Zahntechnik: a tooth made of triangles above the company name"
+  }
+}

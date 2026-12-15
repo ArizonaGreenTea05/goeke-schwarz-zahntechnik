@@ -18,7 +18,11 @@ public static class SiteData
     private static readonly Lazy<ContactData> contact = new(() => Load("contact.json", SiteDataContext.Default.ContactData, contact => contact.Validate()));
     private static readonly Lazy<ImagesData> images = new(() => Load("images.json", SiteDataContext.Default.ImagesData, images => images.Validate()));
 
+    private static readonly Lazy<SeoData> seo = new(() => Load("seo.json", SiteDataContext.Default.SeoData, seo => seo.Validate()));
+
     public static TeamData Team => team.Value;
+
+    public static SeoData Seo => seo.Value;
 
     public static ContactData Contact => contact.Value;
 
@@ -222,6 +226,40 @@ public sealed record ContactData(
     }
 }
 
+/// <param name="Title">Title of the page, shown in search results and the browser tab.</param>
+/// <param name="Description">Text under the title in search results and link previews.</param>
+/// <param name="ShareImageAlt">Description of the picture in link previews (wwwroot/images/share.png).</param>
+public sealed record SeoData(
+    LocalizedText Title,
+    LocalizedText Description,
+    LocalizedText ShareImageAlt,
+    [property: JsonPropertyName("_comment")] string? Comment = null)
+{
+    internal void Validate()
+    {
+        SiteDataChecks.Required(Title, "title");
+        SiteDataChecks.Required(Description, "description");
+        SiteDataChecks.Required(ShareImageAlt, "shareImageAlt");
+        Title.Validate("title");
+        Description.Validate("description");
+        ShareImageAlt.Validate("shareImageAlt");
+
+        // Search engines cut longer texts off.
+        foreach (var language in Language.All)
+        {
+            if (Title.For(language).Length > 70)
+            {
+                throw new InvalidOperationException($"title ({language.Code}) has {Title.For(language).Length} characters; search results show about 60");
+            }
+
+            if (Description.For(language).Length > 160)
+            {
+                throw new InvalidOperationException($"description ({language.Code}) has {Description.For(language).Length} characters; search results show about 155");
+            }
+        }
+    }
+}
+
 public sealed record ImagesData(
     string Laboratory,
     string DigitalManufacturing,
@@ -305,4 +343,5 @@ internal static class SiteDataChecks
 [JsonSerializable(typeof(TeamData))]
 [JsonSerializable(typeof(ContactData))]
 [JsonSerializable(typeof(ImagesData))]
+[JsonSerializable(typeof(SeoData))]
 internal sealed partial class SiteDataContext : JsonSerializerContext;

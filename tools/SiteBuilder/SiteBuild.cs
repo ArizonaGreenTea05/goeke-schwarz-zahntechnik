@@ -1,4 +1,6 @@
 using System.Text.RegularExpressions;
+using System.Net;
+using GoekeSchwarz.Website.Data;
 using GoekeSchwarz.Website.Localization;
 
 namespace GoekeSchwarz.SiteBuilder;
@@ -61,27 +63,66 @@ internal sealed class SiteBuild(string root, string folder, SiteOptions options)
         // Addresses in the template are relative to the root. A page in a subfolder reaches them with ../
         html = Html.Rebase(html, language.RootPath);
 
+        var seo = SiteData.Seo;
+        html = Html.ReplaceBetween(html, "<!--title-->", "<!--/title-->", $"<title>{Encode(seo.Title.For(language))}</title>");
         html = Html.ReplaceBetween(html, "<!--seo-->", "<!--/seo-->", Seo(language));
 
         // The components write their own addresses (images) relative to their page.
         return Html.ReplaceBetween(html, "<!--prerender-->", "<!--/prerender-->", await rendering.RenderAsync(language));
     }
 
-    /// <summary>What goes into the head of a language's page and needs the site's address.</summary>
+    /// <summary>What goes into the head of a language's page besides the title: description, link preview tags, and the tags that need the site's address.</summary>
     private string Seo(Language language)
     {
-        if (options.SiteUrl is null)
+        var seo = SiteData.Seo;
+        var title = Encode(seo.Title.For(language));
+        var description = Encode(seo.Description.For(language));
+        var tags = new List<string>
         {
-            return "";
+            $"""<meta name="description" content="{description}">""",
+        };
+
+        // Search engines require absolute addresses in these. Each language's page names all of them, itself included.
+        if (options.SiteUrl is not null)
+        {
+            tags.Add($"""<link rel="canonical" href="{PageUrl(language)}">""");
+            tags.AddRange(Language.All.Select(other => $"""<link rel="alternate" hreflang="{other.Code}" href="{PageUrl(other)}">"""));
+            tags.Add($"""<link rel="alternate" hreflang="x-default" href="{PageUrl(Language.German)}">""");
         }
 
-        // Search engines require absolute addresses here. Each language's page names all of them, itself included.
-        var tags = Language.All.Select(other => $"""<link rel="alternate" hreflang="{other.Code}" href="{PageUrl(other)}">""").ToList();
-        tags.Add($"""<link rel="alternate" hreflang="x-default" href="{PageUrl(Language.German)}">""");
+        // Link previews (Open Graph is read by most messengers and social networks, the twitter tags by X).
+        tags.Add($"""<meta property="og:type" content="website">""");
+        tags.Add($"""<meta property="og:site_name" content="{Encode(SiteData.Contact.Company)}">""");
+        tags.Add($"""<meta property="og:title" content="{title}">""");
+        tags.Add($"""<meta property="og:description" content="{description}">""");
+        tags.Add($"""<meta property="og:locale" content="{language.Locale}">""");
+        tags.AddRange(Language.All.Where(other => other != language).Select(other => $"""<meta property="og:locale:alternate" content="{other.Locale}">"""));
+        tags.Add($"""<meta name="twitter:card" content="{(options.SiteUrl is null ? "summary" : "summary_large_image")}">""");
+        tags.Add($"""<meta name="twitter:title" content="{title}">""");
+        tags.Add($"""<meta name="twitter:description" content="{description}">""");
+        if (options.SiteUrl is { } root)
+        {
+            var image = new Uri(root, ShareImage).AbsoluteUri;
+            var alt = Encode(seo.ShareImageAlt.For(language));
+            tags.Add($"""<meta property="og:url" content="{PageUrl(language)}">""");
+            tags.Add($"""<meta property="og:image" content="{image}">""");
+            tags.Add($"""<meta property="og:image:type" content="image/png">""");
+            tags.Add($"""<meta property="og:image:width" content="1200">""");
+            tags.Add($"""<meta property="og:image:height" content="630">""");
+            tags.Add($"""<meta property="og:image:alt" content="{alt}">""");
+            tags.Add($"""<meta name="twitter:image" content="{image}">""");
+            tags.Add($"""<meta name="twitter:image:alt" content="{alt}">""");
+        }
+
         return string.Join("\n", tags.Select(tag => "  " + tag));
     }
 
+    /// <summary>The picture in link previews: 1200 x 630, made by tools/generate-images.</summary>
+    private const string ShareImage = "images/share.png";
+
     private string PageUrl(Language language) => new Uri(options.SiteUrl!, language.PagePath).AbsoluteUri;
+
+    private static string Encode(string text) => WebUtility.HtmlEncode(text);
 }
 
 internal static class Html
