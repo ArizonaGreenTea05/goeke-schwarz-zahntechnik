@@ -41,7 +41,7 @@ The team, the contact data and the photos are in JSON files in [`src/Website/Dat
 
 ### Photos
 
-No real photos exist yet. Every place that will show one has a dummy picture with a "DUMMY" watermark ([`wwwroot/images/dummy`](src/Website/wwwroot/images/dummy)): the photo beside the history text, the three milling machines in the dialog, the digital-manufacturing banner, the six service cards and the portraits of the three managers.
+The team portraits are real ([`wwwroot/images/team`](src/Website/wwwroot/images/team)); all other photos do not exist yet. Every place that will show one has a dummy picture with a "DUMMY" watermark ([`wwwroot/images/dummy`](src/Website/wwwroot/images/dummy)): the photo beside the history text, the three milling machines in the dialog, the digital-manufacturing banner, the six service cards.
 
 To use a real photo, put the file in `src/Website/wwwroot` (for example in `images/`) and replace its path in [`images.json`](src/Website/Data/images.json), or in [`team.json`](src/Website/Data/team.json) for a portrait. Use relative paths without a leading slash, so the site keeps working in any folder. Then also give the `<img>` in the component a meaningful `alt` (the portraits need none; the name follows). The classes are described in the [components guide](docs/design-system/guides/components.md#photo-placeholder).
 
