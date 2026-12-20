@@ -8,11 +8,12 @@ namespace GoekeSchwarz.Website.Localization;
 /// <param name="Code">Value of the lang attribute, and the culture that selects the texts.</param>
 /// <param name="Name">Name of the language, in that language.</param>
 /// <param name="PagePath">Folder of the language's page, relative to the site's root: "" for the home page, "en/" for the English one.</param>
-public sealed record Language(string Code, string Name, string PagePath)
+/// <param name="Locale">Language and country as Open Graph names it (link previews): "de_DE".</param>
+public sealed record Language(string Code, string Name, string PagePath, string Locale)
 {
-    public static Language German { get; } = new("de", "Deutsch", "");
+    public static Language German { get; } = new("de", "Deutsch", "", "de_DE");
 
-    public static Language English { get; } = new("en", "English", "en/");
+    public static Language English { get; } = new("en", "English", "en/", "en_GB");
 
     public static IReadOnlyList<Language> All => [German, English];
 

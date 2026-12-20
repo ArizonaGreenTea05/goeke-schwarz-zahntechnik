@@ -92,6 +92,15 @@ Components must therefore not need JavaScript or the browser to render: they are
 - The language links in the menu are ordinary links. [`js/language.js`](src/Website/wwwroot/js/language.js) remembers the visitor's choice. Only the German home page ever redirects: to the English page, when the visitor chose English earlier or has not chosen and their browser is not set to German. It does not redirect search engine crawlers (it recognises them by their user agent), and the English address is never redirected, so a link or search result to it is not overruled.
 - A new language needs: a `Language` entry (with the folder of its page) in `Localization/Language.cs`, a `Texts.<code>.resx` and a text per language in the JSON files in `Data`. The builder renders every language in `Language.All`.
 
+### Search results and link previews
+
+Every page has its own `<title>`, meta description, canonical address and link preview tags (Open Graph and X/Twitter), written by the builder per language:
+
+- The title and description are texts in [`Data/seo.json`](src/Website/Data/seo.json) (German and English). Keep the title around 50-60 and the description around 150 characters; the build refuses more than 70 and 160.
+- `canonical`, `og:url`, `og:image` and `twitter:image` must be absolute addresses, so they are built from `--site-url` and left out without it (see *Languages*). Never write the domain into a file by hand.
+- The preview picture is [`images/share.png`](src/Website/wwwroot/images/share.png) (1200 x 630), the PNG favicons and the Apple touch icon are in [`images/icons`](src/Website/wwwroot/images/icons), `favicon.ico` is in `wwwroot`. They are drawn from the logos by [`tools/generate-images`](tools/generate-images/generate.mjs); run it again after the logo or the design system favicon changes (the script says what it needs).
+- Check a page with the [Rich Results Test](https://search.google.com/test/rich-results), Facebook's Sharing Debugger or by pasting the address into a messenger.
+
 ### Indexing
 
 Every page says `noindex`, so search engines do not list development builds, pull request previews or the github.io address. A production build removes it: add `--index` to the build command. The Pages workflow does that for the release, but only once the repository variable `ALLOW_INDEXING` is `true` (*Settings > Secrets and variables > Actions > Variables*). Set it at go-live, after the legal pages, the real photos and the custom domain are done, then check the page with *URL Inspection* in Search Console. Previews keep `noindex` whatever the variable says.
