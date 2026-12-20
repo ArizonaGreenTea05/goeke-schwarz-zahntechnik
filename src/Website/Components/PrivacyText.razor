@@ -15,7 +15,7 @@
     <h2>1. Verantwortliche Stelle</h2>
     <p>
         @contact.Company<br />@contact.Street<br />@contact.PostalCode @contact.City<br />
-        Vertreten durch die Geschäftsführung: @directors<br />
+        Vertreten durch die Geschäftsführung: @directors <LegalCheck Fact="managingDirectors" /><br />
         Telefon: <a href="@contact.PhoneLink">@contact.Phone</a><br />
         E-Mail: <a href="mailto:@contact.PublicEmail">@contact.PublicEmail</a>
     </p>
@@ -86,7 +86,7 @@ else
     <h2>1. Controller</h2>
     <p>
         @contact.Company<br />@contact.Street<br />@contact.PostalCode @contact.City, Germany<br />
-        Represented by the managing directors: @directors<br />
+        Represented by the managing directors: @directors <LegalCheck Fact="managingDirectors" /><br />
         Phone: <a href="@contact.PhoneLink">@contact.InternationalPhoneDisplay</a><br />
         E-mail: <a href="mailto:@contact.PublicEmail">@contact.PublicEmail</a>
     </p>

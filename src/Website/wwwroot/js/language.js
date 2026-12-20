@@ -23,6 +23,13 @@
   if (!root.hasAttribute('data-language-home')) return;
   if (navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|pagespeed|headless|preview|facebookexternalhit/i.test(navigator.userAgent)) return;
 
+  // A visitor who follows a link from another page of this site (the menu or the logo on the Impressum) stays in the
+  // language they were reading: only arrivals from outside are sent on.
+  try {
+    const from = new URL(document.referrer);
+    if (from.origin === location.origin && from.pathname.startsWith(new URL('./', location.href).pathname)) return;
+  } catch { }
+
   const wanted = saved === 'de' || saved === 'en' ? saved : /^de\b/i.test(navigator.language) ? 'de' : 'en';
   const page = root.getAttribute('data-page-' + wanted);
   if (wanted !== root.lang && page) location.replace(page + location.hash);
