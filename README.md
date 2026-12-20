@@ -1,5 +1,21 @@
 # goeke-schwarz-zahntechnik
 
+The website of Goeke & Schwarz Zahntechnik GmbH, a dental laboratory in Grevenbroich, together with its design system and logo files.
+
+| Folder | Content |
+| --- | --- |
+| [`src/Website`](src/Website) | The website: Blazor components, texts, content files and static files (see *Website* below) |
+| [`src/Website.Tests`](src/Website.Tests) | Checks of the content files, run before every publish |
+| [`tools/SiteBuilder`](tools/SiteBuilder) | Builds the published site: static HTML for every page and language |
+| [`tools/lighthouse`](tools/lighthouse) | Performance budget check (Lighthouse) |
+| [`tools/generate-images`](tools/generate-images) | Draws the favicons and the link preview picture from the logos |
+| [`docs/design-system`](docs/design-system/README.md) | Colours, type, components, patterns, accessibility and logo rules; the website uses its CSS and JavaScript |
+| [`docs/mockup`](docs/mockup/index.html) | The original design of the home page |
+| [`logos`](logos) | The logo as SVG: horizontal, vertical and the mark alone, each also in white |
+| [`.github/workflows`](.github/workflows) | Publishing to GitHub Pages (releases and pull request previews) and the Lighthouse check |
+
+Work is planned in the GitHub issues; the go-live checklist is #27.
+
 ## Website
 
 A prototype in Blazor WebAssembly, in [`src/Website`](src/Website). It follows the [design system](docs/design-system/README.md) and the [mockup](docs/mockup/index.html), and needs no server or API. Requires the .NET 10 SDK.
