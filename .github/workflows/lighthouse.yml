@@ -1,0 +1,37 @@
+# Measures the built website with Lighthouse and fails when a Core Web Vitals budget is missed.
+# The budgets and how to run the check locally are in tools/lighthouse/check.sh.
+name: Lighthouse
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      # --index: the SEO checks fail on noindex. The address is the one the check serves the site at.
+      - name: Build the website
+        run: dotnet run --project tools/SiteBuilder -c Release -- publish --index --site-url http://localhost:8080/
+
+      - name: Lighthouse
+        run: tools/lighthouse/check.sh publish lighthouse-reports
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: lighthouse-reports

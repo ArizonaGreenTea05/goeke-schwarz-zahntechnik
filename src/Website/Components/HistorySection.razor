@@ -11,7 +11,7 @@
                 <p>@Texts.NewNameFounder</p>
                 <a class="knopf" href="#team">@Texts.MeetTheTeam</a>
             </div>
-            <img class="abbild" src="@Asset(SiteData.Images.Laboratory)" alt="@Texts.DummyImage" />
+            <img class="abbild" src="@Asset(SiteData.Images.Laboratory)" alt="@Texts.DummyImage" loading="lazy" decoding="async" />
             <ul class="fakten">
                 <li>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7zM3.5 7L12 12l8.5-5M12 12v10" /></svg>
@@ -52,7 +52,7 @@
         @for (var number = 1; number <= SiteData.Images.MillingMachines.Count; number++)
         {
             var alt = $"{Texts.MillingMachine} {number} ({Texts.DummyImage})";
-            <li><img class="abbild" src="@Asset(SiteData.Images.MillingMachines[number - 1])" alt="@alt" /></li>
+            <li><img class="abbild" src="@Asset(SiteData.Images.MillingMachines[number - 1])" alt="@alt" loading="lazy" decoding="async" /></li>
         }
     </ul>
     <p>@Texts.PhotosToFollow</p>
