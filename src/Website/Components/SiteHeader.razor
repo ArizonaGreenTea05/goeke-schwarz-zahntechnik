@@ -6,11 +6,11 @@
         <nav class="menueleiste" aria-label="@Texts.MainMenu">
             <button class="menue" type="button" aria-expanded="false" aria-controls="menueliste">@Texts.Menu</button>
             <ul id="menueliste">
-                <li><a href="#start">@Texts.Home</a></li>
-                <li><a href="#geschichte">@Texts.History</a></li>
-                <li><a href="#leistungen">@Texts.Services</a></li>
-                <li><a href="#team">@Texts.Team</a></li>
-                <li><a class="knopf" href="#kontakt">@Texts.Contact</a></li>
+                <li><a href="@HomeLink("start")">@Texts.Home</a></li>
+                <li><a href="@HomeLink("geschichte")">@Texts.History</a></li>
+                <li><a href="@HomeLink("leistungen")">@Texts.Services</a></li>
+                <li><a href="@HomeLink("team")">@Texts.Team</a></li>
+                <li><a class="knopf" href="@HomeLink("kontakt")">@Texts.Contact</a></li>
                 <li><LanguageSwitch OnChoose="OnChooseLanguage" /></li>
             </ul>
         </nav>

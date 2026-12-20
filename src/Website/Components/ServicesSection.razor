@@ -42,18 +42,20 @@
                     </div>
                 </li>
             </ul>
-            <div class="fokus-foto" aria-hidden="true"><img src="@Asset(SiteData.Images.DigitalManufacturing)" alt="" loading="lazy" decoding="async" /></div>
+            @{ var banner = SiteData.Images.DigitalManufacturing; }
+            <div class="fokus-foto" aria-hidden="@Decorative(banner)"><img src="@Asset(banner.Path)" alt="@Alt(banner, "")" width="@banner.Width" height="@banner.Height" loading="lazy" decoding="async" /></div>
         </div>
 
         <ol class="karten">
             @for (var index = 0; index < services.Length; index++)
             {
                 var id = $"leistung-{index + 1}";
+                var photo = SiteData.Images.Services[index];
                 <li class="karte">
                     <span class="nr">@((index + 1).ToString("00"))</span>
                     <h3><button type="button" data-dialog="@id" aria-haspopup="dialog">@services[index].Title</button></h3>
                     <span class="pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
-                    <span class="karte-foto" aria-hidden="true"><img src="@Asset(SiteData.Images.Services[index])" alt="" loading="lazy" decoding="async" /></span>
+                    <span class="karte-foto" aria-hidden="@Decorative(photo)"><img src="@Asset(photo.Path)" alt="@Alt(photo, "")" width="@photo.Width" height="@photo.Height" loading="lazy" decoding="async" /></span>
                 </li>
             }
         </ol>
@@ -76,6 +78,9 @@
 }
 
 @code {
+    // These photos are decoration unless the file gives them an alt text (see the components guide): then they are announced.
+    private static string? Decorative(Photo photo) => photo.IsDummy || photo.Alt is null ? "true" : null;
+
     // A property, not a field: the texts are read again after a language switch.
     private static (string Title, string[] Items)[] Services =>
     [

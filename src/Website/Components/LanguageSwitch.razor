@@ -3,9 +3,9 @@
 <div class="sprachwahl" role="group" aria-label="@Texts.LanguageChoice">
     @foreach (var language in Language.All)
     {
-        @* A link to the language's own page, which is all the published site has. While developing, the app is running
+        @* A link to the same page in the other language, which is all the published site has. While developing, the app is running
            and switches the language in place instead (the click handler, which stops the link); js/language.js remembers the choice either way. *@
-        <a href="@Current.RelativeUrlTo(language)" lang="@language.Code" hreflang="@language.Code" data-language="@language.Code"
+        <a href="@Page.RelativeUrl(Current, Page, language)" lang="@language.Code" hreflang="@language.Code" data-language="@language.Code"
            aria-label="@language.Name" aria-current="@(language == Current ? "true" : null)"
            @onclick="() => OnChoose.InvokeAsync(language)" @onclick:preventDefault="Interactive">@language.Code.ToUpperInvariant()</a>
     }

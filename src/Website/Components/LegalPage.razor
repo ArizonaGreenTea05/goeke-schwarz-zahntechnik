@@ -1,0 +1,19 @@
+@inherits LocalizedComponent
+@* The frame of the Impressum and the privacy policy, which are pages of their own (see SitePage). *@
+
+<section class="abschnitt rechtstext">
+    <div class="breite">
+        <h1>@Title</h1>
+        @if (Current != Language.German)
+        {
+            <p class="rechtstext-hinweis" lang="@Current.Code">@Texts.LegalTranslationNote</p>
+        }
+        @ChildContent
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

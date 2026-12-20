@@ -115,7 +115,7 @@ button.knopf { font-family: inherit; cursor: pointer; }
 }
 
 /* ---------- Photo (replaces the placeholder) ---------- */
-.abbild { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-klein); }
+.abbild { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-klein); }
 @media (max-width: 40rem) {
   .abbild { aspect-ratio: 4 / 3; }
 }
@@ -263,11 +263,23 @@ img.bild { display: block; object-fit: cover; }
 .fuss .logo svg { width: 3.5rem; height: 4.4rem; stroke-width: var(--signet-strich-fuss); }
 .fuss .logo small::before { content: ""; display: block; width: 4.5rem; height: 1px; background: currentColor; margin: .55rem auto .65rem; }
 .fuss ul { display: flex; justify-content: center; gap: var(--abstand-8); margin-top: var(--abstand-10); font-size: var(--schrift-hinweis); }
-.fuss ul button { font: inherit; background: none; border: 0; padding: 0; color: var(--leise); cursor: pointer; text-decoration: underline; text-underline-offset: .22em; }
-.fuss ul button:hover { color: var(--weiss); }
+.fuss ul :is(a, button) { font: inherit; background: none; border: 0; padding: 0; color: var(--leise); cursor: pointer; text-decoration: underline; text-underline-offset: .22em; }
+.fuss ul :is(a, button):hover, .fuss ul a[aria-current] { color: var(--weiss); }
 @media (max-width: 40rem) {
   .fuss .logo b { font-size: .95rem; }
 }
+
+/* ---------- Legal text (Impressum, privacy policy): a page of its own, or a dialog ---------- */
+.rechtstext .breite { max-width: 46rem; }
+.rechtstext h1 { font-size: var(--schrift-h2); margin-bottom: var(--abstand-8); }
+.rechtstext h2 { font-size: var(--schrift-titel); margin: var(--abstand-8) 0 var(--abstand-3); }
+.rechtstext p, .rechtstext .liste { overflow-wrap: anywhere; hyphens: auto; }
+.rechtstext .liste { margin-bottom: var(--abstand-4); }
+.rechtstext a { color: var(--weiss); }
+.rechtstext-hinweis { color: var(--leise); font-size: var(--schrift-hinweis); }
+.rechtstext-kasten { border: var(--strich) solid var(--rand-knopf); border-radius: var(--radius); padding: var(--abstand-5) var(--abstand-6); }
+.rechtstext-kasten p:last-child { margin-bottom: 0; }
+.dialog.rechtstext { width: min(46rem, 100% - 2rem); }
 
 /* ---------- Dialog ---------- */
 .dialog { background: var(--graphit); color: var(--text); border: var(--strich) solid var(--linie); border-radius: var(--radius); padding: var(--abstand-8); width: min(30rem, 100% - 2rem); --fokus: var(--weiss); }

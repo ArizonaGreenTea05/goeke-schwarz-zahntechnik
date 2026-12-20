@@ -418,14 +418,16 @@
   <data name="LegalNotice" xml:space="preserve">
     <value>Impressum</value>
   </data>
-  <data name="LegalNoticeText" xml:space="preserve">
-    <value>Platzhalter. Registerdaten, Umsatzsteuer-ID und Vertretungsberechtigte der Goeke &amp; Schwarz Zahntechnik GmbH werden vor dem Livegang ergänzt.</value>
-  </data>
   <data name="Privacy" xml:space="preserve">
     <value>Datenschutz</value>
   </data>
-  <data name="PrivacyText" xml:space="preserve">
-    <value>Platzhalter. Die Datenschutzerklärung wird vor dem Livegang ergänzt.</value>
+  <data name="Missing" xml:space="preserve">
+    <value>fehlt noch</value>
+    <comment>Beside a fact of the Impressum or the privacy policy the company has not supplied yet (Data/legal.json)</comment>
+  </data>
+  <data name="LegalTranslationNote" xml:space="preserve">
+    <value>Diese Übersetzung dient der Information. Maßgeblich ist die deutsche Fassung.</value>
+    <comment>Above the Impressum and the privacy policy in every language but German</comment>
   </data>
   <data name="Close" xml:space="preserve">
     <value>Schließen</value>

@@ -26,6 +26,7 @@ The script sets up the markup present when it runs. If a framework renders the p
 | [Contact block](#contact-block) | `.anschrift`, `.telefon`, `.zeiten` | |
 | [Email directory](#email-directory) | `.post` | |
 | [Footer](#footer) | `.fuss` | |
+| [Legal text](#legal-text) | `.rechtstext`, `.rechtstext-hinweis`, `.rechtstext-kasten` | |
 | [Dialog](#dialog) | `.dialog`, `.dialog--galerie` | dialog |
 
 There are no form fields, tables, alerts or loading states: the mockup has none. Design them from these foundations when a real need appears.
@@ -237,7 +238,11 @@ A card that sorts addresses by purpose. Each row: label (`dt`) and one or more `
 
 ## Footer
 
-Stacked logo and legal links. In the mockup **Impressum** and **Datenschutz** are buttons opening placeholder dialogs. Legal pages must be reachable from every page; for the live site, prefer real pages with their own addresses and use links.
+Stacked logo and legal links. In the mockup **Impressum** and **Datenschutz** are buttons opening placeholder dialogs. Legal pages must be reachable from every page; for the live site, prefer real pages with their own addresses and use links. The website does that: the links are `<a>` elements, and the link to the page being shown has `aria-current="page"`. Buttons and links look the same.
+
+## Legal text
+
+Long text such as the Impressum or the privacy policy, on a page of its own: `<section class="abschnitt rechtstext">` with a `.breite` (narrowed to a readable line length), one `h1` and an `h2` per part. Lists use `.liste`. `.rechtstext-hinweis` is a quiet note under the title (such as "the German version is authoritative"); `.rechtstext-kasten` frames a passage that must stand out, such as the right to object (Art. 21 (4) GDPR). Facts still to be confirmed carry the [draft tag](#draft-tag). `.dialog.rechtstext` widens a dialog for the same text.
 
 ## Dialog
 

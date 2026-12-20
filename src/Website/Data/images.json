@@ -1,7 +1,18 @@
 {
-  "_comment": "Every photo on the page except the team portraits (see team.json). Until the real photos exist each one is a dummy picture with a 'DUMMY' watermark. To use a real photo, put the file in wwwroot (for example in images/) and replace its path here. Paths are relative to wwwroot, without a leading slash: the site must work in any folder (see wwwroot/index.html).",
-  "laboratory": "images/dummy/foto.svg",
-  "digitalManufacturing": "images/dummy/foto.svg",
-  "millingMachines": ["images/dummy/foto.svg", "images/dummy/foto.svg", "images/dummy/foto.svg"],
-  "services": ["images/dummy/foto.svg", "images/dummy/foto.svg", "images/dummy/foto.svg", "images/dummy/foto.svg", "images/dummy/foto.svg", "images/dummy/foto.svg"]
+  "_comment": "Every photo on the page except the team portraits (see team.json). Until the real photos exist each one is a dummy picture with a 'DUMMY' watermark (images/dummy/). To use a real photo, put the file in wwwroot/images, with a descriptive name such as 'zahntechnik-labor-grevenbroich.webp', and replace the entry: { \"path\": \"images/…\", \"alt\": { \"de\": \"…\", \"en\": \"…\" }, \"width\": 1200, \"height\": 900 }. path is relative to wwwroot, without a leading slash. width and height are the size of the file in pixels; alt says what the photo shows. digitalManufacturing and services are decoration and need no alt; give them one if the photo says something the text does not. The tests (dotnet test src/Website.Tests) say what is missing.",
+  "laboratory": { "path": "images/dummy/foto.svg" },
+  "digitalManufacturing": { "path": "images/dummy/foto.svg" },
+  "millingMachines": [
+    { "path": "images/dummy/foto.svg" },
+    { "path": "images/dummy/foto.svg" },
+    { "path": "images/dummy/foto.svg" }
+  ],
+  "services": [
+    { "path": "images/dummy/foto.svg" },
+    { "path": "images/dummy/foto.svg" },
+    { "path": "images/dummy/foto.svg" },
+    { "path": "images/dummy/foto.svg" },
+    { "path": "images/dummy/foto.svg" },
+    { "path": "images/dummy/foto.svg" }
+  ]
 }

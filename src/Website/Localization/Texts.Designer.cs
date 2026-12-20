@@ -268,11 +268,11 @@ namespace GoekeSchwarz.Website.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Platzhalter. Registerdaten, Umsatzsteuer-ID und Vertretungsberechtigte der Goeke &amp; Schwarz Zahntechnik GmbH werden vor dem Livegang ergänzt..
+        ///   Looks up a localized string similar to Diese Übersetzung dient der Information. Maßgeblich ist die deutsche Fassung.
         /// </summary>
-        internal static string LegalNoticeText {
+        internal static string LegalTranslationNote {
             get {
-                return ResourceManager.GetString("LegalNoticeText", resourceCulture);
+                return ResourceManager.GetString("LegalTranslationNote", resourceCulture);
             }
         }
         
@@ -448,6 +448,15 @@ namespace GoekeSchwarz.Website.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to fehlt noch.
+        /// </summary>
+        internal static string Missing {
+            get {
+                return ResourceManager.GetString("Missing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Montag.
         /// </summary>
         internal static string Monday {
@@ -534,15 +543,6 @@ namespace GoekeSchwarz.Website.Localization {
         internal static string Privacy {
             get {
                 return ResourceManager.GetString("Privacy", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Platzhalter. Die Datenschutzerklärung wird vor dem Livegang ergänzt..
-        /// </summary>
-        internal static string PrivacyText {
-            get {
-                return ResourceManager.GetString("PrivacyText", resourceCulture);
             }
         }
         

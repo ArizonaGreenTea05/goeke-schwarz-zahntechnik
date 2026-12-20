@@ -1,0 +1,20 @@
+{
+  "_comment": "The facts in the Impressum (/impressum/) and the privacy policy (/datenschutz/) that the company has to supply or confirm. null means: not known yet. The pages show every open point with a 'fehlt noch' or 'bitte prüfen' note, and a production build (--index) refuses to run while any is open. When the company has answered: enter the value, and remove the name from 'unconfirmed'. See issues #44 and #46.",
+  "managingDirectors": ["Kathrin Goeke", "Leon Schwarz"],
+  "registerCourt": "Amtsgericht Mönchengladbach",
+  "registerNumber": null,
+  "vatId": null,
+  "economicId": null,
+  "professionalTitle": { "de": "Zahntechnikermeisterin / Zahntechnikermeister", "en": "Zahntechnikermeisterin / Zahntechnikermeister (master dental technician)" },
+  "chamber": {
+    "name": "Handwerkskammer Düsseldorf",
+    "address": "Georg-Schulhoff-Platz 1, 40221 Düsseldorf",
+    "website": "https://www.hwk-duesseldorf.de"
+  },
+  "takesPartInConsumerArbitration": false,
+  "dataProtectionOfficer": null,
+  "contactProviders": null,
+  "inquiryRetention": null,
+  "privacyUpdated": null,
+  "unconfirmed": ["managingDirectors", "registerCourt", "professionalTitle", "chamber", "takesPartInConsumerArbitration", "dataProtectionOfficer"]
+}
