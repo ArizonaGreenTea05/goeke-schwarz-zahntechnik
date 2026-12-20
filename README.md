@@ -101,6 +101,16 @@ Every page has its own `<title>`, meta description, canonical address and link p
 - The preview picture is [`images/share.png`](src/Website/wwwroot/images/share.png) (1200 x 630), the PNG favicons and the Apple touch icon are in [`images/icons`](src/Website/wwwroot/images/icons), `favicon.ico` is in `wwwroot`. They are drawn from the logos by [`tools/generate-images`](tools/generate-images/generate.mjs); run it again after the logo or the design system favicon changes (the script says what it needs).
 - Check a page with the [Rich Results Test](https://search.google.com/test/rich-results), Facebook's Sharing Debugger or by pasting the address into a messenger.
 
+### Structured data
+
+Each page contains a `LocalBusiness` block (JSON-LD, schema.org) with the company name, address, phone, e-mail, logo and the opening hours, so search engines can show them and match the page to the Google Business Profile. The builder writes it from [`Data/contact.json`](src/Website/Data/contact.json), the same file the visible contact section is rendered from, so the hours and the address cannot drift apart. Edit them there and nowhere else.
+
+- The first e-mail address in `contact.json` is the one search engines show.
+- Profiles elsewhere (Google Business Profile, Bing Places, Apple Business Connect, LinkedIn ...) go into `sameAs` in `contact.json`, as complete `https://` addresses. It is empty until those profiles exist.
+- The fax number and the number of employees are left out until the owners confirm them.
+- The name, address and phone number must be the same on the website and in every listing (name, address, phone: "NAP").
+- Validate a deployed page with the [Rich Results Test](https://search.google.com/test/rich-results) and the [Schema Markup Validator](https://validator.schema.org/).
+
 ### robots.txt and sitemap.xml
 
 The builder writes both into the root of the output, with the final address from `--site-url` (so they cannot name a wrong domain):
