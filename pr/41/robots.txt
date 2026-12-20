@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /goeke-schwarz-zahntechnik/pr/41/pr/
-
-Sitemap: https://arizonagreentea05.github.io/goeke-schwarz-zahntechnik/pr/41/sitemap.xml
