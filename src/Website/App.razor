@@ -1,8 +1,11 @@
-@* One page with anchored sections, so there is no router: any static host can serve it from any folder. *@
+@* The home page has anchored sections; the Impressum and the privacy policy are pages of their own. There is no router:
+   the SiteBuilder renders every page in every language to a static file (Page, InitialLanguage), so any static host can
+   serve them from any folder. While developing, the app shows the home page and the legal texts in dialogs. *@
 @inject IJSRuntime JS
 @inject NavigationManager Navigation
 
 <CascadingValue Value="language">
+<CascadingValue Value="Page">
 <CascadingValue Value="rootPath" Name="RootPath">
 <CascadingValue Value="InitialLanguage is null" Name="Interactive">
     <SignetSymbol />
@@ -11,14 +14,26 @@
     <SiteHeader OnChooseLanguage="ChooseLanguageAsync" />
 
     <main id="inhalt">
-        <HeroSection />
-        <HistorySection />
-        <ServicesSection />
-        <TeamSection />
-        <ContactSection />
+        @if (Page == SitePage.LegalNotice)
+        {
+            <LegalPage Title="@Texts.LegalNotice"><LegalNoticeText /></LegalPage>
+        }
+        else if (Page == SitePage.Privacy)
+        {
+            <LegalPage Title="@Texts.Privacy"><PrivacyText /></LegalPage>
+        }
+        else
+        {
+            <HeroSection />
+            <HistorySection />
+            <ServicesSection />
+            <TeamSection />
+            <ContactSection />
+        }
     </main>
 
     <SiteFooter />
+</CascadingValue>
 </CascadingValue>
 </CascadingValue>
 </CascadingValue>
@@ -26,15 +41,18 @@
 @code {
     private Language language = Language.German;
 
-    // A page built by the SiteBuilder lies in its language's folder and needs ../ for the images. In the browser
-    // (development) there is one page and the language changes in it.
-    private string rootPath => InitialLanguage?.RootPath ?? "";
+    // A page built by the SiteBuilder lies in a folder (en/, impressum/, en/legal-notice/ …) and needs ../ for the images.
+    // In the browser (development) there is one page and the language changes in it.
+    private string rootPath => InitialLanguage is null ? "" : Page.RootPath(language);
 
     /// <summary>
     /// The language to show. Set by the SiteBuilder, which renders each language's page to HTML at build time. In the
     /// browser (development) it is not set: js/dev-language.js chose the language before the app started.
     /// </summary>
     [Parameter] public Language? InitialLanguage { get; set; }
+
+    /// <summary>The page to show. Set by the SiteBuilder; the app in the browser (development) shows the home page.</summary>
+    [Parameter] public SitePage Page { get; set; } = SitePage.Home;
 
     // Read synchronously, so the first render already uses it.
     protected override void OnInitialized() =>

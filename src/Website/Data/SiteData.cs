@@ -18,6 +18,8 @@ public static class SiteData
     private static readonly Lazy<ContactData> contact = new(() => Load("contact.json", SiteDataContext.Default.ContactData, contact => contact.Validate()));
     private static readonly Lazy<ImagesData> images = new(() => Load("images.json", SiteDataContext.Default.ImagesData, images => images.Validate()));
 
+    private static readonly Lazy<LegalData> legal = new(() => Load("legal.json", SiteDataContext.Default.LegalData, legal => legal.Validate()));
+
     private static readonly Lazy<SeoData> seo = new(() => Load("seo.json", SiteDataContext.Default.SeoData, seo => seo.Validate()));
 
     public static TeamData Team => team.Value;
@@ -28,8 +30,10 @@ public static class SiteData
 
     public static ImagesData Images => images.Value;
 
+    public static LegalData Legal => legal.Value;
+
     /// <summary>Loads and checks all files now. The app calls it at startup, so a mistake shows at once and not on first render of a section.</summary>
-    public static void Validate() => _ = (Team, Contact, Images);
+    public static void Validate() => _ = (Team, Contact, Images, Legal, Seo);
 
     private static T Load<T>(string file, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> type, Action<T> validate)
     {
@@ -198,6 +202,9 @@ public sealed record ContactData(
     /// <summary>"+492181659320" (Germany).</summary>
     public string InternationalPhone => SiteDataChecks.InternationalPhone(Phone);
 
+    /// <summary>The phone number as written for readers abroad: "02181 659320" becomes "+49 2181 659320".</summary>
+    public string InternationalPhoneDisplay => "+49 " + Phone.TrimStart('0', ' ');
+
     /// <summary>A map search for the address.</summary>
     public string MapLink => "https://www.openstreetmap.org/search?query=" + Uri.EscapeDataString($"{Street}, {PostalCode} {City}");
 
@@ -243,37 +250,60 @@ public sealed record ContactData(
     }
 }
 
+/// <summary>What search results and link previews show for a page.</summary>
 /// <param name="Title">Title of the page, shown in search results and the browser tab.</param>
 /// <param name="Description">Text under the title in search results and link previews.</param>
-/// <param name="ShareImageAlt">Description of the picture in link previews (wwwroot/images/share.png).</param>
-public sealed record SeoData(
-    LocalizedText Title,
-    LocalizedText Description,
-    LocalizedText ShareImageAlt,
-    [property: JsonPropertyName("_comment")] string? Comment = null)
+public sealed record PageSeo(LocalizedText Title, LocalizedText Description)
 {
-    internal void Validate()
+    internal void Validate(string what)
     {
-        SiteDataChecks.Required(Title, "title");
-        SiteDataChecks.Required(Description, "description");
-        SiteDataChecks.Required(ShareImageAlt, "shareImageAlt");
-        Title.Validate("title");
-        Description.Validate("description");
-        ShareImageAlt.Validate("shareImageAlt");
+        SiteDataChecks.Required(Title, $"{what}title");
+        SiteDataChecks.Required(Description, $"{what}description");
+        Title.Validate($"{what}title");
+        Description.Validate($"{what}description");
 
         // Search engines cut longer texts off.
         foreach (var language in Language.All)
         {
             if (Title.For(language).Length > 70)
             {
-                throw new InvalidOperationException($"title ({language.Code}) has {Title.For(language).Length} characters; search results show about 60");
+                throw new InvalidOperationException($"{what}title ({language.Code}) has {Title.For(language).Length} characters; search results show about 60");
             }
 
             if (Description.For(language).Length > 160)
             {
-                throw new InvalidOperationException($"description ({language.Code}) has {Description.For(language).Length} characters; search results show about 155");
+                throw new InvalidOperationException($"{what}description ({language.Code}) has {Description.For(language).Length} characters; search results show about 155");
             }
         }
+    }
+}
+
+/// <param name="Title">Title of the home page, shown in search results and the browser tab.</param>
+/// <param name="Description">Text under the title in search results and link previews.</param>
+/// <param name="ShareImageAlt">Description of the picture in link previews (wwwroot/images/share.png).</param>
+/// <param name="LegalNotice">Title and description of the Impressum.</param>
+/// <param name="Privacy">Title and description of the privacy policy.</param>
+public sealed record SeoData(
+    LocalizedText Title,
+    LocalizedText Description,
+    LocalizedText ShareImageAlt,
+    PageSeo LegalNotice,
+    PageSeo Privacy,
+    [property: JsonPropertyName("_comment")] string? Comment = null)
+{
+    /// <summary>Title and description of a page.</summary>
+    public PageSeo For(SitePage page) =>
+        page == SitePage.LegalNotice ? LegalNotice : page == SitePage.Privacy ? Privacy : new PageSeo(Title, Description);
+
+    internal void Validate()
+    {
+        new PageSeo(Title, Description).Validate("");
+        SiteDataChecks.Required(ShareImageAlt, "shareImageAlt");
+        ShareImageAlt.Validate("shareImageAlt");
+        SiteDataChecks.Required(LegalNotice, "legalNotice");
+        SiteDataChecks.Required(Privacy, "privacy");
+        LegalNotice.Validate("legalNotice, ");
+        Privacy.Validate("privacy, ");
     }
 }
 
@@ -355,6 +385,109 @@ public sealed record ImagesData(
     }
 }
 
+/// <summary>The chamber the company belongs to (Impressum, § 5 (1) 6 DDG).</summary>
+public sealed record Chamber(string Name, string Address, string Website);
+
+/// <summary>A person or office to contact, such as the data protection officer.</summary>
+public sealed record ContactPerson(string Name, string Email);
+
+/// <summary>
+/// The facts of the Impressum and the privacy policy that the company has to supply or confirm. A missing value
+/// (<c>null</c>) or a name in <see cref="Unconfirmed"/> is an open point: the page marks it, and a production build
+/// refuses to run while any is open.
+/// </summary>
+/// <param name="ManagingDirectors">Authorised representatives, as registered.</param>
+/// <param name="RegisterCourt">Such as "Amtsgericht Mönchengladbach".</param>
+/// <param name="RegisterNumber">Such as "HRB 12345".</param>
+/// <param name="VatId">Umsatzsteuer-Identifikationsnummer, such as "DE123456789".</param>
+/// <param name="EconomicId">Wirtschafts-Identifikationsnummer, only if the company has no VAT ID.</param>
+/// <param name="ProfessionalTitle">Legal professional title, as entered in the Handwerksrolle.</param>
+/// <param name="TakesPartInConsumerArbitration">Whether the company takes part in dispute resolution before a consumer arbitration board (§ 36 VSBG).</param>
+/// <param name="DataProtectionOfficer">null: none is appointed. Confirm that by removing the name from <see cref="Unconfirmed"/>.</param>
+/// <param name="ContactProviders">Who runs e-mail, phone and IT for the company, as the privacy policy names them.</param>
+/// <param name="InquiryRetention">How long an inquiry is kept after it is closed, such as { "de": "sechs Monate", "en": "six months" }.</param>
+/// <param name="PrivacyUpdated">When the privacy policy was last checked, such as { "de": "Januar 2027", "en": "January 2027" }.</param>
+/// <param name="Unconfirmed">Names of the properties above whose value is a guess the company still has to confirm.</param>
+public sealed record LegalData(
+    IReadOnlyList<string> ManagingDirectors,
+    string? RegisterCourt,
+    string? RegisterNumber,
+    string? VatId,
+    string? EconomicId,
+    LocalizedText? ProfessionalTitle,
+    Chamber? Chamber,
+    bool? TakesPartInConsumerArbitration,
+    ContactPerson? DataProtectionOfficer,
+    LocalizedText? ContactProviders,
+    LocalizedText? InquiryRetention,
+    LocalizedText? PrivacyUpdated,
+    IReadOnlyList<string> Unconfirmed,
+    [property: JsonPropertyName("_comment")] string? Comment = null)
+{
+    /// <summary>The names of the properties the company can be asked about.</summary>
+    public static readonly IReadOnlyList<string> Facts =
+    [
+        "managingDirectors", "registerCourt", "registerNumber", "vatId", "professionalTitle", "chamber",
+        "takesPartInConsumerArbitration", "dataProtectionOfficer", "contactProviders", "inquiryRetention", "privacyUpdated",
+    ];
+
+    /// <summary>A value that is still missing: the page shows "fehlt noch" in its place.</summary>
+    public bool IsMissing(string fact) => fact switch
+    {
+        "managingDirectors" => ManagingDirectors.Count == 0,
+        "registerCourt" => RegisterCourt is null,
+        "registerNumber" => RegisterNumber is null,
+        "vatId" => VatId is null && EconomicId is null,
+        "professionalTitle" => ProfessionalTitle is null,
+        "chamber" => Chamber is null,
+        "takesPartInConsumerArbitration" => TakesPartInConsumerArbitration is null,
+        "dataProtectionOfficer" => false,
+        "contactProviders" => ContactProviders is null,
+        "inquiryRetention" => InquiryRetention is null,
+        "privacyUpdated" => PrivacyUpdated is null,
+        _ => throw new ArgumentException($"\"{fact}\" is not a fact of legal.json", nameof(fact)),
+    };
+
+    /// <summary>A value that is there but not confirmed: the page shows "bitte prüfen" beside it.</summary>
+    public bool NeedsCheck(string fact) => !IsMissing(fact) && Unconfirmed.Contains(fact);
+
+    /// <summary>Everything the company still has to supply or confirm, for the message of a production build.</summary>
+    public IEnumerable<string> OpenPoints =>
+        Facts.Where(IsMissing).Select(fact => $"{fact} (missing)").Concat(Facts.Where(NeedsCheck).Select(fact => $"{fact} (unconfirmed)"));
+
+    internal void Validate()
+    {
+        SiteDataChecks.Required(ManagingDirectors, "managingDirectors");
+        SiteDataChecks.Required(Unconfirmed, "unconfirmed");
+        ProfessionalTitle?.Validate("professionalTitle");
+        ContactProviders?.Validate("contactProviders");
+        InquiryRetention?.Validate("inquiryRetention");
+        PrivacyUpdated?.Validate("privacyUpdated");
+        var unknown = Unconfirmed.FirstOrDefault(fact => !Facts.Contains(fact));
+        if (unknown is not null)
+        {
+            throw new InvalidOperationException($"unconfirmed: \"{unknown}\" is not one of {string.Join(", ", Facts)}");
+        }
+
+        if (Chamber is not null && (string.IsNullOrWhiteSpace(Chamber.Name) || string.IsNullOrWhiteSpace(Chamber.Address)
+            || !Uri.TryCreate(Chamber.Website, UriKind.Absolute, out var website) || website.Scheme != Uri.UriSchemeHttps))
+        {
+            throw new InvalidOperationException("chamber needs a name, an address and a website (a complete https:// address)");
+        }
+
+        // The page says the company does not take part. Taking part means naming the arbitration board (§ 36 (1) 2 VSBG).
+        if (TakesPartInConsumerArbitration is true)
+        {
+            throw new InvalidOperationException("takesPartInConsumerArbitration: true needs the name and address of the arbitration board on the page: add them to Components/LegalNoticeText.razor and remove this check");
+        }
+
+        if (DataProtectionOfficer is not null && (string.IsNullOrWhiteSpace(DataProtectionOfficer.Name) || !DataProtectionOfficer.Email.Contains('@')))
+        {
+            throw new InvalidOperationException("dataProtectionOfficer needs a name and an e-mail address");
+        }
+    }
+}
+
 internal static class SiteDataChecks
 {
     /// <summary>A property the JSON file has to contain: the serializer leaves a missing one null.</summary>
@@ -409,4 +542,5 @@ internal static class SiteDataChecks
 [JsonSerializable(typeof(ContactData))]
 [JsonSerializable(typeof(ImagesData))]
 [JsonSerializable(typeof(SeoData))]
+[JsonSerializable(typeof(LegalData))]
 internal sealed partial class SiteDataContext : JsonSerializerContext;

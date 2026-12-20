@@ -1,0 +1,6 @@
+@using GoekeSchwarz.Website.Data
+@* The chamber of Data/legal.json in one line: name, address, website. *@
+@if (SiteData.Legal.Chamber is { } chamber)
+{
+    @chamber.Name<text>, </text>@chamber.Address<text>, </text><a href="@chamber.Website">@chamber.Website.Replace("https://", "").TrimEnd('/')</a>
+}

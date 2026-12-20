@@ -1,0 +1,17 @@
+@inherits LocalizedComponent
+@using GoekeSchwarz.Website.Data
+@* Marks a fact of Data/legal.json the company has not supplied ("fehlt noch") or not confirmed ("bitte prüfen"). *@
+
+@if (SiteData.Legal.IsMissing(Fact))
+{
+    <span class="pruefen">@Texts.Missing</span>
+}
+else if (SiteData.Legal.NeedsCheck(Fact))
+{
+    <span class="pruefen">@Texts.PleaseCheck</span>
+}
+
+@code {
+    /// <summary>The property's name in legal.json, such as "registerNumber".</summary>
+    [Parameter, EditorRequired] public string Fact { get; set; } = "";
+}

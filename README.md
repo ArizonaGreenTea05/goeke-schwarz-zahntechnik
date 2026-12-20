@@ -33,6 +33,8 @@ The team, the contact data and the photos are in JSON files in [`src/Website/Dat
 | [`team.json`](src/Website/Data/team.json) | The people: `leadership` (with role, qualification and biography) and `staff`. A person with a `portrait` shows that photo, everyone else their initials. Add, remove or reorder entries freely |
 | [`contact.json`](src/Website/Data/contact.json) | Company name, address, phone, fax, office hours and e-mail addresses. `faxNeedsCheck` shows the "please check" note |
 | [`images.json`](src/Website/Data/images.json) | Every photo except the portraits |
+| [`legal.json`](src/Website/Data/legal.json) | The facts of the Impressum and the privacy policy the company has to supply or confirm (see *Impressum and privacy policy*) |
+| [`seo.json`](src/Website/Data/seo.json) | Title and description of each page in search results (see *Search results and link previews*) |
 
 - A text that differs by language is written `{ "de": "…", "en": "…" }`. Both languages are required.
 - Days of the week are English names (`"Monday"`), times are `"H:mm"`. The website writes the day names and the hours in the visitor's language.
@@ -84,6 +86,21 @@ dotnet run --project tools/SiteBuilder -c Release -- publish --site-url https://
 
 Upload the content of `publish` to any static host. All URLs on the pages are relative, so it works at a domain root or in any subfolder without changes. `--site-url` is the address the site will have; it is only used where search engines require absolute addresses (see below). Do not upload the output of a plain `dotnet publish`: it is the development app, with no content in its HTML.
 
+### Impressum and privacy policy
+
+Both are pages of their own, linked from the footer of every page and readable without JavaScript:
+
+| Page | German | English |
+| --- | --- | --- |
+| Impressum (§ 5 DDG) | `/impressum/` | `/en/legal-notice/` |
+| Privacy policy (Art. 13 GDPR) | `/datenschutz/` | `/en/privacy/` |
+
+- The texts are in [`LegalNoticeText.razor`](src/Website/Components/LegalNoticeText.razor) and [`PrivacyText.razor`](src/Website/Components/PrivacyText.razor), German and English in one file each. German is binding; the English page says so. The research behind them is in issues #10 and #11.
+- The facts come from `contact.json` (address, phone, e-mail) and [`legal.json`](src/Website/Data/legal.json) (managing directors, register, VAT ID, chamber, data protection officer, providers, retention, date). A value that is `null` shows **fehlt noch** on the page, a name listed in `unconfirmed` shows **bitte prüfen**. When the company has answered, enter the value and remove the name from `unconfirmed` (#44, #46).
+- **A production build refuses to run while any point is open** (`--index` with a real `--site-url`; the localhost build of the Lighthouse check is not affected), and names the open points. So the site cannot be listed by search engines with an incomplete Impressum.
+- Update the privacy policy whenever the site adds a form, an embed, analytics, another external service or another host, and set `privacyUpdated`.
+- While developing (`dotnet run`) there is only the home page, so the footer opens the same texts in dialogs.
+
 ### Static pages instead of an app
 
 Decision: the Blazor project stays the place where the page is built from components, but the **published site is static HTML without the .NET runtime**. A Blazor WebAssembly app alone sends only a "loading" placeholder; the texts appear after several megabytes of runtime have downloaded and started. Search engines, link previews and AI crawlers often do not wait for that, and visitors on a slow connection see nothing for seconds. Rendering the same components to HTML at build time gives the finished page at once. Everything the page does in the browser (menu, dialogs, the logo animation) is plain JavaScript in the design system, so the app would only draw what is already there; it is therefore not shipped. The alternatives were a Blazor Web App with static server rendering (needs a server) and a separate static site generator (a second implementation of the page next to the components).
@@ -91,12 +108,12 @@ Decision: the Blazor project stays the place where the page is built from compon
 [`tools/SiteBuilder`](tools/SiteBuilder) builds the site in one step:
 
 1. Copies `src/Website/wwwroot` (CSS, fonts, images, scripts and the design system) into the output folder. The output folder is emptied first; the builder refuses to empty the repository.
-2. For each language, renders the real `App` component with Blazor's `HtmlRenderer` into the page template [`wwwroot/index.html`](src/Website/wwwroot/index.html) (between its `<!--prerender-->` markers), so the page is the one the components produce and cannot drift from them. German becomes `index.html`, English `en/index.html`.
+2. For each page in [`SitePage`](src/Website/SitePage.cs) (home, Impressum, privacy policy) and each language, renders the real `App` component with Blazor's `HtmlRenderer` into the page template [`wwwroot/index.html`](src/Website/wwwroot/index.html) (between its `<!--prerender-->` markers), so the page is the one the components produce and cannot drift from them. The German home page becomes `index.html`, the English one `en/index.html`, the Impressum `impressum/index.html` and `en/legal-notice/index.html`, and so on.
 3. Removes the parts of the template marked `<!--wasm-->`: they exist only for the development app.
 
 The raw HTML (no JavaScript) contains all texts: headings, services, history, team and contact. Check it with *View source* or `curl`, and with *URL Inspection > View crawled page* in Search Console.
 
-Components must therefore not need JavaScript or the browser to render: they are rendered once at build time. `App.InitialLanguage` is how the build chooses the language; a component that needs an address of a file in `wwwroot` (an image) writes it with `Asset(...)`, because the English page lies in a subfolder and needs `../`. Keep all addresses relative, without a leading slash and without a `<base>` element, so the site works in any folder, such as the pull request previews.
+Components must therefore not need JavaScript or the browser to render: they are rendered once at build time. `App.InitialLanguage` and `App.Page` are how the build chooses the language and the page; a component that needs an address of a file in `wwwroot` (an image) writes it with `Asset(...)`, a link to a section of the home page with `HomeLink(...)` and a link to another page with `PageLink(...)`, because most pages lie in subfolders and need `../`. Keep all addresses relative, without a leading slash and without a `<base>` element, so the site works in any folder, such as the pull request previews.
 
 `dotnet run --project src/Website` is the development app: it runs in the browser with hot reload, shows a loading placeholder until it has started, and switches the language in place instead of opening the other page.
 
@@ -141,16 +158,16 @@ Re-measure with PageSpeed Insights on the real address after go-live and add rea
 
 ### Search results and link previews
 
-Every page has its own `<title>`, meta description, canonical address and link preview tags (Open Graph and X/Twitter), written by the builder per language:
+Every page (in every language) has its own `<title>`, meta description, canonical address and link preview tags (Open Graph and X/Twitter), written by the builder per language:
 
-- The title and description are texts in [`Data/seo.json`](src/Website/Data/seo.json) (German and English). Keep the title around 50-60 and the description around 150 characters; the build refuses more than 70 and 160.
+- The title and description are texts in [`Data/seo.json`](src/Website/Data/seo.json) (German and English, one pair per page). Keep the title around 50-60 and the description around 150 characters; the build refuses more than 70 and 160.
 - `canonical`, `og:url`, `og:image` and `twitter:image` must be absolute addresses, so they are built from `--site-url` and left out without it (see *Languages*). Never write the domain into a file by hand.
 - The preview picture is [`images/share.png`](src/Website/wwwroot/images/share.png) (1200 x 630), the PNG favicons and the Apple touch icon are in [`images/icons`](src/Website/wwwroot/images/icons), `favicon.ico` is in `wwwroot`. They are drawn from the logos by [`tools/generate-images`](tools/generate-images/generate.mjs); run it again after the logo or the design system favicon changes (the script says what it needs).
 - Check a page with the [Rich Results Test](https://search.google.com/test/rich-results), Facebook's Sharing Debugger or by pasting the address into a messenger.
 
 ### Structured data
 
-Each page contains a `LocalBusiness` block (JSON-LD, schema.org) with the company name, address, phone, e-mail, logo and the opening hours, so search engines can show them and match the page to the Google Business Profile. The builder writes it from [`Data/contact.json`](src/Website/Data/contact.json), the same file the visible contact section is rendered from, so the hours and the address cannot drift apart. Edit them there and nowhere else.
+The home page contains a `LocalBusiness` block (JSON-LD, schema.org) with the company name, address, phone, e-mail, logo and the opening hours, so search engines can show them and match the page to the Google Business Profile. The builder writes it from [`Data/contact.json`](src/Website/Data/contact.json), the same file the visible contact section is rendered from, so the hours and the address cannot drift apart. Edit them there and nowhere else.
 
 - The first e-mail address in `contact.json` is the one search engines show.
 - Profiles elsewhere (Google Business Profile, Bing Places, Apple Business Connect, LinkedIn ...) go into `sameAs` in `contact.json`, as complete `https://` addresses. It is empty until those profiles exist.
@@ -163,12 +180,12 @@ Each page contains a `LocalBusiness` block (JSON-LD, schema.org) with the compan
 The builder writes both into the root of the output, with the final address from `--site-url` (so they cannot name a wrong domain):
 
 - [`robots.txt`](https://www.robotstxt.org/) allows crawling and names the sitemap. Whether a page is listed is decided by its robots meta tag (`noindex` until go-live, see *Indexing*), which a crawler can only read if it may fetch the page, so crawling is not blocked. Only `/pr/` (the previews) is disallowed.
-- `sitemap.xml` lists the page of each language, and each entry names all the language versions with `xhtml:link` (`hreflang`). Without `--site-url` no sitemap is written, as its addresses must be absolute.
+- `sitemap.xml` lists every page in each language, and each entry names all the language versions with `xhtml:link` (`hreflang`). Without `--site-url` no sitemap is written, as its addresses must be absolute.
 - Both files are copied to the root of the `gh-pages` branch with the rest of a release, so they are served at the domain root. Submit the sitemap in Search Console and Bing Webmaster Tools after go-live.
 
 ### Indexing
 
-Every page says `noindex`, so search engines do not list development builds, pull request previews or the github.io address. A production build removes it: add `--index` to the build command. The Pages workflow does that for the release, but only once the repository variable `ALLOW_INDEXING` is `true` (*Settings > Secrets and variables > Actions > Variables*). Set it at go-live, after the legal pages, the real photos and the custom domain are done, then check the page with *URL Inspection* in Search Console. Previews keep `noindex` whatever the variable says.
+Every page says `noindex`, so search engines do not list development builds, pull request previews or the github.io address. A production build removes it: add `--index` to the build command. The Pages workflow does that for the release, but only once the repository variable `ALLOW_INDEXING` is `true` (*Settings > Secrets and variables > Actions > Variables*). Set it at go-live, after the legal pages (the build refuses while `legal.json` has open points), the real photos and the custom domain are done, then check the page with *URL Inspection* in Search Console. Previews keep `noindex` whatever the variable says.
 
 ### Custom domain
 

@@ -1,5 +1,5 @@
 {
-  "_comment": "What search engines and link previews show for each language's page. title: about 50-60 characters, description: about 150 (the build refuses more than 70 and 160). The company name is in contact.json.",
+  "_comment": "What search engines and link previews show for each language's home page; legalNotice and privacy are the same for the Impressum and the privacy policy. title: about 50-60 characters, description: about 150 (the build refuses more than 70 and 160). The company name is in contact.json.",
   "title": {
     "de": "Zahntechnik in Grevenbroich | Goeke & Schwarz Zahntechnik",
     "en": "Dental Laboratory Grevenbroich | Goeke & Schwarz Zahntechnik"
@@ -11,5 +11,25 @@
   "shareImageAlt": {
     "de": "Logo von Goeke & Schwarz Zahntechnik: ein Zahn aus Dreiecken über dem Firmennamen",
     "en": "Logo of Goeke & Schwarz Zahntechnik: a tooth made of triangles above the company name"
+  },
+  "legalNotice": {
+    "title": {
+      "de": "Impressum | Goeke & Schwarz Zahntechnik",
+      "en": "Legal Notice | Goeke & Schwarz Zahntechnik"
+    },
+    "description": {
+      "de": "Impressum der Goeke & Schwarz Zahntechnik GmbH, Grevenbroich: Anschrift, Geschäftsführung, Kontakt, Registereintrag und berufsrechtliche Angaben.",
+      "en": "Legal notice of Goeke & Schwarz Zahntechnik GmbH, Grevenbroich: address, managing directors, contact, commercial register and professional regulations."
+    }
+  },
+  "privacy": {
+    "title": {
+      "de": "Datenschutz | Goeke & Schwarz Zahntechnik",
+      "en": "Privacy Policy | Goeke & Schwarz Zahntechnik"
+    },
+    "description": {
+      "de": "Datenschutzerklärung der Goeke & Schwarz Zahntechnik GmbH: welche Daten beim Besuch der Website und bei einer Anfrage verarbeitet werden und Ihre Rechte.",
+      "en": "Privacy policy of Goeke & Schwarz Zahntechnik GmbH: what data is processed when you visit the website or contact us, and your rights."
+    }
   }
 }

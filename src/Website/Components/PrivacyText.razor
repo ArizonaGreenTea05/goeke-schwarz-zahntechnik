@@ -1,0 +1,160 @@
+@inherits LocalizedComponent
+@using GoekeSchwarz.Website.Data
+@* The privacy policy (Art. 13 GDPR), from the draft in issue #11. The facts come from Data/contact.json and Data/legal.json.
+   German is the binding version; the English one is a translation. Update both whenever the site adds a form, an
+   embed, analytics or another external service, or moves to another host (section 3). *@
+@{
+    var contact = SiteData.Contact;
+    var legal = SiteData.Legal;
+    var directors = string.Join(", ", legal.ManagingDirectors);
+    var officer = legal.DataProtectionOfficer;
+}
+
+@if (Current == Language.German)
+{
+    <h2>1. Verantwortliche Stelle</h2>
+    <p>
+        @contact.Company<br />@contact.Street<br />@contact.PostalCode @contact.City<br />
+        Vertreten durch die Geschäftsführung: @directors<br />
+        Telefon: <a href="@contact.PhoneLink">@contact.Phone</a><br />
+        E-Mail: <a href="mailto:@contact.PublicEmail">@contact.PublicEmail</a>
+    </p>
+
+    <h2>2. Kontakt zum Datenschutz</h2>
+    @if (officer is not null)
+    {
+        <p>Unsere Datenschutzbeauftragte bzw. unseren Datenschutzbeauftragten erreichen Sie unter: @officer.Name, <a href="mailto:@officer.Email">@officer.Email</a> <LegalCheck Fact="dataProtectionOfficer" /></p>
+    }
+    else
+    {
+        <p>Wir haben keine Datenschutzbeauftragte und keinen Datenschutzbeauftragten benannt. Fragen zum Datenschutz richten Sie bitte an die oben genannten Kontaktdaten. <LegalCheck Fact="dataProtectionOfficer" /></p>
+    }
+
+    <h2>3. Aufruf der Website</h2>
+    <p>Wir stellen diese Website über GitHub Pages bereit. Anbieter sind die GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA, und die GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Niederlande.</p>
+    <ul class="liste">
+        <li><strong>Daten:</strong> Beim Aufruf übermittelt Ihr Browser technisch notwendige Verbindungsdaten, insbesondere Ihre IP-Adresse. GitHub protokolliert und speichert die IP-Adresse nach eigenen Angaben aus Sicherheitsgründen. Wir selbst haben keinen Zugriff auf diese Protokolle.</li>
+        <li><strong>Zweck:</strong> Auslieferung und Sicherheit der Website</li>
+        <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist, die Website sicher und zuverlässig bereitzustellen.</li>
+        <li><strong>Speicherdauer:</strong> GitHub speichert die Daten, solange dies für die Sicherheit des Dienstes und zur Erfüllung rechtlicher Pflichten erforderlich ist. Näheres steht in der <a href="@GitHubPrivacy">Datenschutzerklärung von GitHub</a>.</li>
+        <li><strong>Übermittlung in die USA:</strong> GitHub ist nach eigenen Angaben unter dem EU-U.S. Data Privacy Framework zertifiziert. Dafür gilt der Angemessenheitsbeschluss der Europäischen Kommission vom 10. Juli 2023 (Art. 45 DSGVO). Für Übermittlungen ohne Angemessenheitsbeschluss verwendet GitHub nach eigenen Angaben in der Regel die <a href="@ContractualClauses">Standardvertragsklauseln der Kommission</a> (Art. 46 Abs. 2 lit. c DSGVO).</li>
+    </ul>
+
+    <h2>4. Kontaktaufnahme</h2>
+    <p>Wenn Sie uns per E-Mail, Telefon, Fax oder Post kontaktieren:</p>
+    <ul class="liste">
+        <li><strong>Daten:</strong> Ihre Kontaktdaten und der Inhalt Ihrer Anfrage</li>
+        <li><strong>Zweck:</strong> Bearbeitung Ihres Anliegens</li>
+        <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO, wenn es um einen Vertrag oder dessen Anbahnung geht. Sonst Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist, Ihre Anfrage zu beantworten.</li>
+        <li><strong>Empfänger:</strong> @legal.ContactProviders?.For(Current) <LegalCheck Fact="contactProviders" /> als Auftragsverarbeiter, bei Abrechnungs- und Buchhaltungsfragen gegebenenfalls unser Steuerbüro</li>
+        <li><strong>Speicherdauer:</strong> Wir löschen Ihre Anfrage @legal.InquiryRetention?.For(Current) <LegalCheck Fact="inquiryRetention" /> nach ihrem Abschluss. Gelten gesetzliche Aufbewahrungsfristen, bewahren wir die Unterlagen so lange auf (je nach Art 6, 8 oder 10 Jahre, § 257 HGB, § 147 AO).</li>
+    </ul>
+    <p>Bitte senden Sie uns keine Gesundheits- oder Patientendaten per unverschlüsselter E-Mail.</p>
+
+    <h2>5. Cookies, Analyse und Schriften</h2>
+    <p>Diese Website setzt keine Cookies und nutzt keine Analyse- oder Werbedienste. Die Schriften werden zusammen mit der Website ausgeliefert; dabei werden keine Daten an Google übertragen.</p>
+    <p>Wenn Sie mit den Links „DE“ und „EN“ die Sprache wählen, speichert die Website Ihre Wahl im lokalen Speicher Ihres Browsers (localStorage), damit beim nächsten Besuch die gewählte Sprache erscheint. Die Angabe verlässt Ihr Gerät nicht. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG: Die Speicherung ist unbedingt erforderlich, damit die von Ihnen gewünschte Spracheinstellung erhalten bleibt. Sie können die Angabe jederzeit in den Einstellungen Ihres Browsers löschen.</p>
+
+    <h2>6. Link zur Karte</h2>
+    <p>„@Texts.ViewMap“ ist ein einfacher Link zu openstreetmap.org, einem Angebot der OpenStreetMap Foundation (Großbritannien). Erst wenn Sie ihn anklicken, erhält der Anbieter Daten wie Ihre IP-Adresse. Dann gilt dessen Datenschutzerklärung.</p>
+
+    <h2>7. Ihre Rechte</h2>
+    <p>Unter den gesetzlichen Voraussetzungen haben Sie das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Wenden Sie sich dazu an die oben genannten Kontaktdaten.</p>
+
+    <h2>8. Widerspruchsrecht</h2>
+    <div class="rechtstext-kasten">
+        <p><strong>Sie können der Verarbeitung Ihrer Daten, die auf Art. 6 Abs. 1 lit. f DSGVO beruht, jederzeit aus Gründen widersprechen, die sich aus Ihrer besonderen Situation ergeben (Art. 21 DSGVO).</strong> Wir verarbeiten diese Daten dann nicht mehr, es sei denn, wir können zwingende schutzwürdige Gründe nachweisen, die Ihre Interessen, Rechte und Freiheiten überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen. Eine E-Mail an <a href="mailto:@contact.PublicEmail">@contact.PublicEmail</a> genügt.</p>
+    </div>
+
+    <h2>9. Beschwerderecht</h2>
+    <p>Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), zum Beispiel bei der für uns zuständigen Behörde:</p>
+    <p>
+        Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen<br />
+        Kavalleriestr. 2–4, 40213 Düsseldorf<br />
+        Telefon: 0211 38424-0<br />
+        E-Mail: <a href="mailto:poststelle@ldi.nrw.de">poststelle@ldi.nrw.de</a><br />
+        <a href="@Ldi">www.ldi.nrw.de</a>
+    </p>
+
+    <h2>10. Bereitstellung der Daten und automatisierte Entscheidungen</h2>
+    <p>Sie sind weder gesetzlich noch vertraglich verpflichtet, uns über diese Website Daten bereitzustellen. Ohne die Verbindungsdaten kann die Website jedoch nicht angezeigt werden, und ohne Ihre Angaben können wir Anfragen nicht beantworten. Eine automatisierte Entscheidungsfindung einschließlich Profiling findet nicht statt.</p>
+
+    <p>Stand: @legal.PrivacyUpdated?.For(Current) <LegalCheck Fact="privacyUpdated" /></p>
+}
+else
+{
+    <h2>1. Controller</h2>
+    <p>
+        @contact.Company<br />@contact.Street<br />@contact.PostalCode @contact.City, Germany<br />
+        Represented by the managing directors: @directors<br />
+        Phone: <a href="@contact.PhoneLink">@contact.InternationalPhoneDisplay</a><br />
+        E-mail: <a href="mailto:@contact.PublicEmail">@contact.PublicEmail</a>
+    </p>
+
+    <h2>2. Data protection contact</h2>
+    @if (officer is not null)
+    {
+        <p>You can reach our data protection officer at: @officer.Name, <a href="mailto:@officer.Email">@officer.Email</a> <LegalCheck Fact="dataProtectionOfficer" /></p>
+    }
+    else
+    {
+        <p>We have not appointed a data protection officer. Please send questions about data protection to the contact details above. <LegalCheck Fact="dataProtectionOfficer" /></p>
+    }
+
+    <h2>3. Visiting the website</h2>
+    <p>This website is provided through GitHub Pages. The providers are GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA, and GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Netherlands.</p>
+    <ul class="liste">
+        <li><strong>Data:</strong> When you visit the website, your browser transmits the connection data that is technically necessary, in particular your IP address. According to GitHub, it logs and stores the IP address for security reasons. We have no access to these logs ourselves.</li>
+        <li><strong>Purpose:</strong> delivering the website and keeping it secure</li>
+        <li><strong>Legal basis:</strong> Art. 6(1)(f) GDPR. Our legitimate interest is to provide the website securely and reliably.</li>
+        <li><strong>Retention:</strong> GitHub stores the data for as long as necessary for the security of the service and to meet legal obligations. Details are in <a href="@GitHubPrivacy">GitHub's privacy statement</a>.</li>
+        <li><strong>Transfer to the USA:</strong> According to GitHub, it is certified under the EU-U.S. Data Privacy Framework, which is covered by the European Commission's adequacy decision of 10 July 2023 (Art. 45 GDPR). For transfers without an adequacy decision, GitHub states that it generally uses the <a href="@ContractualClauses">Commission's standard contractual clauses</a> (Art. 46(2)(c) GDPR).</li>
+    </ul>
+
+    <h2>4. Contacting us</h2>
+    <p>When you contact us by e-mail, phone, fax or post:</p>
+    <ul class="liste">
+        <li><strong>Data:</strong> your contact details and the content of your enquiry</li>
+        <li><strong>Purpose:</strong> handling your enquiry</li>
+        <li><strong>Legal basis:</strong> Art. 6(1)(b) GDPR where it concerns a contract or steps prior to one; otherwise Art. 6(1)(f) GDPR, our legitimate interest being to answer your enquiry.</li>
+        <li><strong>Recipients:</strong> @legal.ContactProviders?.For(Current) <LegalCheck Fact="contactProviders" /> as processors, and for billing and accounting matters our tax adviser where necessary</li>
+        <li><strong>Retention:</strong> We delete your enquiry @legal.InquiryRetention?.For(Current) <LegalCheck Fact="inquiryRetention" /> after it has been closed. Where statutory retention periods apply, we keep the documents for that long (6, 8 or 10 years depending on their type, § 257 HGB, § 147 AO).</li>
+    </ul>
+    <p>Please do not send us health or patient data by unencrypted e-mail.</p>
+
+    <h2>5. Cookies, analytics and fonts</h2>
+    <p>This website sets no cookies and uses no analytics or advertising services. The fonts are delivered with the website; no data is sent to Google.</p>
+    <p>When you choose a language with the "DE" and "EN" links, the website stores your choice in your browser's local storage (localStorage), so that your next visit shows the language you chose. This information does not leave your device. The legal basis is § 25(2) no. 2 TDDDG: storing it is strictly necessary to keep the language setting you asked for. You can delete it at any time in your browser settings.</p>
+
+    <h2>6. Link to the map</h2>
+    <p>"@Texts.ViewMap" is a plain link to openstreetmap.org, a service of the OpenStreetMap Foundation (United Kingdom). The provider receives data such as your IP address only when you click it; its privacy policy then applies.</p>
+
+    <h2>7. Your rights</h2>
+    <p>Under the statutory conditions you have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18) and data portability (Art. 20). Please use the contact details above.</p>
+
+    <h2>8. Right to object</h2>
+    <div class="rechtstext-kasten">
+        <p><strong>You may object at any time, on grounds relating to your particular situation, to the processing of your data based on Art. 6(1)(f) GDPR (Art. 21 GDPR).</strong> We will then no longer process this data unless we can demonstrate compelling legitimate grounds that override your interests, rights and freedoms, or the processing serves the establishment, exercise or defence of legal claims. An e-mail to <a href="mailto:@contact.PublicEmail">@contact.PublicEmail</a> is enough.</p>
+    </div>
+
+    <h2>9. Right to lodge a complaint</h2>
+    <p>You can lodge a complaint with a data protection supervisory authority (Art. 77 GDPR), for example the authority responsible for us:</p>
+    <p>
+        Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen<br />
+        Kavalleriestr. 2–4, 40213 Düsseldorf, Germany<br />
+        Phone: +49 211 38424-0<br />
+        E-mail: <a href="mailto:poststelle@ldi.nrw.de">poststelle@ldi.nrw.de</a><br />
+        <a href="@Ldi">www.ldi.nrw.de</a>
+    </p>
+
+    <h2>10. Providing data and automated decisions</h2>
+    <p>You are under no statutory or contractual obligation to provide us with data through this website. Without the connection data, however, the website cannot be displayed, and without your details we cannot answer enquiries. There is no automated decision-making, including profiling.</p>
+
+    <p>Last updated: @legal.PrivacyUpdated?.For(Current) <LegalCheck Fact="privacyUpdated" /></p>
+}
+
+@code {
+    private const string GitHubPrivacy = "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement";
+    private const string ContractualClauses = "https://eur-lex.europa.eu/eli/dec_impl/2021/914/oj";
+    private const string Ldi = "https://www.ldi.nrw.de";
+}

@@ -4,19 +4,36 @@
     <div class="breite">
         <Logo />
         <ul>
-            <li><button type="button" data-dialog="impressum">@Texts.LegalNotice</button></li>
-            <li><button type="button" data-dialog="datenschutz">@Texts.Privacy</button></li>
+            @if (Interactive)
+            {
+                @* While developing there is only the home page: the texts open in dialogs. *@
+                <li><button type="button" data-dialog="impressum">@Texts.LegalNotice</button></li>
+                <li><button type="button" data-dialog="datenschutz">@Texts.Privacy</button></li>
+            }
+            else
+            {
+                @* The published site has a page for each, reachable from every page in one click (§ 5 DDG, Art. 12 GDPR). *@
+                <li><a href="@PageLink(SitePage.LegalNotice)" aria-current="@Here(SitePage.LegalNotice)">@Texts.LegalNotice</a></li>
+                <li><a href="@PageLink(SitePage.Privacy)" aria-current="@Here(SitePage.Privacy)">@Texts.Privacy</a></li>
+            }
         </ul>
     </div>
 </footer>
 
-<dialog class="dialog" id="impressum" aria-labelledby="impressum-titel">
-    <h2 id="impressum-titel">@Texts.LegalNotice</h2>
-    <p>@Texts.LegalNoticeText</p>
-    <form method="dialog"><button class="knopf voll">@Texts.Close</button></form>
-</dialog>
-<dialog class="dialog" id="datenschutz" aria-labelledby="datenschutz-titel">
-    <h2 id="datenschutz-titel">@Texts.Privacy</h2>
-    <p>@Texts.PrivacyText</p>
-    <form method="dialog"><button class="knopf voll">@Texts.Close</button></form>
-</dialog>
+@if (Interactive)
+{
+    <dialog class="dialog rechtstext" id="impressum" aria-labelledby="impressum-titel">
+        <h2 id="impressum-titel">@Texts.LegalNotice</h2>
+        <LegalNoticeText />
+        <form method="dialog"><button class="knopf voll">@Texts.Close</button></form>
+    </dialog>
+    <dialog class="dialog rechtstext" id="datenschutz" aria-labelledby="datenschutz-titel">
+        <h2 id="datenschutz-titel">@Texts.Privacy</h2>
+        <PrivacyText />
+        <form method="dialog"><button class="knopf voll">@Texts.Close</button></form>
+    </dialog>
+}
+
+@code {
+    private string? Here(SitePage page) => page == Page ? "page" : null;
+}

@@ -5,14 +5,15 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Unicode;
 using System.Xml.Linq;
+using GoekeSchwarz.Website;
 using GoekeSchwarz.Website.Data;
 using GoekeSchwarz.Website.Localization;
 
 namespace GoekeSchwarz.SiteBuilder;
 
 /// <summary>
-/// Builds the published site: the files of src/Website/wwwroot and one static page per language, rendered from the
-/// real components. The pages do not load the .NET runtime: everything the app would draw is already in the HTML, and
+/// Builds the published site: the files of src/Website/wwwroot and every page (home, Impressum, privacy policy) in
+/// every language as static HTML, rendered from the real components. The pages do not load the .NET runtime: everything the app would draw is already in the HTML, and
 /// the menu, the dialogs and the logo animation are plain JavaScript (design-system.js).
 /// </summary>
 internal sealed class SiteBuild(string root, string folder, SiteOptions options)
@@ -33,6 +34,14 @@ internal sealed class SiteBuild(string root, string folder, SiteOptions options)
             throw new InvalidOperationException("wwwroot/design-system is missing: build src/Website first (it copies the design system).");
         }
 
+        // Search engines may only list the site once the Impressum and the privacy policy are complete (§ 5 DDG, Art. 13 GDPR).
+        // A build for localhost is not published: the Lighthouse check needs --index for its SEO audit.
+        var open = SiteData.Legal.OpenPoints.ToList();
+        if (options.AllowIndexing && options.SiteUrl is not { IsLoopback: true } && open.Count > 0)
+        {
+            throw new InvalidOperationException($"A production build (--index) needs a complete Impressum and privacy policy. Still open in src/Website/Data/legal.json: {string.Join(", ", open)}.");
+        }
+
         if (Directory.Exists(folder))
         {
             Directory.Delete(folder, recursive: true);
@@ -43,12 +52,15 @@ internal sealed class SiteBuild(string root, string folder, SiteOptions options)
         var template = await File.ReadAllTextAsync(Path.Combine(wwwroot, "index.html"));
         stylesheets = Css.Load(wwwroot, template);
         await using var rendering = new StaticRendering();
-        foreach (var language in Language.All)
+        foreach (var page in SitePage.All)
         {
-            var page = await BuildPageAsync(template, language, rendering);
-            var path = Path.Combine(folder, language.PagePath.Replace('/', Path.DirectorySeparatorChar), "index.html");
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            await File.WriteAllTextAsync(path, page);
+            foreach (var language in Language.All)
+            {
+                var html = await BuildPageAsync(template, page, language, rendering);
+                var path = Path.Combine(folder, page.Path(language).Replace('/', Path.DirectorySeparatorChar), "index.html");
+                Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+                await File.WriteAllTextAsync(path, html);
+            }
         }
 
         await File.WriteAllTextAsync(Path.Combine(folder, "robots.txt"), Robots());
@@ -81,15 +93,15 @@ internal sealed class SiteBuild(string root, string folder, SiteOptions options)
         return string.Join("\n", lines) + "\n";
     }
 
-    /// <summary>Every language's page, each naming all the others (xhtml:link), as Google asks for.</summary>
+    /// <summary>Every page in every language, each naming its other languages (xhtml:link), as Google asks for.</summary>
     private string Sitemap()
     {
         XNamespace sitemap = "http://www.sitemaps.org/schemas/sitemap/0.9";
         XNamespace xhtml = "http://www.w3.org/1999/xhtml";
-        var urls = Language.All.Select(language => new XElement(sitemap + "url",
-            new XElement(sitemap + "loc", PageUrl(language)),
-            Language.All.Select(other => AlternateLink(xhtml, other.Code, PageUrl(other))),
-            AlternateLink(xhtml, "x-default", PageUrl(Language.German))));
+        var urls = SitePage.All.SelectMany(page => Language.All.Select(language => new XElement(sitemap + "url",
+            new XElement(sitemap + "loc", PageUrl(page, language)),
+            Language.All.Select(other => AlternateLink(xhtml, other.Code, PageUrl(page, other))),
+            AlternateLink(xhtml, "x-default", PageUrl(page, Language.German)))));
 
         var document = new XDocument(new XDeclaration("1.0", "utf-8", null),
             new XElement(sitemap + "urlset", new XAttribute(XNamespace.Xmlns + "xhtml", xhtml), urls));
@@ -99,16 +111,17 @@ internal sealed class SiteBuild(string root, string folder, SiteOptions options)
     private static XElement AlternateLink(XNamespace xhtml, string language, string address) =>
         new(xhtml + "link", new XAttribute("rel", "alternate"), new XAttribute("hreflang", language), new XAttribute("href", address));
 
-    private async Task<string> BuildPageAsync(string template, Language language, StaticRendering rendering)
+    private async Task<string> BuildPageAsync(string template, SitePage page, Language language, StaticRendering rendering)
     {
         var html = Html.RemoveBlocks(template, "wasm");
 
-        // The page's language is in its HTML, not set by a script. Only the home page sends visitors to the language they want.
+        // The page's language is in its HTML, not set by a script. Only the German home page (the site's root) sends
+        // visitors to the language they want.
         var attributes = $"lang=\"{language.Code}\"";
-        if (language.PagePath.Length == 0)
+        if (page.Path(language).Length == 0)
         {
             attributes += " data-language-home" + string.Concat(Language.All.Where(other => other != language)
-                .Select(other => $" data-page-{other.Code}=\"{language.RelativeUrlTo(other)}\""));
+                .Select(other => $" data-page-{other.Code}=\"{page.RelativeUrl(language, page, other)}\""));
         }
 
         html = html.Replace("<html lang=\"de\">", $"<html {attributes}>", StringComparison.Ordinal);
@@ -119,23 +132,23 @@ internal sealed class SiteBuild(string root, string folder, SiteOptions options)
         }
 
         // Addresses in the template are relative to the root. A page in a subfolder reaches them with ../
-        html = Html.Rebase(html, language.RootPath);
-        html = Html.ReplaceBetween(html, "<!--styles-->", "<!--/styles-->", $"<style>{stylesheets.For(language.RootPath)}</style>");
+        var root = page.RootPath(language);
+        html = Html.Rebase(html, root);
+        html = Html.ReplaceBetween(html, "<!--styles-->", "<!--/styles-->", $"<style>{stylesheets.For(root)}</style>");
 
-        var seo = SiteData.Seo;
-        html = Html.ReplaceBetween(html, "<!--title-->", "<!--/title-->", $"<title>{Encode(seo.Title.For(language))}</title>");
-        html = Html.ReplaceBetween(html, "<!--seo-->", "<!--/seo-->", Seo(language));
+        html = Html.ReplaceBetween(html, "<!--title-->", "<!--/title-->", $"<title>{Encode(SiteData.Seo.For(page).Title.For(language))}</title>");
+        html = Html.ReplaceBetween(html, "<!--seo-->", "<!--/seo-->", Seo(page, language));
 
-        // The components write their own addresses (images) relative to their page.
-        return Html.ReplaceBetween(html, "<!--prerender-->", "<!--/prerender-->", await rendering.RenderAsync(language));
+        // The components write their own addresses (images, links) relative to their page.
+        return Html.ReplaceBetween(html, "<!--prerender-->", "<!--/prerender-->", await rendering.RenderAsync(page, language));
     }
 
-    /// <summary>What goes into the head of a language's page besides the title: description, link preview tags, and the tags that need the site's address.</summary>
-    private string Seo(Language language)
+    /// <summary>What goes into the head of a page besides the title: description, link preview tags, and the tags that need the site's address.</summary>
+    private string Seo(SitePage page, Language language)
     {
         var seo = SiteData.Seo;
-        var title = Encode(seo.Title.For(language));
-        var description = Encode(seo.Description.For(language));
+        var title = Encode(seo.For(page).Title.For(language));
+        var description = Encode(seo.For(page).Description.For(language));
         var tags = new List<string>
         {
             $"""<meta name="description" content="{description}">""",
@@ -144,9 +157,9 @@ internal sealed class SiteBuild(string root, string folder, SiteOptions options)
         // Search engines require absolute addresses in these. Each language's page names all of them, itself included.
         if (options.SiteUrl is not null)
         {
-            tags.Add($"""<link rel="canonical" href="{PageUrl(language)}">""");
-            tags.AddRange(Language.All.Select(other => $"""<link rel="alternate" hreflang="{other.Code}" href="{PageUrl(other)}">"""));
-            tags.Add($"""<link rel="alternate" hreflang="x-default" href="{PageUrl(Language.German)}">""");
+            tags.Add($"""<link rel="canonical" href="{PageUrl(page, language)}">""");
+            tags.AddRange(Language.All.Select(other => $"""<link rel="alternate" hreflang="{other.Code}" href="{PageUrl(page, other)}">"""));
+            tags.Add($"""<link rel="alternate" hreflang="x-default" href="{PageUrl(page, Language.German)}">""");
         }
 
         // Link previews (Open Graph is read by most messengers and social networks, the twitter tags by X).
@@ -159,11 +172,11 @@ internal sealed class SiteBuild(string root, string folder, SiteOptions options)
         tags.Add($"""<meta name="twitter:card" content="{(options.SiteUrl is null ? "summary" : "summary_large_image")}">""");
         tags.Add($"""<meta name="twitter:title" content="{title}">""");
         tags.Add($"""<meta name="twitter:description" content="{description}">""");
-        if (options.SiteUrl is { } root)
+        if (options.SiteUrl is { } site)
         {
-            var image = new Uri(root, ShareImage).AbsoluteUri;
+            var image = new Uri(site, ShareImage).AbsoluteUri;
             var alt = Encode(seo.ShareImageAlt.For(language));
-            tags.Add($"""<meta property="og:url" content="{PageUrl(language)}">""");
+            tags.Add($"""<meta property="og:url" content="{PageUrl(page, language)}">""");
             tags.Add($"""<meta property="og:image" content="{image}">""");
             tags.Add($"""<meta property="og:image:type" content="image/png">""");
             tags.Add($"""<meta property="og:image:width" content="1200">""");
@@ -173,7 +186,12 @@ internal sealed class SiteBuild(string root, string folder, SiteOptions options)
             tags.Add($"""<meta name="twitter:image:alt" content="{alt}">""");
         }
 
-        tags.Add($"""<script type="application/ld+json">{StructuredData(language)}</script>""");
+        // The company is described once, on the home page, which the Business Profile links to.
+        if (page == SitePage.Home)
+        {
+            tags.Add($"""<script type="application/ld+json">{StructuredData(language)}</script>""");
+        }
+
         return string.Join("\n", tags.Select(tag => "  " + tag));
     }
 
@@ -235,7 +253,7 @@ internal sealed class SiteBuild(string root, string folder, SiteOptions options)
     /// <summary>The picture in link previews: 1200 x 630, made by tools/generate-images.</summary>
     private const string ShareImage = "images/share.png";
 
-    private string PageUrl(Language language) => new Uri(options.SiteUrl!, language.PagePath).AbsoluteUri;
+    private string PageUrl(SitePage page, Language language) => new Uri(options.SiteUrl!, page.Path(language)).AbsoluteUri;
 
     private static string Encode(string text) => WebUtility.HtmlEncode(text);
 }

@@ -8,7 +8,7 @@ using Microsoft.JSInterop;
 
 namespace GoekeSchwarz.SiteBuilder;
 
-/// <summary>Renders the page (the App component) to an HTML string, as it looks when the app has started.</summary>
+/// <summary>Renders a page (the App component) to an HTML string, as it looks when the app has started.</summary>
 internal sealed class StaticRendering : IAsyncDisposable
 {
     private readonly ServiceProvider services = new ServiceCollection()
@@ -17,12 +17,12 @@ internal sealed class StaticRendering : IAsyncDisposable
         .AddSingleton<NavigationManager, NoNavigation>()
         .BuildServiceProvider();
 
-    public async Task<string> RenderAsync(Language language)
+    public async Task<string> RenderAsync(SitePage page, Language language)
     {
         await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
         return await renderer.Dispatcher.InvokeAsync(async () =>
         {
-            var parameters = ParameterView.FromDictionary(new Dictionary<string, object?> { [nameof(App.InitialLanguage)] = language });
+            var parameters = ParameterView.FromDictionary(new Dictionary<string, object?> { [nameof(App.InitialLanguage)] = language, [nameof(App.Page)] = page });
             var output = await renderer.RenderComponentAsync<App>(parameters);
             return output.ToHtmlString();
         });
