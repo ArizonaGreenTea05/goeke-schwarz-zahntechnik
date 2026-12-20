@@ -56,6 +56,11 @@ internal sealed class SiteBuild(string root, string folder, SiteOptions options)
         {
             await File.WriteAllTextAsync(Path.Combine(folder, "sitemap.xml"), Sitemap());
         }
+
+        if (options.CustomDomain is { } domain)
+        {
+            await File.WriteAllTextAsync(Path.Combine(folder, "CNAME"), domain + "\n");
+        }
     }
 
     /// <summary>

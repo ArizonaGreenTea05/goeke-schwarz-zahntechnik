@@ -50,6 +50,7 @@ jobs:
       # Pages ask search engines not to list them (noindex), except the release once the repository variable
       # ALLOW_INDEXING is "true". Pull request previews never are.
       # SITE_URL (repository variable) is the final address of the site; until it is set, the github.io address.
+      # For a domain of its own, the builder also writes the CNAME file that tells GitHub Pages the domain (README, Custom domain).
       - name: Build the website
         env:
           INDEXING: ${{ github.event_name != 'pull_request' && vars.ALLOW_INDEXING == 'true' }}
@@ -108,7 +109,11 @@ jobs:
                 cp -a site/. "pages/pr/$PR"
               fi
             else
-              # Replace the release, keep the previews.
+              # Replace the release, keep the previews. The CNAME file (custom domain) comes with the release: it is
+              # written from SITE_URL, so a domain entered only under Settings > Pages would be removed here.
+              if [ -f pages/CNAME ] && ! cmp -s pages/CNAME site/CNAME; then
+                echo "::warning::This release changes or removes the custom domain in CNAME ($(cat pages/CNAME)). Set the repository variable SITE_URL to the domain (see README, Custom domain)."
+              fi
               find pages -mindepth 1 -maxdepth 1 ! -name .git ! -name pr -exec rm -rf {} +
               cp -a site/. pages
             fi

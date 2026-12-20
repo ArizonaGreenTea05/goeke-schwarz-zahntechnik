@@ -170,6 +170,24 @@ The builder writes both into the root of the output, with the final address from
 
 Every page says `noindex`, so search engines do not list development builds, pull request previews or the github.io address. A production build removes it: add `--index` to the build command. The Pages workflow does that for the release, but only once the repository variable `ALLOW_INDEXING` is `true` (*Settings > Secrets and variables > Actions > Variables*). Set it at go-live, after the legal pages, the real photos and the custom domain are done, then check the page with *URL Inspection* in Search Console. Previews keep `noindex` whatever the variable says.
 
+### Custom domain
+
+The site can move from the github.io address to the company's own domain (`goeke-schwarz.de` is used by the e-mail addresses). GitHub Pages serves it at the root of the domain; the pull request previews then live at `https://<domain>/pr/<number>/`. As all addresses on the pages are relative and the absolute ones are written from `SITE_URL`, nothing in the code changes.
+
+1. Decide on one canonical host, with or without `www` (for example `https://goeke-schwarz.de/`). If an old website lives at the domain, list its addresses first: they need redirects (301) or will return 404.
+2. At the domain's DNS provider, for an apex domain such as `goeke-schwarz.de`:
+
+   | Name | Type | Value |
+   | --- | --- | --- |
+   | `@` | `A` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+   | `@` | `AAAA` | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
+   | `www` | `CNAME` | `arizonagreentea05.github.io` |
+
+   With both set up, GitHub Pages redirects the other host to the one entered in step 4. Check [GitHub's documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) for the current addresses, and [verify the domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages) in the account settings so nobody else can use it for their Pages site.
+3. Set the repository variable `SITE_URL` to the address (*Settings > Secrets and variables > Actions > Variables*) and publish a release. The builder then writes a `CNAME` file with the domain into the published site. GitHub Pages reads the domain from that file in the `gh-pages` branch, and every release replaces the branch's content, so the domain must come from `SITE_URL`: a domain entered only under *Settings > Pages* would be removed by the next release (the workflow warns when that happens).
+4. Under *Settings > Pages*, enter the same domain, wait until the certificate is ready and enable *Enforce HTTPS*.
+5. Check a pull request preview, the canonical address, `robots.txt` and `sitemap.xml` at the new domain, and add the domain to Search Console (#21).
+
 ### GitHub Pages
 
 The [Pages workflow](.github/workflows/pages.yml) publishes the website automatically:
@@ -179,7 +197,7 @@ The [Pages workflow](.github/workflows/pages.yml) publishes the website automati
 | Latest release | <https://arizonagreentea05.github.io/goeke-schwarz-zahntechnik/> | a GitHub release is published (pre-releases are skipped) |
 | Pull request preview | `https://arizonagreentea05.github.io/goeke-schwarz-zahntechnik/pr/<number>/` | the pull request is opened or updated; removed when it is closed |
 
-The workflow tells the builder where the site will be (`--site-url`): for the release the repository variable `SITE_URL` (*Settings > Secrets and variables > Actions > Variables*, for example `https://goeke-schwarz.de/`) or, if it is not set, the github.io address above; for a preview that address plus `pr/<number>/`.
+The workflow tells the builder where the site will be (`--site-url`): for the release the repository variable `SITE_URL` (*Settings > Secrets and variables > Actions > Variables*, for example `https://goeke-schwarz.de/`, see *Custom domain*) or, if it is not set, the github.io address above; for a preview that address plus `pr/<number>/`.
 
 The workflow comments the preview address on the pull request. Pull requests from forks are built, but get no preview. To publish the latest release again, run the workflow manually.
 
