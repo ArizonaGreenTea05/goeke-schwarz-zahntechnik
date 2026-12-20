@@ -14,8 +14,6 @@
   "sameAs": [],
   "emails": [
     { "purpose": { "de": "Allgemeine Fragen", "en": "General enquiries" }, "addresses": ["info@goeke-schwarz.de"] },
-    { "purpose": { "de": "Abrechnung & Kostenvoranschläge", "en": "Billing & cost estimates" }, "addresses": ["abrechnung@goeke-schwarz.de"] },
-    { "purpose": { "de": "Lieferanten & Steuerbüro", "en": "Suppliers & tax advisers" }, "addresses": ["buchhaltung@goeke-schwarz.de"] },
     { "purpose": { "de": "Geschäftsführung persönlich", "en": "Managing directors personally" }, "addresses": ["k.goeke@goeke-schwarz.de", "l.schwarz@goeke-schwarz.de"] }
   ]
 }
