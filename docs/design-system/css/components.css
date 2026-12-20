@@ -115,7 +115,7 @@ button.knopf { font-family: inherit; cursor: pointer; }
 }
 
 /* ---------- Photo (replaces the placeholder) ---------- */
-.abbild { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-klein); }
+.abbild { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-klein); }
 @media (max-width: 40rem) {
   .abbild { aspect-ratio: 4 / 3; }
 }

@@ -21,10 +21,7 @@ public class ContentTests
     public void Every_photo_exists_in_wwwroot()
     {
         var wwwroot = Path.Combine(FindWebsiteFolder(), "wwwroot");
-        var images = SiteData.Images;
-        var paths = new[] { images.Laboratory, images.DigitalManufacturing }
-            .Concat(images.MillingMachines)
-            .Concat(images.Services)
+        var paths = SiteData.Images.All.Select(photo => photo.Path)
             .Concat(SiteData.Team.Leadership.Concat(SiteData.Team.Staff).Select(person => person.Portrait))
             .Where(path => path is not null)
             .Distinct();
@@ -32,6 +29,39 @@ public class ContentTests
         var missing = paths.Where(path => !File.Exists(Path.Combine(wwwroot, path!))).ToList();
 
         Assert.True(missing.Count == 0, $"Not in src/Website/wwwroot: {string.Join(", ", missing)}");
+    }
+
+    [Fact]
+    public void Every_real_photo_has_the_size_of_its_file()
+    {
+        var wwwroot = Path.Combine(FindWebsiteFolder(), "wwwroot");
+        var wrong = new List<string>();
+        foreach (var photo in SiteData.Images.All.Where(photo => !photo.IsDummy).DistinctBy(photo => photo.Path))
+        {
+            var path = Path.Combine(wwwroot, photo.Path);
+            if (File.Exists(path) && ImageSize.Read(path) is var (width, height) && (width, height) != (photo.Width, photo.Height))
+            {
+                wrong.Add($"{photo.Path} is {width} x {height}, not {photo.Width} x {photo.Height}");
+            }
+        }
+
+        Assert.True(wrong.Count == 0, $"Wrong width or height in Data/images.json: {string.Join("; ", wrong)}");
+    }
+
+    [Theory]
+    [InlineData("images/team/kathrin-goeke.jpg", 480, 480)]
+    [InlineData("images/share.png", 1200, 630)]
+    public void Image_sizes_are_read_from_the_file(string path, int width, int height) =>
+        Assert.Equal((width, height), ImageSize.Read(Path.Combine(FindWebsiteFolder(), "wwwroot", path)));
+
+    [Fact]
+    public void A_real_photo_needs_alt_text_and_size()
+    {
+        var alt = new LocalizedText(new Dictionary<string, string> { ["de"] = "Labor", ["en"] = "Laboratory" });
+        Assert.Contains("alt", Assert.Throws<InvalidOperationException>(() => new Photo("images/labor.webp", Width: 4, Height: 3).Validate("laboratory", needsAlt: true)).Message);
+        Assert.Contains("width", Assert.Throws<InvalidOperationException>(() => new Photo("images/labor.webp", alt).Validate("laboratory", needsAlt: true)).Message);
+        new Photo("images/labor.webp", Width: 4, Height: 3).Validate("services", needsAlt: false);
+        new Photo(Photo.DummyFolder + "foto.svg").Validate("laboratory", needsAlt: true);
     }
 
     [Theory]

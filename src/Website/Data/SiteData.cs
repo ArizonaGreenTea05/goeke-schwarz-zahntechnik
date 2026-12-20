@@ -277,15 +277,56 @@ public sealed record SeoData(
     }
 }
 
+/// <summary>A photo. Until the real one exists, a dummy picture from <c>images/dummy/</c>.</summary>
+/// <param name="Path">Relative to wwwroot, without a leading slash.</param>
+/// <param name="Alt">What the photo shows, for people who cannot see it. Needed for every real photo that is not decoration.</param>
+/// <param name="Width">Width of the file in pixels. Needed for every real photo: the browser reserves the space before it has loaded.</param>
+/// <param name="Height">Height of the file in pixels.</param>
+public sealed record Photo(string Path, LocalizedText? Alt = null, int? Width = null, int? Height = null)
+{
+    /// <summary>The folder of the dummy pictures, which carry a "DUMMY" watermark.</summary>
+    public const string DummyFolder = "images/dummy/";
+
+    public bool IsDummy => Path.StartsWith(DummyFolder, StringComparison.Ordinal);
+
+    internal void Validate(string what, bool needsAlt)
+    {
+        SiteDataChecks.Required(Path, $"{what}, path");
+        SiteDataChecks.RelativePath(Path, what);
+        Alt?.Validate($"{what}, alt");
+        if (IsDummy)
+        {
+            return;
+        }
+
+        if (needsAlt && Alt is null)
+        {
+            throw new InvalidOperationException($"{what}: \"{Path}\" needs an \"alt\" text in every language that says what the photo shows");
+        }
+
+        if (Width is not > 0 || Height is not > 0)
+        {
+            throw new InvalidOperationException($"{what}: \"{Path}\" needs \"width\" and \"height\", the size of the file in pixels");
+        }
+    }
+}
+
+/// <param name="Laboratory">Beside the history text.</param>
+/// <param name="DigitalManufacturing">Behind the digital manufacturing banner: decoration unless it has an alt text.</param>
+/// <param name="MillingMachines">The gallery dialog of the milling machines.</param>
+/// <param name="Services">Behind the service cards, one per card in their order: decoration unless they have an alt text.</param>
 public sealed record ImagesData(
-    string Laboratory,
-    string DigitalManufacturing,
-    IReadOnlyList<string> MillingMachines,
-    IReadOnlyList<string> Services,
+    Photo Laboratory,
+    Photo DigitalManufacturing,
+    IReadOnlyList<Photo> MillingMachines,
+    IReadOnlyList<Photo> Services,
     [property: JsonPropertyName("_comment")] string? Comment = null)
 {
     /// <summary>One photo per service card; the website has this many cards.</summary>
     public const int ServiceCount = 6;
+
+    /// <summary>Every photo in the file.</summary>
+    public IEnumerable<Photo> All => new[] { Laboratory, DigitalManufacturing }.Concat(MillingMachines).Concat(Services);
 
     internal void Validate()
     {
@@ -293,11 +334,18 @@ public sealed record ImagesData(
         SiteDataChecks.Required(DigitalManufacturing, "digitalManufacturing");
         SiteDataChecks.Required(MillingMachines, "millingMachines");
         SiteDataChecks.Required(Services, "services");
-        SiteDataChecks.RelativePath(Laboratory, "laboratory");
-        SiteDataChecks.RelativePath(DigitalManufacturing, "digitalManufacturing");
-        foreach (var path in MillingMachines.Concat(Services))
+        Laboratory.Validate("laboratory", needsAlt: true);
+        DigitalManufacturing.Validate("digitalManufacturing", needsAlt: false);
+        for (var index = 0; index < MillingMachines.Count; index++)
         {
-            SiteDataChecks.RelativePath(path, "millingMachines and services");
+            SiteDataChecks.Required(MillingMachines[index], $"millingMachines {index + 1}");
+            MillingMachines[index].Validate($"millingMachines {index + 1}", needsAlt: true);
+        }
+
+        for (var index = 0; index < Services.Count; index++)
+        {
+            SiteDataChecks.Required(Services[index], $"services {index + 1}");
+            Services[index].Validate($"services {index + 1}", needsAlt: false);
         }
 
         if (Services.Count != ServiceCount)

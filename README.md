@@ -43,7 +43,26 @@ The team, the contact data and the photos are in JSON files in [`src/Website/Dat
 
 The team portraits are real ([`wwwroot/images/team`](src/Website/wwwroot/images/team)); all other photos do not exist yet. Every place that will show one has a dummy picture with a "DUMMY" watermark ([`wwwroot/images/dummy`](src/Website/wwwroot/images/dummy)): the photo beside the history text, the three milling machines in the dialog, the digital-manufacturing banner, the six service cards.
 
-To use a real photo, put the file in `src/Website/wwwroot` (for example in `images/`) and replace its path in [`images.json`](src/Website/Data/images.json), or in [`team.json`](src/Website/Data/team.json) for a portrait. Use relative paths without a leading slash, so the site keeps working in any folder. Then also give the `<img>` in the component a meaningful `alt` (the portraits need none; the name follows). The classes are described in the [components guide](docs/design-system/guides/components.md#photo-placeholder).
+To use a real photo:
+
+1. Export it as WebP, about 1200 px on the long side (the photo beside the history text is shown at 4 : 5, 4 : 3 on phones; the gallery at 4 : 3), and give it a descriptive file name, such as `zahntechnik-labor-grevenbroich.webp` or `fraesanlage-1.webp`: search engines read it.
+2. Put it in `src/Website/wwwroot/images`.
+3. Replace its entry in [`images.json`](src/Website/Data/images.json) (or the `portrait` in [`team.json`](src/Website/Data/team.json)):
+
+   ```json
+   "laboratory": {
+     "path": "images/zahntechnik-labor-grevenbroich.webp",
+     "alt": { "de": "Zahntechnikerin bei der Arbeit an einer Keramikkrone", "en": "Dental technician working on a ceramic crown" },
+     "width": 1200,
+     "height": 1500
+   }
+   ```
+
+   - `path` is relative, without a leading slash, so the site keeps working in any folder.
+   - `width` and `height` are the size of the file in pixels: the browser reserves the space before the photo has loaded, so nothing jumps (CLS). The tests check that they match the file (PNG, JPEG, WebP).
+   - `alt` says what the photo shows, in both languages. It is required for the history photo and the milling machines. The digital-manufacturing banner and the service cards are decoration behind text and need none; one that has an `alt` is announced to screen readers.
+
+The "photos will follow" note in the milling dialog disappears by itself once all three are real photos. The portraits need no `alt`; the name follows. The classes are described in the [components guide](docs/design-system/guides/components.md#photo-placeholder).
 
 Check the content (also run by the build workflow):
 
