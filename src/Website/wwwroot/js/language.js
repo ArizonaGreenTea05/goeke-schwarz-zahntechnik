@@ -1,6 +1,6 @@
 // Every language has its own page (German at the root, English in en/). This script
 // 1. remembers which language the visitor chose with the language links, and
-// 2. sends a visitor who arrives at the German home page to the English page when that is the language they want: the
+// 2. sends a visitor who arrives at the German home page from outside the site to the English page when that is the language they want: the
 //    language they chose earlier, else English unless the browser is set to German.
 // Only the home page does that. The English address always shows English, so a link to it (from a search result) is
 // not overruled. Search engines are not sent anywhere: each language must be found at its own address.

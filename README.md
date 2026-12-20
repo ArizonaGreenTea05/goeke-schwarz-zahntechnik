@@ -141,7 +141,7 @@ Components must therefore not need JavaScript or the browser to render: they are
 | English | `/en/` | `<html lang="en">` |
 
 - Both pages carry `<link rel="alternate" hreflang="de|en|x-default">` for each other and for themselves. Search engines require absolute addresses there, so the builder writes them from `--site-url` (without it the tags are left out).
-- The language links in the menu are ordinary links. [`js/language.js`](src/Website/wwwroot/js/language.js) remembers the visitor's choice. Only the German home page ever redirects: to the English page, when the visitor chose English earlier or has not chosen and their browser is not set to German. It does not redirect search engine crawlers (it recognises them by their user agent), and the English address is never redirected, so a link or search result to it is not overruled.
+- The language links in the menu are ordinary links. [`js/language.js`](src/Website/wwwroot/js/language.js) remembers the visitor's choice. Only the German home page ever redirects: to the English page, when the visitor chose English earlier or has not chosen and their browser is not set to German. It does not redirect search engine crawlers (it recognises them by their user agent) or a visitor who comes from another page of the site (such as the menu of the Impressum, which links to the German home page), and the English address is never redirected, so a link or search result to it is not overruled.
 - A new language needs: a `Language` entry (with the folder of its page) in `Localization/Language.cs`, a `Texts.<code>.resx` and a text per language in the JSON files in `Data`. The builder renders every language in `Language.All`.
 
 ### Performance
