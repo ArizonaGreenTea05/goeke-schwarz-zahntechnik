@@ -101,6 +101,14 @@ Every page has its own `<title>`, meta description, canonical address and link p
 - The preview picture is [`images/share.png`](src/Website/wwwroot/images/share.png) (1200 x 630), the PNG favicons and the Apple touch icon are in [`images/icons`](src/Website/wwwroot/images/icons), `favicon.ico` is in `wwwroot`. They are drawn from the logos by [`tools/generate-images`](tools/generate-images/generate.mjs); run it again after the logo or the design system favicon changes (the script says what it needs).
 - Check a page with the [Rich Results Test](https://search.google.com/test/rich-results), Facebook's Sharing Debugger or by pasting the address into a messenger.
 
+### robots.txt and sitemap.xml
+
+The builder writes both into the root of the output, with the final address from `--site-url` (so they cannot name a wrong domain):
+
+- [`robots.txt`](https://www.robotstxt.org/) allows crawling and names the sitemap. Whether a page is listed is decided by its robots meta tag (`noindex` until go-live, see *Indexing*), which a crawler can only read if it may fetch the page, so crawling is not blocked. Only `/pr/` (the previews) is disallowed.
+- `sitemap.xml` lists the page of each language, and each entry names all the language versions with `xhtml:link` (`hreflang`). Without `--site-url` no sitemap is written, as its addresses must be absolute.
+- Both files are copied to the root of the `gh-pages` branch with the rest of a release, so they are served at the domain root. Submit the sitemap in Search Console and Bing Webmaster Tools after go-live.
+
 ### Indexing
 
 Every page says `noindex`, so search engines do not list development builds, pull request previews or the github.io address. A production build removes it: add `--index` to the build command. The Pages workflow does that for the release, but only once the repository variable `ALLOW_INDEXING` is `true` (*Settings > Secrets and variables > Actions > Variables*). Set it at go-live, after the legal pages, the real photos and the custom domain are done, then check the page with *URL Inspection* in Search Console. Previews keep `noindex` whatever the variable says.
