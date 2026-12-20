@@ -39,7 +39,17 @@ public class ContentTests
         foreach (var photo in SiteData.Images.All.Where(photo => !photo.IsDummy).DistinctBy(photo => photo.Path))
         {
             var path = Path.Combine(wwwroot, photo.Path);
-            if (File.Exists(path) && ImageSize.Read(path) is var (width, height) && (width, height) != (photo.Width, photo.Height))
+            if (!File.Exists(path) || !ImageSize.IsSupported(path))
+            {
+                continue;
+            }
+
+            // A format the reader knows but whose header it cannot read must not pass unchecked.
+            if (ImageSize.Read(path) is not var (width, height))
+            {
+                wrong.Add($"{photo.Path}: the size cannot be read from the file");
+            }
+            else if ((width, height) != (photo.Width, photo.Height))
             {
                 wrong.Add($"{photo.Path} is {width} x {height}, not {photo.Width} x {photo.Height}");
             }
@@ -53,6 +63,23 @@ public class ContentTests
     [InlineData("images/share.png", 1200, 630)]
     public void Image_sizes_are_read_from_the_file(string path, int width, int height) =>
         Assert.Equal((width, height), ImageSize.Read(Path.Combine(FindWebsiteFolder(), "wwwroot", path)));
+
+    [Fact]
+    public void Jpeg_fill_bytes_before_a_marker_are_skipped()
+    {
+        // SOI, a fill byte, then SOF0 for a picture of 4 x 3 pixels.
+        byte[] header = [0xFF, 0xD8, 0xFF, 0xFF, 0xC0, 0x00, 0x11, 0x08, 0x00, 0x03, 0x00, 0x04, .. new byte[12]];
+        var path = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}.jpg");
+        File.WriteAllBytes(path, header);
+        try
+        {
+            Assert.Equal((4, 3), ImageSize.Read(path));
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
 
     [Fact]
     public void A_real_photo_needs_alt_text_and_size()

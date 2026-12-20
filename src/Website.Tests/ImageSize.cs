@@ -5,6 +5,9 @@ namespace GoekeSchwarz.Website.Tests;
 /// <summary>Reads the size of a PNG, JPEG or WebP file from its header. Other formats (SVG, AVIF) are not checked.</summary>
 internal static class ImageSize
 {
+    /// <summary>Whether <see cref="Read"/> understands the file's format, judged by its extension.</summary>
+    public static bool IsSupported(string path) => Path.GetExtension(path).ToLowerInvariant() is ".png" or ".jpg" or ".jpeg" or ".webp";
+
     public static (int Width, int Height)? Read(string path)
     {
         var data = File.ReadAllBytes(path);
@@ -25,6 +28,13 @@ internal static class ImageSize
             if (data[position] != 0xFF)
             {
                 return null;
+            }
+
+            // A marker may be preceded by any number of 0xFF fill bytes.
+            if (data[position + 1] == 0xFF)
+            {
+                position++;
+                continue;
             }
 
             var marker = data[position + 1];

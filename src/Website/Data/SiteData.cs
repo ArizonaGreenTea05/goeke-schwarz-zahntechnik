@@ -459,6 +459,22 @@ public sealed record LegalData(
     {
         SiteDataChecks.Required(ManagingDirectors, "managingDirectors");
         SiteDataChecks.Required(Unconfirmed, "unconfirmed");
+
+        // Not known yet is null (or an empty list): an empty text would count as supplied, pass the production check
+        // and leave a gap on the page.
+        if (ManagingDirectors.Any(string.IsNullOrWhiteSpace))
+        {
+            throw new InvalidOperationException("managingDirectors: a name is empty");
+        }
+
+        foreach (var (value, name) in new[] { (RegisterCourt, "registerCourt"), (RegisterNumber, "registerNumber"), (VatId, "vatId"), (EconomicId, "economicId") })
+        {
+            if (value is not null && string.IsNullOrWhiteSpace(value))
+            {
+                throw new InvalidOperationException($"{name} is empty: write null while it is not known");
+            }
+        }
+
         ProfessionalTitle?.Validate("professionalTitle");
         ContactProviders?.Validate("contactProviders");
         InquiryRetention?.Validate("inquiryRetention");

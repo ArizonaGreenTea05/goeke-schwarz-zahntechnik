@@ -33,7 +33,16 @@ public class SitePageTests
         Assert.All(SitePage.All, page => Assert.All(Language.All, language => Assert.True(page.Folders.ContainsKey(language.Code), $"{page.Key}: no folder for {language.Code}")));
 
     [Fact]
-    public void Legal_file_is_valid() => Assert.NotEmpty(SiteData.Legal.ManagingDirectors);
+    public void Legal_file_is_valid() => SiteData.Legal.Validate();
+
+    [Theory]
+    [InlineData("")]
+    [InlineData(" ")]
+    public void Empty_legal_values_are_rejected(string empty)
+    {
+        Assert.Throws<InvalidOperationException>(() => (SiteData.Legal with { RegisterNumber = empty }).Validate());
+        Assert.Throws<InvalidOperationException>(() => (SiteData.Legal with { ManagingDirectors = ["Kathrin Goeke", empty] }).Validate());
+    }
 
     [Fact]
     public void Open_legal_points_are_missing_values_and_unconfirmed_names()
